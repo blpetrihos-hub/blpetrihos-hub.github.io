@@ -1,0 +1,82 @@
+{
+  "fagov": {
+    "tier": "data",
+    "url": "https://foreignassistance.gov/data",
+    "text": "US Department of State, ForeignAssistance.gov, “Data Download”: the country, US government sector, funding agency and managing agency summary files. Dataset last updated December 2, 2026; retrieved December 11, 2026. All foreign assistance figures in this brief that carry no other citation are totals taken from these files."
+  },
+  "crs-intro": {
+    "tier": "research",
+    "url": "https://www.everycrsreport.com/reports/R40213.html",
+    "text": "Congressional Research Service, <em>Foreign Assistance: An Introduction to U.S. Programs and Policy</em>, R40213, by Emily M. Morgenstern, updated January 10, 2022."
+  },
+  "crs-budget": {
+    "tier": "research",
+    "url": "https://www.everycrsreport.com/reports/IF11515.html",
+    "text": "Congressional Research Service, <em>U.S. Foreign Assistance: Budget Development and Execution</em>, In Focus IF11515, April 23, 2020."
+  },
+  "gao-653": {
+    "tier": "law",
+    "url": "https://www.gao.gov/assets/d19600.pdf",
+    "text": "Government Accountability Office, <em>Foreign Assistance: State Department Should Take Steps to Improve Timeliness of Required Budgetary Reporting</em>, GAO-19-600, September 2019."
+  },
+  "crs-fy26": {
+    "tier": "research",
+    "url": "https://www.everycrsreport.com/reports/R48624.html",
+    "text": "Congressional Research Service, <em>Department of State, Foreign Operations, and Related Programs: FY2026 Budget and Appropriations</em>, R48624, updated July 15, 2026."
+  },
+  "crs-fy27": {
+    "tier": "research",
+    "url": "https://www.congress.gov/crs-product/R48956",
+    "text": "Congressional Research Service, <em>National Security, Department of State, and Related Programs: FY2027 Budget and Appropriations</em>, R48956, July 30, 2026."
+  },
+  "crs-cr": {
+    "tier": "research",
+    "url": "https://www.congress.gov/crs-product/R49353",
+    "text": "Congressional Research Service, <em>Overview of Continuing Appropriations for FY2027 (Division A of P.L. 119-103)</em>, R49353, September 2026."
+  },
+  "crs-usaid": {
+    "tier": "research",
+    "url": "https://www.everycrsreport.com/files/2025-09-05_IF10261_675e6d431c41d3c7bcbda03dda2ee4dd857e4c3e.html",
+    "text": "Congressional Research Service, <em>U.S. Agency for International Development: An Overview</em>, In Focus IF10261, updated September 5, 2025."
+  },
+  "ap-pocket": {
+    "tier": "press",
+    "url": "https://www.inquirer.com/politics/nation/trump-blocks-foreign-aid-billions-pocket-rescission-20250829.html",
+    "text": "Associated Press, “Trump blocks $4.9B in foreign aid Congress OK’d, using maneuver last seen nearly 50 years ago,” in the <em>Philadelphia Inquirer</em>, August 29, 2025."
+  },
+  "npr-court": {
+    "tier": "press",
+    "url": "https://www.npr.org/2025/09/26/nx-s1-5554825/supreme-court-trump-foreign-aid-pocket-rescission",
+    "text": "NPR, “Supreme Court allows Trump to withhold $4 billion in foreign aid,” September 26, 2025."
+  },
+  "oecd": {
+    "tier": "data",
+    "url": "https://www.oecd.org/en/about/news/press-releases/2026/04/international-aid-fell-sharply-in-2025-says-oecd.html",
+    "text": "OECD, “International aid fell sharply in 2025, says OECD,” press release on preliminary official development assistance data, April 9, 2026."
+  },
+  "bea": {
+    "tier": "data",
+    "url": "https://www.bea.gov/news/2026/direct-investment-country-and-industry-2025",
+    "text": "US Bureau of Economic Analysis, “Direct Investment by Country and Industry, 2025,” news release of July 21, 2026, with the detailed country and industry tables in BEA’s Interactive Data Application; retrieved December 11, 2026."
+  },
+  "wb": {
+    "tier": "data",
+    "url": "https://data.worldbank.org/indicator/BM.KLT.DINV.CD.WD?locations=US",
+    "text": "World Bank, World Development Indicators: foreign direct investment, net outflows and net inflows, balance of payments, current US dollars (BM.KLT.DINV.CD.WD and BX.KLT.DINV.CD.WD), United States. Last updated November 11, 2026."
+  },
+  "crs-dfc": {
+    "tier": "research",
+    "url": "https://www.everycrsreport.com/files/2026-05-01_IF11436_b265ce29edc83dfbde6aec7007f0bd1013907d99.html",
+    "text": "Congressional Research Service, <em>U.S. International Development Finance Corporation (DFC)</em>, In Focus IF11436, updated May 1, 2026."
+  },
+  "dfc": {
+    "tier": "press",
+    "url": "https://www.dfc.gov/media/press-releases/dfc-secures-expanded-authorities-fy26-ndaa-signed-law",
+    "text": "US International Development Finance Corporation, “DFC Secures Expanded Authorities with FY26 NDAA Signed into Law,” media release, December 2025."
+  },
+  "govexec": {
+    "tier": "press",
+    "url": "https://www.govexec.com/management/2026/12/stopgap-funding-bill-avert-government-shutdown-clears-early-senate-vote/417736/",
+    "text": "Government Executive, “Stopgap funding bill to avert government shutdown clears early Senate vote,” December 11, 2026."
+  }
+}
