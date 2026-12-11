@@ -76,7 +76,7 @@
     items.forEach(function (it) {
       var li = H("li", "", ul);
       var sw = H("i", it.shape || "", li);
-      if (it.shape === "line") sw.style.borderTopColor = col(it.key); else sw.style.background = col(it.key);
+      if (it.shape === "line" || it.shape === "dash") sw.style.borderTopColor = col(it.key); else sw.style.background = col(it.key);
       H("span", "", li, it.name);
     });
   }
@@ -86,7 +86,18 @@
   //        notes: [{i, s, below}], area, totalName, label }
   function xChart(root, cfg) {
     root.textContent = "";
-    if (cfg.series.length > 1) legend(root, cfg.series.map(function (s) { return { name: s.name, key: s.key, shape: cfg.kind === "line" ? "line" : "" }; }));
+    // A straight-line (least squares) trend through the first series, drawn dashed when asked for.
+    var trend = null;
+    if (cfg.trend) {
+      var tv = cfg.series[0].values, tn = tv.length, mx = (tn - 1) / 2, my = 0, sxy = 0, sxx = 0;
+      tv.forEach(function (v) { my += v / tn; });
+      tv.forEach(function (v, i) { sxy += (i - mx) * (v - my); sxx += (i - mx) * (i - mx); });
+      var slope = sxy / sxx;
+      trend = tv.map(function (v, i) { return my + slope * (i - mx); });
+    }
+    var legendItems = cfg.series.map(function (s) { return { name: s.name, key: s.key, shape: cfg.kind === "line" ? "line" : "" }; });
+    if (trend) legendItems.push({ name: cfg.trend, key: "v-ink2", shape: "dash" });
+    if (legendItems.length > 1) legend(root, legendItems);
     var W = Math.max(280, root.clientWidth);
     var narrow = W < 520;
     var Ht = narrow ? 250 : 320;
@@ -131,6 +142,7 @@
         var d = "";
         for (var i = 0; i < n; i++) d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(s.values[i]).toFixed(1);
         if (cfg.area) S("path", { d: d + "L" + X(n - 1).toFixed(1) + " " + Y(0) + "L" + X(0).toFixed(1) + " " + Y(0) + "Z", fill: col(s.key), opacity: 0.1 }, svg);
+        if (trend) S("line", { x1: X(0), y1: Y(trend[0]), x2: X(n - 1), y2: Y(trend[n - 1]), "class": "v-trend" }, svg);
         S("path", { d: d, "class": "v-line", stroke: col(s.key) }, svg);
         S("circle", { cx: X(n - 1), cy: Y(s.values[n - 1]), r: 4.5, fill: col(s.key), "class": "v-dot" }, svg);
       });
@@ -178,6 +190,7 @@
     function showAt(i) {
       cur = i;
       var rows = cfg.series.map(function (s) { return { key: s.key, name: s.name, value: cfg.fmt(s.values[i]) }; });
+      if (trend) rows.push({ key: "v-ink2", name: "Linear trend", value: cfg.fmt(trend[i]) });
       if (cfg.kind === "cols") {
         rows.reverse();
         var tot = 0; cfg.series.forEach(function (s) { tot += s.values[i]; });
@@ -328,8 +341,8 @@
   var charts = {
     "fa-trend": function (el) {
       xChart(el, {
-        kind: "line", area: true, x: Y_FA, tickEvery: 10, xPrefix: "Fiscal year ",
-        label: "Line chart of US foreign assistance obligations by fiscal year, 1946 to 2025, in constant fiscal year 2025 dollars.",
+        kind: "line", area: true, x: Y_FA, tickEvery: 10, xPrefix: "Fiscal year ", trend: "Linear trend, 1946–2025",
+        label: "Line chart of US foreign assistance obligations by fiscal year, 1946 to 2025, in constant fiscal year 2025 dollars, with a dashed straight-line trend.",
         yTitle: "US$ billion, constant FY2025 dollars",
         series: [{ name: "Obligations", key: "s1", values: pick(D.obl, Y_FA, function (v) { return v[1] / 1000; }) }],
         fmt: bn,

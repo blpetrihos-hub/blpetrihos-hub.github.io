@@ -90,12 +90,24 @@ def data_details(head, rows, num_cols):
             + table(None, head, rows, num_cols, plain_first=True) + "</details>")
 
 
+def trend_line():
+    """Least-squares straight line through obligations in constant dollars, 1946-2025 (US$ million)."""
+    v = [D["obl"][str(y)][1] for y in range(1946, 2026)]
+    n = len(v)
+    mx, my = (n - 1) / 2, sum(v) / n
+    slope = sum((i - mx) * (y - my) for i, y in enumerate(v)) / sum((i - mx) ** 2 for i in range(n))
+    fit = [my + slope * (i - mx) for i in range(n)]
+    r2 = 1 - sum((y - f) ** 2 for y, f in zip(v, fit)) / sum((y - my) ** 2 for y in v)
+    return dict(slope=slope, fit=fit, r2=r2)
+
+
 def chart_tables():
     t = {}
     yrs = [str(y) for y in range(1946, 2026)]
+    tr = trend_line()
     t["fa-trend"] = data_details(
-        ["Fiscal year", "Current US$ million", "Constant FY2025 US$ million"],
-        [[y, n0(D["obl"][y][0]), n0(D["obl"][y][1])] for y in yrs], (1, 2))
+        ["Fiscal year", "Current US$ million", "Constant FY2025 US$ million", "Linear trend, constant US$ million"],
+        [[y, n0(D["obl"][y][0]), n0(D["obl"][y][1]), n0(tr["fit"][i])] for i, y in enumerate(yrs)], (1, 2, 3))
     fy = [str(y) for y in range(1970, 2026)]
     t["fdi-flows"] = data_details(
         ["Year", "Outward, US$ billion", "Inward, US$ billion"],
@@ -286,6 +298,8 @@ def text_checks(body):
         ("three countries", b(three) + " of it"),
         ("disbursements", f"{1 - dis[2025][1] / dis[2024][1]:.0%}".replace("%", " percent")),
         ("cumulative", f"${sum(v[1] for v in o.values()) / 1e6:.1f} trillion"),
+        ("trend", f"about ${trend_line()['slope'] / 1000:.2f} billion a year, from ${trend_line()['fit'][0] / 1000:.0f} billion in 1946 to ${trend_line()['fit'][-1] / 1000:.0f} billion in 2025"),
+        ("trend fit", f"only {trend_line()['r2']:.0%}".replace("%", " percent of the year-to-year variation")),
         ("reconstruction average", f"${eras['1946–1952']['total'] / 7 / 1000:.0f} billion a year"),
         ("security 2024", f"{c[2024][0] / sum(c[2024]):.0%}".replace("%", " percent of the total")),
         ("security peak", b(c[2023][0]) + " in 2023"),

@@ -319,6 +319,7 @@ figure .fig-sub { font-family: var(--sans); font-size: 0.84rem; line-height: 1.4
 .viz .v-band.on { opacity: 0.06; }
 .viz .v-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .viz .v-dot { stroke: var(--v-surface); stroke-width: 2; }
+.viz .v-trend { stroke: var(--v-ink2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
 .viz .v-note circle { fill: var(--v-surface); stroke: var(--v-ink2); stroke-width: 1; }
 .viz .v-note text { fill: var(--v-ink); font-size: 11px; font-weight: 650; text-anchor: middle; }
 .viz .v-note line { stroke: var(--v-ink2); stroke-width: 1; }
@@ -332,6 +333,7 @@ figure .fig-sub { font-family: var(--sans); font-size: 0.84rem; line-height: 1.4
 .viz-legend li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
 .viz-legend i { flex: none; width: 11px; height: 11px; border-radius: 3px; }
 .viz-legend i.line { height: 0; width: 16px; border-top: 2.5px solid; border-radius: 0; background: none !important; }
+.viz-legend i.dash { height: 0; width: 18px; border-top: 2px dashed; border-radius: 0; background: none !important; }
 .viz-legend i.tick { width: 2px; height: 13px; border-radius: 0; }
 
 .viz-notes { list-style: none; counter-reset: vn; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 22px; padding: 0; margin: 12px 0 0; font-family: var(--sans); font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
