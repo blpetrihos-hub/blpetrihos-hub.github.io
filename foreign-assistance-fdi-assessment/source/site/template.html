@@ -13,7 +13,12 @@
 <meta property="og:description" content="$description$">
 <meta property="og:url" content="$page_url$">
 <meta property="og:site_name" content="$brand$">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="$page_url$assets/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aid and Investment as Statecraft: US foreign assistance and foreign direct investment, 1946 to 2026. Research brief.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="$page_url$">
 <!-- The site's mark: a navy field with one corner held in ochre, as on the companion paper. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cstyle%3E.n%7Bfill:%231f3a5f%7D.a%7Bfill:%23a5741a%7D@media (prefers-color-scheme:dark)%7B.n%7Bfill:%23a9c4ea%7D.a%7Bfill:%23e0b25a%7D%7D%3C/style%3E%3Cpath class='n' d='M7 2.5h10a4.5 4.5 0 0 1 4.5 4.5v3.7a1.1 1.1 0 0 1-1.1 1.1h-7.5a1.1 1.1 0 0 0-1.1 1.1v7.5a1.1 1.1 0 0 1-1.1 1.1H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5z'/%3E%3Cpath class='a' d='M14.9 13.6h5.5a1.1 1.1 0 0 1 1.1 1.1V17a4.5 4.5 0 0 1-4.5 4.5h-2.1a1.1 1.1 0 0 1-1.1-1.1v-5.7a1.1 1.1 0 0 1 1.1-1.1z'/%3E%3C/svg%3E">
@@ -43,7 +48,7 @@
     <nav class="topnav" aria-label="Site">
       <a href="./" aria-current="page">Brief</a>
       <a href="#sources">Sources</a>
-      <a class="btn btn-small" href="data/data.json" download="foreign-assistance-fdi-data.json">Data</a>
+      <a class="btn btn-small" href="$pdf_file$" download>PDF</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
         <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" fill="currentColor"/></svg>
@@ -59,9 +64,13 @@
     <p class="subtitle">$subtitle$</p>
     <p class="preparedfor">$preparedfor$</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#summary">Read the key findings</a>
+      <a class="btn btn-primary" href="$pdf_file$" download>
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v11m0 0-4.2-4.2M12 14l4.2-4.2M4.5 17.5v2a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download the PDF
+      </a>
+      <a class="btn" href="#summary">Read the key findings</a>
       <a class="btn" href="#fig-1">See how the money moves</a>
-      <a class="btn" href="data/data.json" download="foreign-assistance-fdi-data.json">Download the data</a>
+      <a class="btn" href="data/data.json" download="foreign-assistance-fdi-data.json">Get the data</a>
     </div>
     <dl class="facts">
       <div><dt>Foreign assistance obligated</dt><dd>$fa_2025$ <small>fiscal year 2025</small></dd></div>

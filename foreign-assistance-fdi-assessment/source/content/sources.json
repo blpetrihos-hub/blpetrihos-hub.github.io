@@ -26,8 +26,8 @@
   },
   "crs-fy27": {
     "tier": "research",
-    "url": "https://www.congress.gov/crs-product/R48956",
-    "text": "Congressional Research Service, <em>National Security, Department of State, and Related Programs: FY2027 Budget and Appropriations</em>, R48956, July 30, 2026."
+    "url": "https://www.everycrsreport.com/reports/R48956.html",
+    "text": "Congressional Research Service, <em>National Security, Department of State, and Related Programs: FY2027 Budget and Appropriations</em>, R48956, updated December 4, 2026."
   },
   "crs-cr": {
     "tier": "research",
@@ -42,7 +42,7 @@
   "ap-pocket": {
     "tier": "press",
     "url": "https://www.inquirer.com/politics/nation/trump-blocks-foreign-aid-billions-pocket-rescission-20250829.html",
-    "text": "Associated Press, “Trump blocks $4.9B in foreign aid Congress OK’d, using maneuver last seen nearly 50 years ago,” in the <em>Philadelphia Inquirer</em>, August 29, 2025."
+    "text": "Josh Boak, Associated Press, “Trump blocks $4.9B in foreign aid Congress OK’d, using maneuver last seen nearly 50 years ago,” in the <em>Philadelphia Inquirer</em>, August 29, 2025."
   },
   "npr-court": {
     "tier": "press",
@@ -72,7 +72,7 @@
   "dfc": {
     "tier": "press",
     "url": "https://www.dfc.gov/media/press-releases/dfc-secures-expanded-authorities-fy26-ndaa-signed-law",
-    "text": "US International Development Finance Corporation, “DFC Secures Expanded Authorities with FY26 NDAA Signed into Law,” media release, December 2025."
+    "text": "US International Development Finance Corporation, “DFC Secures Expanded Authorities with FY26 NDAA Signed into Law,” media release, December 18, 2025."
   },
   "govexec": {
     "tier": "press",

@@ -285,8 +285,8 @@ a.footnote-back { text-decoration: none; font-family: var(--sans); margin-left: 
 /* Figures sit on the page's own surface so they follow the theme. */
 figure { background: var(--surface); }
 figcaption { color: var(--muted); border-top-color: var(--rule); }
-figure > .fig-title { font-family: var(--sans); font-size: 0.98rem; font-weight: 650; line-height: 1.3; color: var(--text); margin: 0 0 2px; text-wrap: balance; }
-figure > .fig-sub { font-family: var(--sans); font-size: 0.84rem; line-height: 1.4; color: var(--muted); margin: 0 0 12px; }
+figure .fig-title { font-family: var(--sans); font-size: 0.98rem; font-weight: 650; line-height: 1.3; color: var(--text); margin: 0 0 2px; text-wrap: balance; }
+figure .fig-sub { font-family: var(--sans); font-size: 0.84rem; line-height: 1.4; color: var(--muted); margin: 0 0 12px; }
 
 /* Chart tokens. The six series colours are a fixed, ordered set checked for colour-blind
    separation on each surface; the dark values are the same hues stepped for the dark surface. */
@@ -439,4 +439,40 @@ table .neg { color: var(--muted); }
   .viz-tip, details.viz-data, .hero-actions { display: none !important; }
   .flow-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   figure { break-inside: avoid; }
+}
+
+/* Print and PDF: always the light palette, whatever theme the reader is using on screen. */
+@media print {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --bg: #ffffff; --surface: #ffffff; --text: #1c2430; --muted: #5b6573; --rule: #dcdfe4; --navy: #1f3a5f;
+    --link: #1f4f8a; --accent: #a5741a; --accent-text: #8c5f10; --box: #f1f3f7; --box-edge: #1f3a5f; --shadow: none;
+  }
+  :root .viz, :root[data-theme="dark"] .viz, :root:not([data-theme="light"]) .viz {
+    --v-surface: #ffffff; --v-ink: #1c2430; --v-ink2: #5b6573; --v-grid: #e8e9ec; --v-axis: #c3c7ce;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s0: #a4abb6;
+  }
+  @page { size: letter; margin: 0.8in 0.85in; }
+  html { scroll-behavior: auto; }
+  body { font-size: 10.5pt; line-height: 1.5; }
+  .hero { border: 0; background: none; }
+  .hero-inner { padding: 0 0 18pt; }
+  .title { font-size: 30pt; max-width: none; }
+  .subtitle { font-size: 12.5pt; max-width: none; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .paper h2 { font-size: 16pt; margin-top: 20pt; break-after: avoid; }
+  .paper h3 { font-size: 12pt; break-after: avoid; }
+  .paper p, .paper li { orphans: 3; widows: 3; }
+  figure { box-shadow: none; padding: 10pt 10pt 8pt; margin: 14pt 0; }
+  figure.flow { break-inside: auto; }
+  .flow-main, .flow-band, .viz, .viz-notes, .keyjudgments li { break-inside: avoid; }
+  .flow-steps li { font-size: 8.6pt; padding: 6px 8px 7px; margin-top: 16px; }
+  .flow-steps li::before { top: -16px; height: 15px; }
+  .flow-cards li { font-size: 8.6pt; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  .paper .table-wrap > table { min-width: 0; font-size: 8.8pt; }
+  tr { break-inside: avoid; }
+  .footer { background: none; }
+  .footer-inner { padding: 14pt 0 0; }
+  section.footnotes { font-size: 8.8pt; }
+  a.footnote-ref { color: inherit; }
 }

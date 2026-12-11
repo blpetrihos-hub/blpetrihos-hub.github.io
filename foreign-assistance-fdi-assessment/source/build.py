@@ -29,6 +29,7 @@ META = dict(
     disclaimer="This is an independent research brief. It has not been reviewed, published or endorsed by the Gates Global Policy Center or William &amp; Mary.",
     description="How US foreign assistance is appropriated, how much has been spent since 1946, on what and for whom, set beside US foreign direct investment. Nine charts drawn from official data.",
     page_url="https://blpetrihos-hub.github.io/foreign-assistance-fdi-assessment/",
+    pdf_file="Aid_and_Investment_as_Statecraft.pdf",
     repo_url="https://github.com/blpetrihos-hub/blpetrihos-hub.github.io/tree/main/foreign-assistance-fdi-assessment",
 )
 
@@ -205,7 +206,7 @@ def build_body():
     tiers = {"data": "Official data", "law": "Official document", "research": "Research service", "press": "News and releases"}
     notes = ['<section id="sources" class="level2 unnumbered footnotes" role="doc-endnotes">',
              '<h2 data-id="sources" unnumbered>Sources</h2>',
-             '<p>Numbered in the order they are first cited. Each was opened and read for this brief; none is cited from memory.</p>',
+             '<p>Numbered in the order they are first cited. The data files were queried directly, and every document was consulted at the address shown on December 11, 2026. Congressional Research Service reports were read in the public copies linked here.</p>',
              '<ol class="source-list">']
     for i, key in enumerate(order, 1):
         s = SOURCES[key]
@@ -241,15 +242,87 @@ def build_body():
             toc.append("<ul>")
             open_sub = True
         toc.append(f'<li><a href="#{sid}" id="toc-{sid}"><span class="toc-section-number">{sec}.{subsec}</span> {text}</a></li>')
-        return f'<h3 data-number="{sec}.{subsec}"><span class="header-section-number">{sec}.{subsec}</span> {text}</h3>'
+        return f'<h3 id="{sid}" data-number="{sec}.{subsec}"><span class="header-section-number">{sec}.{subsec}</span> {text}</h3>'
     body = re.sub(r"<h([23])((?: [a-z-]+=\"[^\"]*\"| unnumbered)*)>(.*?)</h\1>", heading, body)
     if open_sub:
         toc.append("</ul>")
     toc.append("</li></ul>")
+    ids = set(re.findall(r'\bid="([^"]+)"', body))
+    dead = sorted({h for h in re.findall(r'href="#([^"]+)"', body + "\n".join(toc)) if h not in ids})
+    if dead:
+        raise SystemExit(f"links to places that do not exist: {dead}")
     left = re.findall(r"\{\{[^}]+\}\}", body)
     if left:
         raise SystemExit(f"unfilled markers: {left}")
     return body, "\n".join(toc), len(order)
+
+
+# ---------------------------------------------------------------------------------------------------
+# Numbers quoted in the text, recomputed from the data. The build stops if the text and data disagree.
+# ---------------------------------------------------------------------------------------------------
+def text_checks(body):
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    text = re.sub(r"\s+", " ", text)
+    o = {int(k): v for k, v in D["obl"].items()}
+    c = {int(k): v for k, v in D["cat"].items()}
+    a = {int(k): v for k, v in D["ag"].items()}
+    dis = {int(k): v for k, v in D["dis"].items()}
+    tot = D["usdia_total"]
+    hosts = D["usdia_hosts"]
+    reg = dict(D["usdia_regions"])
+    eras = {e["label"]: e for e in D["eras"]}
+    b = lambda v: f"${v / 1000:,.1f} billion"
+    drop = min(range(1947, 2026), key=lambda y: o[y][1] / o[y - 1][1])
+    three = sum(r[1] - r[2] for r in D["recent"][:2]) + (D["recent_other"][2][1] - D["recent_other"][2][2])
+    facts = [
+        ("1949 peak", b(o[1949][1]) + " in 1949"),
+        ("1997 low", b(o[1997][1]) + " in 1997"),
+        ("2023 high", b(o[2023][1]) + " in 2023"),
+        ("2025 total", b(o[2025][1]) + " in 2025"),
+        ("2025 fall", f"{1 - o[2025][1] / o[2024][1]:.0%}".replace("%", " percent") + " below 2024"),
+        ("2025 fall in dollars", b(o[2024][1] - o[2025][1]) + ", or 45 percent"),
+        ("steepest since", "since 1948" if drop == 1948 and sorted(range(1947, 2026), key=lambda y: o[y][1] / o[y - 1][1])[1] == 2025 else None),
+        ("lowest since 2002", "lowest since 2002" if max(y for y in range(1946, 2025) if o[y][1] < o[2025][1]) == 2002 else None),
+        ("three countries", b(three) + " of it"),
+        ("disbursements", f"{1 - dis[2025][1] / dis[2024][1]:.0%}".replace("%", " percent")),
+        ("cumulative", f"${sum(v[1] for v in o.values()) / 1e6:.1f} trillion"),
+        ("reconstruction average", f"${eras['1946–1952']['total'] / 7 / 1000:.0f} billion a year"),
+        ("security 2024", f"{c[2024][0] / sum(c[2024]):.0%}".replace("%", " percent of the total")),
+        ("security peak", b(c[2023][0]) + " in 2023"),
+        ("humanitarian cut", f"falling {1 - c[2025][6] / c[2024][6]:.0%}".replace("%", " percent")),
+        ("democracy cut", f"a fall of {1 - c[2025][1] / c[2024][1]:.0%}".replace("%", " percent")),
+        ("health 2021", b(c[2021][2]) + " in 2021"),
+        ("economic 2023", b(c[2022][4]) + " and then " + b(c[2023][4])),
+        ("accounts", f"{sum(x[2] for x in D['accounts24']) / o[2024][1]:.0%}".replace("%", " percent of fiscal year 2024 obligations")),
+        ("USAID share", f"{sum(a[y][0] for y in range(2001, 2025)) / sum(a[y][8] for y in range(2001, 2025)):.0%}".replace("%", " percent of all obligations")),
+        ("USAID 2024", b(a[2024][0]) + " in 2024 alone"),
+        ("State 2024", f"{a[2024][2] / a[2024][8]:.0%}".replace("%", " percent in 2024")),
+        ("Defense 2024", f"the Defense Department {(a[2024][1] + a[2024][7]) / a[2024][8]:.0%}".replace("%", " percent")),
+        ("USAID 2025", b(a[2025][0]) + " of obligations"),
+        ("Ukraine 2025", f"{D['recent'][0][2] / o[2025][1]:.0%}".replace("%", " percent of the total")),
+        ("Ukraine period", f"{eras['2022–2025']['top'][0][1] / eras['2022–2025']['total']:.0%}".replace("%", " percent of everything obligated")),
+        ("Europe reconstruction", f"{eras['1946–1952']['reg']['Europe and Eurasia'] / eras['1946–1952']['total']:.0%}".replace("%", " percent of obligations during reconstruction")),
+        ("Europe now", f"at {eras['2022–2025']['reg']['Europe and Eurasia'] / eras['2022–2025']['total']:.0%}".replace("%", " percent")),
+        ("countries", f"{D['countries_with_obligations']['2025']} countries and territories, down from {D['countries_with_obligations']['2024']}"),
+        ("position", f"${tot / 1e6:.2f} trillion"),
+        ("top five hosts", f"hold {sum(v for _, v in hosts[:5]) / tot:.0%}".replace("%", " percent of the position")),
+        ("top ten hosts", f"ten largest hosts hold {sum(v for _, v in hosts[:10]) / tot:.0%}".replace("%", " percent")),
+        ("Africa", f"Africa {reg['Africa'] / tot:.1%}".replace("%", " percent") + f", or ${reg['Africa'] / 1000:.1f} billion"),
+        ("Europe share", f"Europe has {reg['Europe'] / tot:.1%}".replace("%", " percent")),
+        ("holding companies", f"{D['usdia_industry'][0][1] / tot:.1%}".replace("%", " percent of the position")),
+        ("flows 2025", f"${D['fdi_out']['2025']:.1f} billion, eight times" if 7.5 <= D["fdi_out"]["2025"] * 1000 / o[2025][0] < 8.5 else None),
+        ("ten-year flows", f"${sum(D['fdi_out'][str(y)] for y in range(2016, 2026)) / 10:.0f} billion a year and inward flows ${sum(D['fdi_in'][str(y)] for y in range(2016, 2026)) / 10:.0f} billion"),
+        ("ceiling share", f"{205000 / tot:.1%}".replace("%", " percent of the US direct investment position")),
+        ("request multiple", "almost six times" if 5.5 < D["titles_total"][2] / D["titles_total"][1] < 6 else None),
+        ("enacted change", f"{1 - D['titles_total'][2] / D['titles_total'][0]:.1%}".replace("%", " percent below the year before")),
+    ]
+    bad = [name for name, s in facts if s is None or s not in text]
+    if bad:
+        for name, s in facts:
+            if name in bad:
+                print("  text does not say:", name, "->", s)
+        raise SystemExit(f"{len(bad)} figure(s) in the text do not match the data")
+    return len(facts)
 
 
 def reading_time(body):
@@ -262,6 +335,7 @@ def reading_time(body):
 
 def main():
     body, toc, count = build_body()
+    checked = text_checks(body)
     css = (ROOT / "site" / "base.css").read_text(encoding="utf-8") + (ROOT / "site" / "extra.css").read_text(encoding="utf-8")
     css = css.replace("/* Technology Policy as Statecraft: site styles.", "/* Aid and Investment as Statecraft: site styles.")
     js_site = (ROOT / "site" / "site.js").read_text(encoding="utf-8")
@@ -292,7 +366,7 @@ def main():
     card = ROOT / "site" / "card.png"
     if card.exists():
         shutil.copy(card, DOCS / "assets" / "card.png")
-    print(f"wrote docs/  ({count} sources, about {reading_time(body)} minutes to read)")
+    print(f"wrote docs/  ({count} sources, {checked} figures in the text checked against the data, about {reading_time(body)} minutes to read)")
 
 
 if __name__ == "__main__":
