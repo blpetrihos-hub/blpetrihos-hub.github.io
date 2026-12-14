@@ -106,11 +106,11 @@ def chart_tables():
     yrs = [str(y) for y in range(1946, 2026)]
     tr = trend_line()
     t["fa-trend"] = data_details(
-        ["Fiscal year", "Current US$ million", "Constant FY2025 US$ million", "Linear trend, constant US$ million"],
+        ["Fiscal year", "Not adjusted for inflation, US$ million", "Adjusted for inflation (2025 dollars), US$ million", "Linear trend, adjusted, US$ million"],
         [[y, n0(D["obl"][y][0]), n0(D["obl"][y][1]), n0(tr["fit"][i])] for i, y in enumerate(yrs)], (1, 2, 3))
     fy = [str(y) for y in range(1970, 2026)]
     t["fdi-flows"] = data_details(
-        ["Year", "Outward, US$ billion", "Inward, US$ billion"],
+        ["Year", "US companies investing abroad, US$ billion", "Foreign companies investing in the US, US$ billion"],
         [[y, f'{D["fdi_out"][y]:,.1f}'.replace("-", "−"), f'{D["fdi_in"][y]:,.1f}'] for y in fy], (1, 2))
     y21 = [str(y) for y in range(2001, 2026)]
     groups = [("Peace and security", [0]), ("Health", [2]), ("Humanitarian", [6]), ("Economic development", [4]),
@@ -126,12 +126,12 @@ def chart_tables():
         (1, 2, 3, 4, 5))
     tot = D["usdia_total"]
     t["fdi-industry"] = data_details(
-        ["Industry of the foreign affiliate", "US$ million", "Share"],
+        ["Industry of the business owned abroad", "US$ million", "Share"],
         [[n, n0(v), f"{v / tot:.1%}"] for n, v in D["usdia_industry"]] + [["All industries", n0(tot), "100.0%"]], (1, 2))
     order = D["regions"]
     short = {"Europe and Eurasia": "Europe, Eurasia", "East Asia and Oceania": "East Asia, Oceania",
              "South and Central Asia": "South, Central Asia", "Middle East and North Africa": "Middle East, N. Africa",
-             "Sub-Saharan Africa": "Sub-Saharan Africa", "Western Hemisphere": "Western Hemisphere", "World": "No region"}
+             "Sub-Saharan Africa": "Sub-Saharan Africa", "Western Hemisphere": "Western Hemisphere", "World": "Worldwide"}
     t["fa-regions"] = data_details(
         ["Period"] + [short[r] for r in order] + ["Total"],
         [[e["label"]] + [n0(e["reg"][r]) for r in order] + [n0(e["total"])] for e in D["eras"]], tuple(range(1, 9)))
@@ -153,25 +153,25 @@ def named_tables():
                      f"{fy26:,.0f}".replace("-", "−"), chg])
     tt = D["titles_total"]
     t["table-titles"] = table(
-        "Table 1. The fiscal year 2026 appropriation by title, against fiscal year 2025 and the President’s request (US$ million).",
+        "Table 1. Money Congress approved for fiscal year 2026, by title of the bill, against fiscal year 2025 and the President’s request (US$ million, not adjusted for inflation).",
         ["Title and what it funds", "FY2025 enacted", "FY2026 request", "FY2026 enacted", "Change"], rows, (1, 2, 3, 4),
-        foot=["Total, net of rescissions", f"{tt[0]:,.0f}", f"{tt[1]:,.0f}", f"{tt[2]:,.0f}", f"{tt[2] / tt[0] - 1:+.1%}".replace("-", "−")],
+        foot=["Total, after cancellations", f"{tt[0]:,.0f}", f"{tt[1]:,.0f}", f"{tt[2]:,.0f}", f"{tt[2] / tt[0] - 1:+.1%}".replace("-", "−")],
         tid="table-1")
     t["table-accounts"] = table(
-        "Table 2. The ten largest funding accounts by obligations, fiscal year 2024 (constant FY2025 US$ million).",
-        ["Account", "Appropriated to", "Obligations", "Share of all obligations"],
+        "Table 2. The ten accounts with the most aid committed, fiscal year 2024 (US$ million, adjusted for inflation to 2025 dollars).",
+        ["Account", "Money given to", "Aid committed", "Share of all aid committed"],
         [[a, ag, n0(v), f'{v / D["obl"]["2024"][1]:.1%}'] for ag, a, v in D["accounts24"]], (2, 3), tid="table-2")
     rows = []
     for e in D["eras"]:
         top = "; ".join(f"{n} ({v / 1000:,.1f})" for n, v in e["top"])
         rows.append([f'{e["label"]}<br><span class="sub">{e["name"]}</span>', money(e["total"], 0), top, f'{e["top"][0][1] / e["total"]:.0%}'])
     t["table-eras"] = table(
-        "Table 3. The five largest country recipients in each period (obligations, constant FY2025 US$ billion).",
+        "Table 3. The five countries that received the most in each period (aid committed, US$ billion, adjusted for inflation to 2025 dollars).",
         ["Period", "Total", "Five largest recipients", "Largest’s share"], rows, (1, 3), tid="table-3")
     rows = [[n, money(a, 2), money(f, 2) if f >= 1000 else f"${f:,.0f} m"] for n, a, f in D["overlap"]]
     t["table-overlap"] = table(
         "Table 4. Aid and investment in eight of the largest aid recipients of fiscal year 2025.",
-        ["Country", "Aid obligated, FY2025", "US direct investment position, end of 2025"], rows, (1, 2), tid="table-4")
+        ["Country", "Aid committed, FY2025", "Owned by US companies there, end of 2025"], rows, (1, 2), tid="table-4")
     return t
 
 
@@ -307,26 +307,26 @@ def text_checks(body):
         ("democracy cut", f"a fall of {1 - c[2025][1] / c[2024][1]:.0%}".replace("%", " percent")),
         ("health 2021", b(c[2021][2]) + " in 2021"),
         ("economic 2023", b(c[2022][4]) + " and then " + b(c[2023][4])),
-        ("accounts", f"{sum(x[2] for x in D['accounts24']) / o[2024][1]:.0%}".replace("%", " percent of fiscal year 2024 obligations")),
-        ("USAID share", f"{sum(a[y][0] for y in range(2001, 2025)) / sum(a[y][8] for y in range(2001, 2025)):.0%}".replace("%", " percent of all obligations")),
+        ("accounts", f"{sum(x[2] for x in D['accounts24']) / o[2024][1]:.0%}".replace("%", " percent of the aid committed in fiscal year 2024")),
+        ("USAID share", f"{sum(a[y][0] for y in range(2001, 2025)) / sum(a[y][8] for y in range(2001, 2025)):.0%}".replace("%", " percent of all aid committed")),
         ("USAID 2024", b(a[2024][0]) + " in 2024 alone"),
         ("State 2024", f"{a[2024][2] / a[2024][8]:.0%}".replace("%", " percent in 2024")),
         ("Defense 2024", f"the Defense Department {(a[2024][1] + a[2024][7]) / a[2024][8]:.0%}".replace("%", " percent")),
-        ("USAID 2025", b(a[2025][0]) + " of obligations"),
+        ("USAID 2025", b(a[2025][0]) + " of commitments"),
         ("Ukraine 2025", f"{D['recent'][0][2] / o[2025][1]:.0%}".replace("%", " percent of the total")),
-        ("Ukraine period", f"{eras['2022–2025']['top'][0][1] / eras['2022–2025']['total']:.0%}".replace("%", " percent of everything obligated")),
-        ("Europe reconstruction", f"{eras['1946–1952']['reg']['Europe and Eurasia'] / eras['1946–1952']['total']:.0%}".replace("%", " percent of obligations during reconstruction")),
+        ("Ukraine period", f"{eras['2022–2025']['top'][0][1] / eras['2022–2025']['total']:.0%}".replace("%", " percent of all aid committed from 2022")),
+        ("Europe reconstruction", f"{eras['1946–1952']['reg']['Europe and Eurasia'] / eras['1946–1952']['total']:.0%}".replace("%", " percent of aid committed during reconstruction")),
         ("Europe now", f"at {eras['2022–2025']['reg']['Europe and Eurasia'] / eras['2022–2025']['total']:.0%}".replace("%", " percent")),
         ("countries", f"{D['countries_with_obligations']['2025']} countries and territories, down from {D['countries_with_obligations']['2024']}"),
         ("position", f"${tot / 1e6:.2f} trillion"),
-        ("top five hosts", f"hold {sum(v for _, v in hosts[:5]) / tot:.0%}".replace("%", " percent of the position")),
+        ("top five hosts", f"hold {sum(v for _, v in hosts[:5]) / tot:.0%}".replace("%", " percent of the total")),
         ("top ten hosts", f"ten largest hosts hold {sum(v for _, v in hosts[:10]) / tot:.0%}".replace("%", " percent")),
         ("Africa", f"Africa {reg['Africa'] / tot:.1%}".replace("%", " percent") + f", or ${reg['Africa'] / 1000:.1f} billion"),
         ("Europe share", f"Europe has {reg['Europe'] / tot:.1%}".replace("%", " percent")),
-        ("holding companies", f"{D['usdia_industry'][0][1] / tot:.1%}".replace("%", " percent of the position")),
+        ("holding companies", f"{D['usdia_industry'][0][1] / tot:.1%}".replace("%", " percent of the total")),
         ("flows 2025", f"${D['fdi_out']['2025']:.1f} billion, eight times" if 7.5 <= D["fdi_out"]["2025"] * 1000 / o[2025][0] < 8.5 else None),
-        ("ten-year flows", f"${sum(D['fdi_out'][str(y)] for y in range(2016, 2026)) / 10:.0f} billion a year and inward flows ${sum(D['fdi_in'][str(y)] for y in range(2016, 2026)) / 10:.0f} billion"),
-        ("ceiling share", f"{205000 / tot:.1%}".replace("%", " percent of the US direct investment position")),
+        ("ten-year flows", f"${sum(D['fdi_out'][str(y)] for y in range(2016, 2026)) / 10:.0f} billion a year abroad, and foreign companies ${sum(D['fdi_in'][str(y)] for y in range(2016, 2026)) / 10:.0f} billion"),
+        ("ceiling share", f"{205000 / tot:.1%}".replace("%", " percent of everything US companies own abroad")),
         ("request multiple", "almost six times" if 5.5 < D["titles_total"][2] / D["titles_total"][1] < 6 else None),
         ("enacted change", f"{1 - D['titles_total'][2] / D['titles_total'][0]:.1%}".replace("%", " percent below the year before")),
     ]

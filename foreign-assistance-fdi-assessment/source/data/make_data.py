@@ -66,7 +66,7 @@ titles = [
  ["Title IV","International security assistance",8933.01,6145.00,8883.01],
  ["Title V","Multilateral assistance",2135.22,1376.94,1870.14],
  ["Title VI","Export and investment assistance",757.31,287.46,723.31],
- ["Title VII","General provisions and rescissions",-1052.83,-22301.90,-1561.53],
+ ["Title VII","General provisions and cancellations of earlier funds",-1052.83,-22301.90,-1561.53],
 ]
 titles_total = [51877.45, 8842.35, 50074.00]
 

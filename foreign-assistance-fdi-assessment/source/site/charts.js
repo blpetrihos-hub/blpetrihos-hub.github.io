@@ -249,7 +249,8 @@
     })));
     var valW = seg ? 0 : 10 + Math.max.apply(null, cfg.rows.map(function (r) { return textWidth(cfg.fmt(r.value), 12, 600); }));
     var bh = seg ? 26 : 16;
-    var rowH = stacked ? bh + (cfg.rows[0].sub ? 40 : 24) + 12 : Math.max(bh + 14, cfg.rows[0].sub ? 44 : 0);
+    var anySub = cfg.rows.some(function (r) { return !!r.sub; });
+    var rowH = stacked ? bh + (anySub ? 40 : 24) + 12 : Math.max(bh + 14, anySub ? 44 : 0);
     var top = 4;
     var Ht = top + rowH * cfg.rows.length + 2;
     var hasRef = cfg.rows.some(function (r) { return r.ref !== undefined && r.ref !== null; });
@@ -335,16 +336,16 @@
   function pick(obj, ys, f) { return ys.map(function (y) { return f(obj[y]); }); }
   var REG_KEYS = { "Europe and Eurasia": "s1", "East Asia and Oceania": "s2", "South and Central Asia": "s3", "Middle East and North Africa": "s4", "Sub-Saharan Africa": "s5", "Western Hemisphere": "s6", "World": "s0" };
   var REG_ORDER = ["Europe and Eurasia", "East Asia and Oceania", "South and Central Asia", "Middle East and North Africa", "Sub-Saharan Africa", "Western Hemisphere", "World"];
-  function regName(n) { return n === "World" ? "Not assigned to a region" : n; }
+  function regName(n) { return n === "World" ? "Worldwide, not tied to one country" : n; }
   function pct(a, b) { var c = (a / b - 1) * 100; return (c < 0 ? "−" : "+") + Math.abs(Math.round(c)) + "%"; }
 
   var charts = {
     "fa-trend": function (el) {
       xChart(el, {
         kind: "line", area: true, x: Y_FA, tickEvery: 10, xPrefix: "Fiscal year ", trend: "Linear trend, 1946–2025",
-        label: "Line chart of US foreign assistance obligations by fiscal year, 1946 to 2025, in constant fiscal year 2025 dollars, with a dashed straight-line trend.",
-        yTitle: "US$ billion, constant FY2025 dollars",
-        series: [{ name: "Obligations", key: "s1", values: pick(D.obl, Y_FA, function (v) { return v[1] / 1000; }) }],
+        label: "Line chart of US foreign aid committed each year, 1946 to 2025, adjusted for inflation, with a dashed straight-line trend.",
+        yTitle: "US$ billion, adjusted for inflation (2025 dollars)",
+        series: [{ name: "Aid committed", key: "s1", values: pick(D.obl, Y_FA, function (v) { return v[1] / 1000; }) }],
         fmt: bn,
         notes: [{ i: 1949 - 1946 }, { i: 1972 - 1946 }, { i: 1979 - 1946 }, { i: 1997 - 1946, below: true }, { i: 2010 - 1946 }, { i: 2023 - 1946 }, { i: 2025 - 1946, below: true }]
       });
@@ -352,11 +353,11 @@
     "fdi-flows": function (el) {
       xChart(el, {
         kind: "line", x: Y_FDI, tickEvery: 10,
-        label: "Line chart of US direct investment flows, 1970 to 2025: outward flows from the United States and inward flows to it, in current dollars.",
-        yTitle: "US$ billion, current dollars",
+        label: "Line chart of money invested each year, 1970 to 2025, by US companies in businesses abroad and by foreign companies in US businesses, not adjusted for inflation.",
+        yTitle: "US$ billion, not adjusted for inflation",
         series: [
-          { name: "Outward: US direct investment abroad", key: "s1", values: pick(D.fdi_out, Y_FDI, function (v) { return v; }) },
-          { name: "Inward: foreign direct investment in the United States", key: "s2", values: pick(D.fdi_in, Y_FDI, function (v) { return v; }) }
+          { name: "Money US companies invest in businesses abroad", key: "s1", values: pick(D.fdi_out, Y_FDI, function (v) { return v; }) },
+          { name: "Money foreign companies invest in US businesses", key: "s2", values: pick(D.fdi_in, Y_FDI, function (v) { return v; }) }
         ],
         fmt: bn,
         notes: [{ i: 2007 - 1970, s: 0 }, { i: 2015 - 1970, s: 1 }, { i: 2018 - 1970, s: 0, below: true }]
@@ -366,8 +367,8 @@
       function c(idx) { return pick(D.cat, Y_21, function (v) { var t = 0; idx.forEach(function (i) { t += v[i]; }); return t / 1000; }); }
       xChart(el, {
         kind: "cols", x: Y_21, tickEvery: 5, xPrefix: "Fiscal year ",
-        label: "Stacked column chart of US foreign assistance obligations by category, fiscal years 2001 to 2025, in constant fiscal year 2025 dollars.",
-        yTitle: "US$ billion, constant FY2025 dollars",
+        label: "Stacked column chart of US foreign aid committed each year by purpose, 2001 to 2025, adjusted for inflation.",
+        yTitle: "US$ billion, adjusted for inflation (2025 dollars)",
         series: [
           { name: "Peace and security", key: "s1", values: c([0]) },
           { name: "Health", key: "s2", values: c([2]) },
@@ -383,8 +384,8 @@
       function a(f) { return pick(D.ag, Y_21, function (v) { return f(v) / 1000; }); }
       xChart(el, {
         kind: "cols", x: Y_21, tickEvery: 5, xPrefix: "Fiscal year ",
-        label: "Stacked column chart of US foreign assistance obligations by the agency that managed the money, fiscal years 2001 to 2025.",
-        yTitle: "US$ billion, constant FY2025 dollars",
+        label: "Stacked column chart of US foreign aid committed each year by the agency that ran the program, 2001 to 2025.",
+        yTitle: "US$ billion, adjusted for inflation (2025 dollars)",
         series: [
           { name: "USAID", key: "s1", values: a(function (v) { return v[0]; }) },
           { name: "State Department", key: "s2", values: a(function (v) { return v[2]; }) },
@@ -396,17 +397,18 @@
     },
     "fdi-industry": function (el) {
       rowChart(el, {
-        label: "Bar chart of the US direct investment position abroad at the end of 2025, by industry of the foreign affiliate.",
+        label: "Bar chart of what US companies owned abroad at the end of 2025, by industry of the business owned.",
         key: "s1", fmt: function (v) { return "$" + num(v) + " bn"; },
         rows: D.usdia_industry.map(function (r) {
           var share = (r[1] / D.usdia_total * 100).toFixed(1) + "%";
-          return { label: r[0], value: Math.round(r[1] / 1000), aria: share + " of the total", tip: [{ key: "s1", name: "Position, end of 2025", value: "$" + num(r[1] / 1000, 1) + " bn" }, { name: "Share of the total", value: share }] };
+          var hc = /^Holding companies/.test(r[0]);
+          return { label: hc ? "Holding companies" : r[0], sub: hc ? "firms that exist only to own other firms" : undefined, value: Math.round(r[1] / 1000), aria: share + " of the total", tip: [{ key: "s1", name: "Owned, end of 2025", value: "$" + num(r[1] / 1000, 1) + " bn" }, { name: "Share of the total", value: share }] };
         })
       });
     },
     "fa-regions": function (el) {
       rowChart(el, {
-        label: "Segmented bars showing the regional split of US foreign assistance obligations in seven periods, 1946 to 2025.",
+        label: "Segmented bars showing where US foreign aid went, by region, in seven periods, 1946 to 2025.",
         fmt: bnShort,
         legend: REG_ORDER.map(function (n) { return { name: regName(n), key: REG_KEYS[n] }; }),
         rows: D.eras.map(function (e) {
@@ -416,7 +418,7 @@
     },
     "fa-recent": function (el) {
       rowChart(el, {
-        label: "Bar chart of the ten countries with the largest US foreign assistance obligations in fiscal year 2025, with a marker for fiscal year 2024.",
+        label: "Bar chart of the ten countries that received the most US foreign aid committed in 2025, with a marker for 2024.",
         key: "s1", fmt: bn,
         legend: [{ name: "Fiscal year 2025", key: "s1" }, { name: "Fiscal year 2024", key: "v-ink", shape: "tick" }],
         rows: D.recent.map(function (r) {
@@ -426,11 +428,11 @@
     },
     "fdi-hosts": function (el) {
       rowChart(el, {
-        label: "Bar chart of the twelve largest hosts of US direct investment abroad at the end of 2025.",
+        label: "Bar chart of the twelve countries where US companies owned the most at the end of 2025.",
         key: "s1", fmt: function (v) { return "$" + num(v) + " bn"; },
         rows: D.usdia_hosts.map(function (r) {
           var share = (r[1] / D.usdia_total * 100).toFixed(1) + "%";
-          return { label: r[0], value: Math.round(r[1] / 1000), aria: share + " of the total", tip: [{ key: "s1", name: "Position, end of 2025", value: "$" + num(r[1] / 1000, 1) + " bn" }, { name: "Share of the total", value: share }] };
+          return { label: r[0], value: Math.round(r[1] / 1000), aria: share + " of the total", tip: [{ key: "s1", name: "Owned, end of 2025", value: "$" + num(r[1] / 1000, 1) + " bn" }, { name: "Share of the total", value: share }] };
         })
       });
     }
