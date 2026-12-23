@@ -1,0 +1,542 @@
+<section id="summary" class="level2 unnumbered">
+<h2 data-id="summary" unnumbered>In brief</h2>
+
+<p>Techno economic diffusion (T-ED) is the process by which a useful technology spreads through an economy and changes how work is done. This guide is for students in the Statecraft Simulations Group who are starting research on it. It does three things. It explains the idea as Paul Kennedy and Jeffrey Ding develop it. It reads the evidence in two companion papers through that idea. And it gives you questions, measures and sources for your own work.</p>
+
+<div class="keyjudgments">
+<p><strong>Five things to take away</strong></p>
+<ol>
+<li><strong>Invention creates a capability. Diffusion creates national power.</strong> A country can invent something impressive and still fall behind if rivals adopt it faster, train people better and embed it more deeply in production.{{cite:brief}}</li>
+<li><strong>Kennedy: power follows productivity.</strong> Over decades, the countries that grow faster and adapt better to technological change gain the resources to fund militaries and sustain alliances. Those that take on commitments faster than their economies grow lose relative position. He calls that imperial overstretch.{{cite:brief,kennedy}}</li>
+<li><strong>Ding: productivity follows diffusion.</strong> In industrial revolutions the countries that pull ahead are often not the ones that invent first. They are the ones that spread general purpose technologies across the whole economy, which depends on engineering skills and training systems more than on star inventors.{{cite:brief,ding-book}}</li>
+<li><strong>The companion papers show how far apart the two scoreboards can be.</strong> On research spending, China’s share of the world total passed the US share in 2024. The evidence on the diffusion side is harder: US chip plants running years late with 67,000 jobs projected to go unfilled, China refining 70 percent or more of several critical minerals, and 60.3 percent of what US companies own abroad sitting in Europe against 0.5 percent in Africa.{{cite:tpna,fa}}</li>
+<li><strong>Judge advantage by what a country can adopt, scale and sustain.</strong> That is the brief’s bottom line. The toolkit in {{ref:toolkit}} turns it into research questions, a method and a list of measures.{{cite:brief}}</li>
+</ol>
+</div>
+</section>
+
+<section id="use" class="level2">
+<h2 data-id="use">How to use this guide</h2>
+
+<p>The guide assumes no background in economics. It has three ways in, and you do not need to read it in order.</p>
+
+<ul>
+<li><strong>If the idea is new to you,</strong> read {{ref:idea}} to {{ref:together}}. They cover the same ground as the four-page brief, which you can <a href="Techno_Economic_Diffusion_Brief.pdf">download</a> and read first.</li>
+<li><strong>If you need evidence,</strong> go to {{ref:evidence}}. It has five charts drawn from the companion papers. The numbers are in a table under each chart and in one <a href="data/data.json" download="techno-economic-diffusion-data.json">data file</a>.</li>
+<li><strong>If you are starting a project,</strong> go to {{ref:toolkit}}: research questions, a step-by-step method, what to measure and where to find it, notes for simulation design, and common mistakes. {{Ref:glossary}} defines the terms and {{ref:reading}} is an annotated reading list.</li>
+</ul>
+
+<h3 data-id="use-companions">The two companion papers</h3>
+
+<p>This guide draws its evidence from two papers prepared for the same group. Both are online with their sources and data.</p>
+
+<div class="cards">
+<a class="card" href="https://blpetrihos-hub.github.io/technology-policy-net-assessment/">
+<span class="card-kind">White paper</span>
+<b>Technology Policy as Statecraft</b>
+<span class="card-what">A net assessment of US and Chinese technology policy from 2000 to 2026: research spending, export controls, the CHIPS and Science Act, investment, and the balance in Africa and Latin America.</span>
+<span class="card-use"><i>Use it for</i> the US–China comparison, the evidence on skills and production, and the research on investment and spillovers.</span>
+</a>
+<a class="card" href="https://blpetrihos-hub.github.io/foreign-assistance-fdi-assessment/">
+<span class="card-kind">Research brief</span>
+<b>Aid and Investment as Statecraft</b>
+<span class="card-what">A history of US foreign assistance and business investment abroad since 1946: how the money is appropriated, how much has been spent, on what, and where it has gone.</span>
+<span class="card-use"><i>Use it for</i> the long record of US commitments abroad, where American companies’ capital sits, and the difference between money a government can direct and money it cannot.</span>
+</a>
+</div>
+
+<p>Neither paper was written about diffusion. This guide reads them through that idea, and it says where a reading is the guide’s own judgment and not a finding of the papers or of the authors they cite.</p>
+</section>
+
+<section id="idea" class="level2">
+<h2 data-id="idea">What techno economic diffusion is</h2>
+
+<p>Techno economic diffusion is the process by which a useful technology spreads through an economy and starts changing how work is actually done. Invention is the breakthrough. Diffusion is what happens next: firms adopt the tool, workers learn to use it, suppliers adjust, managers redesign processes, and the productivity gains show up across many industries, not just in the lab or the company that built the first version.{{cite:brief}}</p>
+
+<p>Think of it as the difference between building a better engine and getting that engine into trucks, factories, ships and maintenance shops nationwide. The first step creates a capability. The second step creates national power. A country can invent something impressive and still fall behind if rivals adopt it faster, train people better and embed it more deeply into production.</p>
+
+<div class="defbox">
+<p class="defbox-label">Working definition</p>
+<p><strong>Techno economic diffusion</strong> means the movement of a technology from early invention into broad economic use, through skills, institutions, firms and infrastructure, until it changes national productivity and, eventually, national power.</p>
+</div>
+
+<p>That is why the subject matters for strategy. Military strength rests on an economic base. The economic base rests, over time, on whether a country can turn new technologies into widespread productive advantage. Kennedy explains how shifts in that economic base reshape the balance among great powers. Ding explains which kind of technological change does the real work: not just who invents first, but who spreads general purpose technologies through the whole system.{{cite:brief}} Figure 1 puts the two arguments in one chain.</p>
+
+<figure id="fig-1" class="flow">
+<div class="flow-main">
+<p class="fig-title">From a breakthrough to national power</p>
+<p class="fig-sub">The chain the two authors describe. Read each column from top to bottom, then move right.</p>
+<ul class="flow-key">
+<li><i></i>What invention scoreboards count</li>
+<li><i class="c"></i>Where Ding says the race is decided</li>
+<li><i class="d"></i>Where the chain can break</li>
+</ul>
+<div class="flow-cols">
+  <div class="flow-phase">
+    <header><span class="phase-n">Step 1</span><h4>Invention</h4><p class="phase-when">The breakthrough. Creates a capability.</p></header>
+    <ol class="flow-steps">
+      <li><b>A breakthrough</b><span>A lab, a firm or an inventor builds the first working version.</span></li>
+      <li><b>First use</b><span>The company or country that built it fields it before anyone else.</span></li>
+      <li><b>The headlines</b><span>Patents, papers, research spending and first-mover announcements record this stage.</span></li>
+    </ol>
+  </div>
+  <div class="flow-phase is-congress">
+    <header><span class="phase-n">Step 2</span><h4>Diffusion</h4><p class="phase-when">Years to decades. Creates productive advantage.</p></header>
+    <ol class="flow-steps">
+      <li class="by-congress"><b>Firms adopt the tool</b><span>Use spreads from the first company to many, and from one industry to many.</span></li>
+      <li class="by-congress"><b>Workers learn to use it</b><span>Engineers and technicians are trained in numbers, not only the people who designed it.</span></li>
+      <li class="by-congress"><b>Suppliers adjust and managers redesign processes</b><span>Work is reorganized around the technology, and complementary inventions follow.</span></li>
+      <li class="by-congress"><b>Productivity gains show up across the economy</b><span>Late, after a long process of adoption.</span></li>
+    </ol>
+  </div>
+  <div class="flow-phase is-both">
+    <header><span class="phase-n">Step 3</span><h4>Power</h4><p class="phase-when">Decades. Kennedy’s chain.</p></header>
+    <ol class="flow-steps">
+      <li><b>The economic base grows</b><span>Faster than rivals’ if adoption is faster and deeper.</span></li>
+      <li><b>The economic balance shifts</b><span>Uneven growth creates winners and laggards among the major powers.</span></li>
+      <li><b>The military and political balance follows</b><span>Gradually, because forces, alliances and commitments are paid for by the economy.</span></li>
+    </ol>
+  </div>
+</div>
+</div>
+<div class="flow-band">
+  <h4>Where the chain can break</h4>
+  <ul class="flow-cards">
+    <li><b>Diffusion deficit</b>Strong on innovation scoreboards, weak at moving advances into everyday economic use. Ding’s term.</li>
+    <li><b>Skills shortfall</b>Too few engineers, technicians and training pipelines to use the technology at scale.</li>
+    <li><b>Imperial overstretch</b>Commitments grow faster than the economy that funds them and crowd out productive investment. Kennedy’s term.</li>
+    <li><b>Stop-start policy</b>Programs end or change course before slow adoption pays off.</li>
+  </ul>
+</div>
+<figcaption>Figure 1. How an invention becomes national power, and four ways the chain can break. The chain and the first three break points follow the brief’s account of Kennedy and Ding. The fourth is taken from the asymmetry of speed and duration in <em>Technology Policy as Statecraft</em>, section 7. The drawing is this guide’s.</figcaption>
+</figure>
+</section>
+
+<section id="kennedy" class="level2">
+<h2 data-id="kennedy">Kennedy: power follows productivity</h2>
+
+<p>Paul Kennedy’s big claim is straightforward: great powers rise and fall with their economic strength. Over the long run, the countries that grow faster and adapt better to technological change gain the resources to fund stronger militaries, sustain alliances and shape international politics. The countries that stagnate, or that spend beyond what their economies can support, eventually lose relative position.{{cite:brief,kennedy}}</p>
+
+<p>His chain has three links:</p>
+
+<ol>
+<li><strong>Uneven economic growth and technological change</strong> create winners and laggards.</li>
+<li>Those differences shift the <strong>economic balance</strong> among major powers.</li>
+<li>The new economic balance gradually reshapes the <strong>military and political balance</strong>.</li>
+</ol>
+
+<p>He is not saying that battles and diplomacy do not matter. He is saying that, across decades, strategy that ignores the productive base is built on sand. Ships, aircraft and overseas commitments all have to be paid for by an economy that can generate wealth and keep pace with rivals.</p>
+
+<h3 data-id="kennedy-overstretch">Imperial overstretch</h3>
+
+<p>Kennedy’s best-known warning is imperial overstretch. As a power rises, its security commitments often expand with its status. Leaders take on more bases, more guarantees, more theaters and more military modernization. If those obligations grow faster than the economy that funds them, the country starts eating its seed corn. Defense spending and strategic burden crowd out productive investment. Rivals with fewer burdens or faster growth begin to catch up.{{cite:brief}}</p>
+
+<div class="defbox plain">
+<p class="defbox-label">Plain example</p>
+<p>A company that wins market share can still go broke if it opens too many stores, too fast, while competitors quietly modernize their factories. Kennedy’s point about great powers is similar: status creates temptation to overcommit. The productive system has to keep up, or relative decline follows.</p>
+</div>
+
+<p>The useful takeaway is not fatalism. It is prioritization. The question is always whether current commitments, force structure and industrial assumptions match the country’s real economic and technological capacity, relative to competitors and not relative to yesterday.{{cite:brief}}</p>
+</section>
+
+<section id="ding" class="level2">
+<h2 data-id="ding">Ding: productivity follows diffusion</h2>
+
+<p>Jeffrey Ding accepts Kennedy’s basic chain, then asks a sharper question: what kind of technological change actually moves the economic balance?{{cite:brief}}</p>
+
+<p>Most policy conversation focuses on invention: the eureka moment, the breakthrough lab, the first country to field a new system. Ding says that story is incomplete. During industrial revolutions, the countries that pull ahead are often not the ones that invent first. They are the ones that diffuse general purpose technologies across the whole economy.{{cite:brief,ding-book}}</p>
+
+<p>A <strong>general purpose technology</strong> is a foundational technology that can improve many sectors at once: steam power, electricity, machine tools, computing, and possibly artificial intelligence. These technologies do not transform national power overnight. They matter after a long process of adoption, training, complementary inventions and process redesign.{{cite:brief}}</p>
+
+<h3 data-id="ding-views">Two ways of thinking</h3>
+
+<p>Ding sets his argument against the standard one, which holds that the winner is the country that dominates the new, fast-growing industries of its day, the leading sectors. Table 1 shows the contrast as the brief draws it.</p>
+
+{{table:table-views}}
+
+<p>What diffusion needs, in Ding’s words, is “institutional adaptations that widen the base of engineering skills” tied to the technology.{{cite:ding-isq}} The decisive asset is the system that trains large numbers of ordinary engineers and technicians, and the decisive period comes late.</p>
+
+<h3 data-id="ding-history">The historical case</h3>
+
+<p>Ding tests the argument against three industrial revolutions: Britain’s rise in the first, the United States and Germany overtaking Britain in the second, and Japan’s challenge to American technological dominance in the third, the information revolution.{{cite:ding-book,ding-isq}} The brief uses the second as his clearest example.</p>
+
+<div class="defbox plain">
+<p class="defbox-label">Ding’s clearest historical example</p>
+<p>In the late 1800s and early 1900s, Germany looked like the scientific star in chemicals and electricity. But the United States pulled ahead economically by spreading machine tools and interchangeable parts across industry, what historians call the American system of manufacturing. The United States did not always invent the best machine first. It got useful machines into more factories, trained more people to use them, and turned that into broad productivity growth. Diffusion beat monopoly invention.{{cite:brief}}</p>
+</div>
+
+<h3 data-id="ding-marathon">A marathon, not a sprint</h3>
+
+<p>Ding’s modern implication is direct. If artificial intelligence is a candidate general purpose technology, the race that matters most may not be who builds the most advanced model first. It may be who embeds usable artificial intelligence into logistics, manufacturing, medicine, finance, maintenance and government operations over the next decades. He calls this a diffusion marathon, not an innovation sprint.{{cite:brief}}</p>
+
+<p>Figure 2 is a way to see the argument. It is not evidence for it. Two economies adopt the same technology. The pioneer starts first and spreads it slowly. The follower starts later and spreads it faster. Each curve has the S shape that studies of adoption have fitted since the 1950s: slow at first, fast in the middle, slow again as the last users come in.{{cite:griliches}} Move the sliders to change the head start and the two speeds.</p>
+
+<figure id="fig-2" class="model">
+<p class="fig-title">A late start with fast adoption can pass an early start with slow adoption</p>
+<p class="fig-sub">Share of each economy using a new technology, by year. An illustration with invented numbers, not data.</p>
+<div class="model-controls" id="model-controls">
+<label for="m-pioneer" class="k-pioneer"><span>Pioneer: years to go from 10% to 90% adoption</span><output id="m-pioneer-out" for="m-pioneer">50</output>
+<input type="range" id="m-pioneer" min="10" max="80" step="1" value="50"></label>
+<label for="m-lag" class="k-follower"><span>Follower: years behind the pioneer at the start</span><output id="m-lag-out" for="m-lag">10</output>
+<input type="range" id="m-lag" min="0" max="30" step="1" value="10"></label>
+<label for="m-follower" class="k-follower"><span>Follower: years to go from 10% to 90% adoption</span><output id="m-follower-out" for="m-follower">20</output>
+<input type="range" id="m-follower" min="10" max="80" step="1" value="20"></label>
+<button type="button" class="btn btn-small" id="m-reset">Reset</button>
+</div>
+<div class="viz" data-chart="model"><p class="viz-fallback">The illustration needs JavaScript. With the starting values the follower begins 10 years behind and passes the pioneer in year 17.</p></div>
+<p class="model-readout" id="model-readout" aria-live="polite"></p>
+<figcaption>Figure 2. Illustration only. Each curve is a logistic adoption curve set by two numbers: the year the economy reaches 10 percent adoption and the years it then takes to reach 90 percent. Year 0 is the year the pioneer reaches 10 percent. The numbers are invented to show the logic of the argument. They are not estimates for any country or technology.</figcaption>
+</figure>
+
+<p>The starting values show the pattern in the brief’s historical example. The follower is behind for years, so anyone scoring the race early sees the pioneer winning. The follower passes only once adoption is well under way, and by then the difference in how much of each economy uses the technology is large.</p>
+
+<h3 data-id="ding-deficit">The diffusion deficit</h3>
+
+<p>Ding also warns that a country can look strong on innovation scoreboards (patents, papers, research spending) and still have a diffusion deficit: a weaker ability to move those advances into everyday economic use. That is one reason he is cautious about simple claims that China has already overtaken the United States in technological power.{{cite:brief}}</p>
+
+<p>He makes the case at length in a separate article. When there is a large gap between a rising power’s capacity to innovate and its capacity to diffuse, he argues, judging it by innovation alone gives a misleading picture of its long-run growth. He illustrates this with the United States in the second industrial revolution and the Soviet Union in the early postwar period, and concludes that a diffusion-centered measure shows China to be “far from being a science and technology superpower.”{{cite:ding-deficit}} That is his judgment, made on his evidence. Treat it as a claim to test, and note that it cuts both ways: the same test can be applied to the United States.</p>
+</section>
+
+<section id="together" class="level2">
+<h2 data-id="together">How the two fit together</h2>
+
+<p>The two authors are easiest to use as a pair. Kennedy tells you why the economic base matters for competition among great powers and why overcommitment can hollow out that base. Ding tells you what, inside the economic base, often decides the race: the capacity to diffuse general purpose technologies through skills and institutions.{{cite:brief}}</p>
+
+<div class="defbox">
+<p class="defbox-label">One sentence to remember</p>
+<p>Kennedy says power follows productivity. Ding says productivity follows diffusion, especially the slow spread of technologies that many industries can use.</p>
+</div>
+
+<p>That pairing changes the questions to ask. The brief lists four:</p>
+
+<ul>
+<li>Are we measuring the right race: invention headlines, or adoption across the economy?</li>
+<li>Do we have the engineers, technicians and training pipelines to use new technology at scale?</li>
+<li>Are our military and strategic commitments matched to the productive system that must sustain them?</li>
+<li>Where might a rival look impressive in labs and demos, yet struggle to field the same advantage broadly?</li>
+</ul>
+
+<p>For competition with a peer rival, this means watching more than prestige projects and first-mover announcements. It means watching whether technology is actually entering factories, depots, hospitals, ports and planning systems. It also means remembering Kennedy’s caution: even a technologically strong country can weaken itself by carrying strategic burdens its economy can no longer support as easily as before.{{cite:brief}} {{Ref:toolkit-questions}} turns the four questions into research questions.</p>
+</section>
+
+<section id="evidence" class="level2">
+<h2 data-id="evidence">What the companion papers show</h2>
+
+<p>The brief gives the idea. The two companion papers give numbers. Each subsection below takes one link of the chain in Figure 1 and sets out what the papers report about it. Every figure names the official source the companion paper took its numbers from.</p>
+
+<p class="aside"><b>One caution about the word.</b> Ding’s argument is about diffusion inside a national economy. The companion papers are mostly about technology, investment and finance moving across borders. The two are connected. The first companion paper argues that the comparison between the United States and China “should also weigh how widely each country’s technology is adopted, at home and abroad, and who trains the engineers who adopt it.”{{cite:tpna}} But they are not the same thing, and your own work should say which one it is measuring.</p>
+
+<h3 data-id="evidence-scoreboard">The invention scoreboard</h3>
+
+<figure id="fig-3">
+<p class="fig-title">On research spending, China reached the United States in 2024</p>
+<p class="fig-sub">Share of world research and development spending, 2000, 2010 and 2024</p>
+<div class="viz" data-chart="rd-shares"><p class="viz-fallback">The chart needs JavaScript. The same numbers are in the table below.</p></div>
+{{data:rd-shares}}
+<figcaption>Figure 3. Share of global research and development spending, 2000, 2010 and 2024, at purchasing power parity. Only the three years marked are measured; the lines between them are drawn straight. Source: National Science Board, <em>Science and Engineering Indicators 2026</em>, Figure 23, as reported in <em>Technology Policy as Statecraft</em>, Figure 1.</figcaption>
+</figure>
+
+<p>In 2000 the United States accounted for 38.9 percent of the world’s research and development spending and China for 4.8 percent. By 2024 the figures were 29.0 percent and 29.6 percent.{{cite:tpna,nsb}} On this scoreboard the rivalry is at parity and the trend favors China, which is how the companion paper scores it.</p>
+
+<p>This is the kind of measure Ding warns about. Research spending counts effort at the invention end of the chain. It says nothing about how far the results have spread into factories, hospitals or ports. The companion paper draws the same conclusion from its review of the research: “A count of frontier breakthroughs is the wrong scorecard.”{{cite:tpna}}</p>
+
+<p>That does not make the frontier unimportant. The same review reports Gilli and Gilli’s finding that advanced military systems have become much harder to copy than earlier theory assumed, so that at the most demanding end an incumbent’s lead is durable.{{cite:tpna,gilli}} The brief’s own bottom line keeps both halves: protect and pursue breakthroughs, but judge national advantage by what a country can adopt, scale and sustain.{{cite:brief}}</p>
+
+<h3 data-id="evidence-skills">Skills and the CHIPS Act</h3>
+
+<figure id="fig-4">
+<p class="fig-title">The CHIPS Act put $39 billion into plants and $0.2 billion into its workforce fund</p>
+<p class="fig-sub">CHIPS Act of 2022 appropriations by fund, fiscal years 2022–2027</p>
+<div class="viz" data-chart="chips"><p class="viz-fallback">The chart needs JavaScript. The same numbers are in the table below.</p></div>
+{{data:chips}}
+<figcaption>Figure 4. CHIPS Act of 2022 appropriations by fund, fiscal years 2022–2027, out of a total of $52.7 billion. The chart shows what the Act set aside by fund. It does not show training paid for inside the manufacturing awards or by states and companies, which the companion paper does not total. Source: Congressional Research Service, R47523, as reported in <em>Technology Policy as Statecraft</em>, Figure 2.</figcaption>
+</figure>
+
+<p>The CHIPS Act of 2022 is the case the first companion paper studies most closely: a US attempt to rebuild production in one technology. It appropriated $52.7 billion: $39.0 billion for manufacturing incentives, $11.0 billion for research and development, and $0.2 billion, or 0.4 percent of the total, for the National Science Foundation’s workforce and education fund.{{cite:tpna,crs-chips}}</p>
+
+<p>The money moved. By mid-2026 the Commerce Department had committed $31.5 billion in direct funding to 49 projects. The schedule then slipped, for reasons a subsidy does not address. Intel moved the opening of its Ohio plant from 2026 to 2030, and Micron moved its first New York plant from 2028 to 2030. TSMC delayed its first Arizona plant by a year and cited a shortage of workers able to install equipment. The industry’s trade association projects that 67,000 new semiconductor jobs, 58 percent of those created between 2023 and 2030, could go unfilled.{{cite:tpna,crs-fabs}} The companion paper calls this “Ding’s point about skills in concrete form.”</p>
+
+<p>The research side was cut back as well: Commerce canceled research awards worth $7.8 billion of the $11 billion appropriated.{{cite:tpna,gao-rd}} The companion paper notes that the favorable evidence on industrial policy is about programs that build capabilities over time.{{cite:tpna,juhasz}} For a T-ED project the case is useful because it separates three things that headlines run together: money committed, plants opened, and people able to run them.</p>
+
+<h3 data-id="evidence-depth">Depth behind the front line</h3>
+
+<figure id="fig-5">
+<p class="fig-title">China refines most of the world’s supply of four critical minerals</p>
+<p class="fig-sub">China’s share of world refining or processing, selected minerals</p>
+<div class="viz" data-chart="refining"><p class="viz-fallback">The chart needs JavaScript. The same numbers are in the table below.</p></div>
+{{data:refining}}
+<figcaption>Figure 5. China’s share of world refining or processing for selected minerals. The source gives copper as “just under 50%” and graphite as “over 90%,” and the bars are drawn at 50 and 90. Source: International Energy Agency, <em>Global Critical Minerals Outlook 2026</em>, as reported in <em>Technology Policy as Statecraft</em>, Figure 4.</figcaption>
+</figure>
+
+<p>A productive base is made of ordinary capacity: the ability to make and process things at scale. China refines about 70 percent of the world’s lithium, 75 percent of its cobalt, 85 percent of its magnet rare earths and more than 90 percent of its battery-grade graphite.{{cite:tpna,iea}}</p>
+
+<p>The companion paper names the pattern in the last of its four asymmetries. US policy has concentrated on the front line of the competition, the most advanced chips. China has built depth behind the line, in refining, in mid-range manufacturing and in the infrastructure of developing countries.{{cite:tpna}}</p>
+
+<p>Read this chart with care. A share of refining is a measure of production, not a direct measure of diffusion in Ding’s sense, which is the spread of one general purpose technology across many sectors. It shows where capability has been built at scale. It does not show how it got there or how productive it is.</p>
+
+<h3 data-id="evidence-abroad">Diffusion across borders</h3>
+
+<p>Technology also spreads between countries, and the main private channel is foreign direct investment: a company building or buying a business in another country. The research the companion paper reviews is consistent that this channel works only under conditions.{{cite:tpna}}</p>
+
+<ul>
+<li><strong>Skills.</strong> Borensztein, De Gregorio and Lee find that foreign investment adds more to growth than domestic investment, but only where the host country has a minimum stock of human capital.{{cite:borensztein}}</li>
+<li><strong>Finance.</strong> Alfaro and coauthors find that foreign investment alone has an ambiguous effect on growth and that countries with well-developed financial markets gain significantly from it.{{cite:alfaro}}</li>
+<li><strong>Suppliers.</strong> Javorcik finds that productivity gains reach domestic firms through supply links to foreign affiliates, and come from joint ventures and not from wholly foreign-owned projects.{{cite:javorcik}}</li>
+</ul>
+
+<p>This is the diffusion argument at international scale. The technology arrives with the investor. Whether it spreads depends on the skills, finance and suppliers of the place it lands. Costa Rica is the companion paper’s test case. Intel opened a plant there in 1998, moved the assembly operation out in 2014 and 2015, and returned between 2020 and 2025. Paus and Gallagher asked what the investment left behind in Costa Rica and Mexico and found few knowledge spillovers. After a quarter century as a model host, the country’s position in the industry still turns on the decisions of one firm.{{cite:tpna,paus}}</p>
+
+<p>The newest investment is concentrating where capability already exists. Semiconductors, artificial intelligence, clean energy and critical minerals now account for almost half of announced new-build projects worldwide. The least developed and lower-middle-income countries attract barely 10 percent of the projects in those sectors, against more than 20 percent in other industries.{{cite:tpna,unctad}}</p>
+
+<figure id="fig-6">
+<p class="fig-title">Most of what US companies own abroad is in Europe; half of one percent is in Africa</p>
+<p class="fig-sub">Total owned by US companies abroad at the end of 2025, by region, as a share of $7.14 trillion</p>
+<div class="viz" data-chart="investment-regions"><p class="viz-fallback">The chart needs JavaScript. The same numbers are in the table below.</p></div>
+{{data:investment-regions}}
+<figcaption>Figure 6. US direct investment position abroad, valued at what was paid, end of 2025, by region. Investment is recorded in the first country it enters, which may not be where the money is finally used, so financial centers are overstated. Source: Bureau of Economic Analysis, <em>Direct Investment by Country and Industry, 2025</em>, as reported in <em>Aid and Investment as Statecraft</em>, section 5 and data file.</figcaption>
+</figure>
+
+<p>The second companion paper shows where American companies’ capital sits. Of the $7.14 trillion that US companies owned abroad at the end of 2025, Europe held 60.3 percent and Africa 0.5 percent. Nearly half of the total, 45.8 percent, is held through holding companies, and manufacturing is 15.9 percent.{{cite:fa,bea}} Government cannot point this money. In 2025 US companies invested $389.6 billion abroad, eight times the $48.3 billion of aid the government committed, and it went where returns and tax treatment led.{{cite:fa,wb,fagov}}</p>
+
+<p>Put the two papers together and a research question opens. If technology reaches other countries mainly through firms, and American firms’ capital is concentrated in wealthy economies, then much of the Global South meets new technology through some other channel or not at all. The first companion paper lists the open version of this among its uncertainties: whether artificial intelligence spreads in Africa and Latin America through US cloud services or through cheaper Chinese hardware and open models. It found little reliable evidence either way.{{cite:tpna}}</p>
+
+<h3 data-id="evidence-base">Commitments and the economic base</h3>
+
+<figure id="fig-7">
+<p class="fig-title">One kind of US commitment abroad, over eighty years</p>
+<p class="fig-sub">US foreign aid committed each year, all agencies, adjusted for inflation, 1946–2025</p>
+<div class="viz" data-chart="aid"><p class="viz-fallback">The chart needs JavaScript. The same numbers are in the table below.</p></div>
+<ol class="viz-notes">
+<li><span><b>1949.</b> Marshall Plan peak, $87.4 bn</span></li>
+<li><span><b>1997.</b> Post–Cold War low, $25.8 bn</span></li>
+<li><span><b>2023.</b> Ukraine, $105.3 bn, the highest in the series</span></li>
+<li><span><b>2025.</b> $48.3 bn, 45 percent below 2024</span></li>
+</ol>
+{{data:aid}}
+<figcaption>Figure 7. US foreign assistance obligations (aid committed), fiscal years 1946–2025, in constant fiscal year 2025 dollars. Fiscal year 2025 figures can still be revised. Source: ForeignAssistance.gov, dataset updated December 2, 2026, as reported in <em>Aid and Investment as Statecraft</em>, Figure 2 and data file.</figcaption>
+</figure>
+
+<p>Kennedy’s question is whether a power’s commitments are matched to the economy that pays for them. The second companion paper gives an eighty-year record of one kind of commitment, foreign assistance. Adjusted for inflation, aid committed peaked at $87.4 billion in 1949, sank to $25.8 billion in 1997, climbed to $105.3 billion in 2023 and fell to $48.3 billion in 2025, 45 percent below 2024.{{cite:fa,fagov}} Three things in that record bear on Kennedy’s argument.</p>
+
+<ul>
+<li><strong>Scale.</strong> Assistance was 2.8 percent of gross domestic product in 1947 and has been about 0.2 percent in recent years.{{cite:fa,crs-intro}} Foreign aid is not where overstretch would show.</li>
+<li><strong>Purpose.</strong> In fiscal year 2024, peace and security took 38 percent of aid committed, humanitarian aid 18 percent, health 15 percent and economic development 13 percent. Education and social services took under 2 percent.{{cite:fa,fagov}} On these categories, little of the money goes to education and training, the kind of spending the diffusion argument points to.</li>
+<li><strong>Timing.</strong> In every period since 1946 one recipient has taken between 10 and 36 percent of the total, and each change of leading recipient followed a war or a peace settlement.{{cite:fa}} Commitments have followed crises.</li>
+</ul>
+
+<p>What neither paper contains is the rest of Kennedy’s ledger: defense spending, debt and the rate of productive investment, for the United States or for China. A project that wants to test the overstretch argument has to bring those numbers itself. {{Ref:toolkit-measures}} lists where to start.</p>
+
+<h3 data-id="evidence-duration">Speed and duration</h3>
+
+<p>Ding’s theory puts the payoff late, after years of broad adoption. A policy meant to build the capacity to diffuse therefore has to last. The first companion paper’s third asymmetry is that US instruments act quickly and do not last, while China’s are slower to start and run for decades. In the period it covers, the AI Diffusion Rule was issued and rescinded, the CHIPS research program was funded and cut, the US trade preference program for Africa lapsed and was patched twice, the US Agency for International Development closed, and the money in the CHIPS Act’s international fund began moving to a new initiative before any of its partnerships had a production project on the public record.{{cite:tpna}} The paper connects this to the theory directly: “Ding’s argument that technological leadership goes to the country that sustains broad diffusion suggests which of these matters more over twenty-five years.”</p>
+
+<p>The record is not one-sided. The same paper reports that China’s state lenders have been pulling back from poorer countries: the share of Chinese official finance going to low-income and lower-middle-income countries fell from 88 percent in 2000 to 24 percent in 2023.{{cite:tpna,aiddata}} Staying power is something to measure on both sides, not to assume.</p>
+
+<p>Table 2 sorts five rows of the companion paper’s balance sheet by the end of the chain they measure.</p>
+
+{{table:table-scoreboards}}
+
+<p>The companion paper’s own summary fits the framework closely: “the United States is ahead where the competition turns on invention and control, and behind where it turns on production, presence and persistence.”{{cite:tpna}}</p>
+</section>
+
+<section id="toolkit" class="level2">
+<h2 data-id="toolkit">Research toolkit</h2>
+
+<p>This section is for starting your own work. The questions and the method are this guide’s suggestions, built from the brief and the companion papers. They are starting points, not a required design.</p>
+
+<h3 data-id="toolkit-questions">Research questions</h3>
+
+<p>The first four groups take the brief’s four questions and turn each into questions you can answer with evidence. The fifth is added by this guide, because the companion papers are mostly about technology crossing borders.</p>
+
+<div class="qgroup">
+<p class="q-from">From the brief</p>
+<h4>Are we measuring the right race?</h4>
+<ul>
+<li>For one technology, what do the invention measures say (patents, papers, research spending, first fielding), and what do the adoption measures say (share of firms or sectors using it, trained workforce, installed base)? Where do they disagree?</li>
+<li>Which sectors has the technology reached, and which large sectors has it not?</li>
+<li>How long did earlier general purpose technologies take to spread, and is there a reason this one should be faster?</li>
+</ul>
+<p class="q-start"><span class="label">Start with</span> {{ref:evidence-scoreboard}}; <em>Technology Policy as Statecraft</em>, section 2; Ding’s article on the diffusion deficit; Comin and Hobijn on how long adoption has taken.</p>
+</div>
+
+<div class="qgroup">
+<p class="q-from">From the brief</p>
+<h4>Do we have the engineers, technicians and training pipelines?</h4>
+<ul>
+<li>Who trains the people who install, run and maintain the technology, and not only the people who design it? How many a year, and how long does the training take?</li>
+<li>Where has a shortage of trained people already delayed adoption?</li>
+<li>Which institutions widen the skill base, and which narrow it?</li>
+</ul>
+<p class="q-start"><span class="label">Start with</span> {{ref:evidence-skills}}; <em>Technology Policy as Statecraft</em>, section 4; Ding’s article in <em>International Studies Quarterly</em>.</p>
+</div>
+
+<div class="qgroup">
+<p class="q-from">From the brief</p>
+<h4>Are commitments matched to the productive system that must sustain them?</h4>
+<ul>
+<li>How have a power’s defense and overseas commitments moved against its growth, investment and debt over twenty years or more?</li>
+<li>Which commitments were added in a crisis and never retired?</li>
+<li>How much public money goes to the productive base (skills, infrastructure, research) and how much to current obligations?</li>
+</ul>
+<p class="q-start"><span class="label">Start with</span> {{ref:evidence-base}}; <em>Aid and Investment as Statecraft</em>, sections 3 and 4; Kennedy.</p>
+</div>
+
+<div class="qgroup">
+<p class="q-from">From the brief</p>
+<h4>Where might a rival look impressive in labs and demos, yet struggle to field the same advantage broadly?</h4>
+<ul>
+<li>Where is the rival’s gap between invention and adoption widest, and what explains it: skills, institutions, the structure of its firms, differences between regions?</li>
+<li>Where is your own side’s gap widest?</li>
+<li>What would you expect to see if the gap were closing?</li>
+</ul>
+<p class="q-start"><span class="label">Start with</span> {{ref:ding-deficit}}; {{ref:evidence-duration}}; <em>Technology Policy as Statecraft</em>, section 7.</p>
+</div>
+
+<div class="qgroup">
+<p class="q-from">Added by this guide</p>
+<h4>Does the technology reach partner countries, and through whom?</h4>
+<ul>
+<li>Through which channel does a technology reach a third country: foreign firms, state finance, imported equipment, open software, training?</li>
+<li>Does the host have the skills, finance and suppliers to absorb it, or does the investment stay an island?</li>
+<li>Whose standards, equipment and training does adoption lock in?</li>
+</ul>
+<p class="q-start"><span class="label">Start with</span> {{ref:evidence-abroad}}; <em>Technology Policy as Statecraft</em>, sections 5 and 6; <em>Aid and Investment as Statecraft</em>, sections 5 and 6.</p>
+</div>
+
+<h3 data-id="toolkit-method">A T-ED assessment, step by step</h3>
+
+<ol class="steps">
+<li><strong>Pick one technology and say why it is general purpose.</strong> It should be able to improve many sectors at once, not one. Steam power, electricity, machine tools and computing are the brief’s examples, and artificial intelligence is the candidate.{{cite:brief}} If the technology matters to one industry only, the diffusion argument may not apply to it.</li>
+<li><strong>Pick the economies and a long period.</strong> Use decades. The companion paper borrows this habit from net assessment, because “change that is imperceptible on any given day can produce large effects viewed over time.”{{cite:tpna,bracken}}</li>
+<li><strong>Score invention and adoption in separate columns.</strong> Do not blend them into one index. The difference between the columns is the finding. Table 3 lists measures for each.</li>
+<li><strong>Map the skill base.</strong> Count the people who can apply the technology and find the institutions that train them. This is the asset Ding’s theory ranks first.{{cite:ding-isq}}</li>
+<li><strong>Find what carries adoption.</strong> Suppliers, standards, finance and infrastructure decide whether use spreads beyond the first firms.</li>
+<li><strong>Compare, and look for asymmetries.</strong> Rivals seldom compete in the same manner. Ask what each side is good at, and judge a policy by how the other side is likely to respond.{{cite:tpna,bracken}}</li>
+<li><strong>Check the commitments side.</strong> Set what the power has promised against the base that pays for it. This is Kennedy’s test.{{cite:brief}}</li>
+<li><strong>Say what would change your answer.</strong> Name a few indicators, give the latest reading of each, and say what movement you would watch for. The companion paper’s Table 5 is a model.{{cite:tpna}}</li>
+<li><strong>Record how you checked each source.</strong> Both companion papers open every source they cite, and the first records how far each was checked and what it could not find. Do the same.</li>
+</ol>
+
+<h3 data-id="toolkit-measures">What to measure and where to find it</h3>
+
+<p>Table 3 sorts common measures by the end of the chain they describe. The sources in the last column are the ones the companion papers used, except where the table says otherwise.</p>
+
+{{table:table-measures}}
+
+<h3 data-id="toolkit-sim">Building it into a simulation</h3>
+
+<p>The first companion paper notes that the Statecraft Simulations Group is designing a game on great power competition in the Global South, and offers its balance sheet and its indicators as a starting position.{{cite:tpna}} If diffusion is to be part of a game, the brief and the two papers suggest seven design points. They are this guide’s suggestions.</p>
+
+<ol>
+<li><strong>Make diffusion a stock that builds slowly, not an event.</strong> A breakthrough can happen in a turn. Adoption should take many turns, and its payoff should arrive late.</li>
+<li><strong>Keep two scores.</strong> Track invention and adoption separately, so that a player can lead on one and trail on the other, as in Table 2.</li>
+<li><strong>Give skills a pipeline with a delay.</strong> Money spent on plants should not produce output until trained people exist to run them. The chip plants in {{ref:evidence-skills}} are the model.</li>
+<li><strong>Make commitments cost something lasting.</strong> Each new guarantee or theater should draw on the same base that funds investment, so that overcommitment slows growth later and not at once.</li>
+<li><strong>Give third countries a capacity to absorb.</strong> Investment or finance sent to a country with few skills, little finance and few suppliers should leave little behind.</li>
+<li><strong>Let programs lapse.</strong> A policy that has to survive changes of government to pay off should be able to fail for that reason. The second companion paper adds that both branches of the US government can move an outcome after a law is passed, and that neither controls it alone.{{cite:fa}}</li>
+<li><strong>Remember that private investment cannot be pointed like aid.</strong> A player should be able to make investment more attractive somewhere, not to order it there.{{cite:fa,tpna}}</li>
+</ol>
+
+<h3 data-id="toolkit-pitfalls">Common mistakes</h3>
+
+<ul>
+<li><strong>Counting inventions as power.</strong> Patents, papers and research spending measure the first step in Figure 1. Use them, and never on their own.</li>
+<li><strong>Expecting results early.</strong> On Ding’s account the advantage shows late. An early lead for the pioneer is what the theory predicts, so it is not evidence against it.</li>
+<li><strong>Reading “GPT” as a chatbot.</strong> In this literature GPT means general purpose technology. Spell it out the first time you use it.</li>
+<li><strong>Taking the AI Diffusion Rule to be about diffusion in Ding’s sense.</strong> It was a US export control framework for advanced chips, issued in January 2025 and rescinded in November 2026.{{cite:tpna}} It governed who abroad could buy hardware, not how widely a technology is used inside an economy.</li>
+<li><strong>Mixing up the two Kennedys.</strong> Paul Kennedy wrote <em>The Rise and Fall of the Great Powers</em>. The “innovation imperative” cited in the first companion paper is from a 2018 article by Andrew B. Kennedy and Darren J. Lim.{{cite:kennedy-lim}}</li>
+<li><strong>Treating foreign investment as automatic technology transfer.</strong> The research says it leaves little behind without skills, finance, local suppliers and a deliberate local strategy.{{cite:tpna}}</li>
+<li><strong>Comparing series that are not comparable.</strong> In the companion data, aid is adjusted for inflation and investment is not. Some figures are amounts per year and others are totals built up over time. Check before you divide one by the other.{{cite:fa}}</li>
+<li><strong>Reading overstretch as fate.</strong> Kennedy’s argument is about priorities and relative position. It does not say decline is fixed.{{cite:brief}}</li>
+<li><strong>Mistaking production for diffusion.</strong> A large share of world output in one product shows capability. It does not show that a general purpose technology has spread across an economy.</li>
+</ul>
+</section>
+
+<section id="glossary" class="level2">
+<h2 data-id="glossary">Key terms</h2>
+
+<dl class="glossary">
+<div><dt>Techno economic diffusion</dt><dd>The movement of a technology from early invention into broad economic use, through skills, institutions, firms and infrastructure, until it changes national productivity and, eventually, national power.{{cite:brief}}</dd></div>
+<div><dt>Invention</dt><dd>The breakthrough: the first working version of a technology. It creates a capability.</dd></div>
+<div><dt>Diffusion</dt><dd>What happens after invention: firms adopt the tool, workers learn to use it, suppliers adjust and managers redesign processes, until the gains show up across many industries.</dd></div>
+<div><dt>General purpose technology</dt><dd>A foundational technology that can improve many sectors at once, such as steam power, electricity, machine tools and computing. The term comes from economics.{{cite:bresnahan}}</dd></div>
+<div><dt>Leading sector</dt><dd>A new, fast-growing industry. The leading sector view holds that the power that dominates such industries early gains the advantage. Ding argues against it.{{cite:ding-isq}}</dd></div>
+<div><dt>Diffusion marathon</dt><dd>Ding’s phrase for the long contest to embed a technology across an economy, set against the innovation sprint to build it first.{{cite:brief}}</dd></div>
+<div><dt>Diffusion deficit</dt><dd>A gap between a country’s capacity to innovate and its weaker capacity to move innovations into everyday economic use.{{cite:ding-deficit}}</dd></div>
+<div><dt>Skill base</dt><dd>The engineers and technicians who can apply a technology, and the education and training systems that produce them.</dd></div>
+<div><dt>Economic base</dt><dd>The productive economy that generates the wealth a state’s military and commitments are paid from. Also called the productive base.</dd></div>
+<div><dt>Imperial overstretch</dt><dd>Kennedy’s term for the condition in which a power’s security commitments grow faster than the economy that funds them.{{cite:brief}}</dd></div>
+<div><dt>Relative decline</dt><dd>Losing ground against competitors, even while growing in absolute terms.</dd></div>
+<div><dt>Net assessment</dt><dd>A way of comparing competitors that studies how each responds to the other, uses long time spans and looks for asymmetries.{{cite:tpna,bracken}}</dd></div>
+<div><dt>Asymmetry</dt><dd>A difference in how two rivals compete, as opposed to a difference in how much of the same thing each has.</dd></div>
+<div><dt>Foreign direct investment</dt><dd>A company owning at least 10 percent of a business in another country. A new-build project of this kind is called greenfield investment.{{cite:fa,tpna}}</dd></div>
+<div><dt>Spillover</dt><dd>A gain in productivity or knowledge that reaches local firms from a foreign investor, for example through supply contracts.</dd></div>
+<div><dt>Absorptive capacity</dt><dd>The ability of a firm or a country to take in outside technology and put it to use. The term comes from a study of firms.{{cite:cohen}}</dd></div>
+<div><dt>Chokepoint</dt><dd>A point in a supply chain or network that one state controls and can use to cut a rival off, such as chip design software or refined minerals.{{cite:tpna}}</dd></div>
+</dl>
+</section>
+
+<section id="reading" class="level2">
+<h2 data-id="reading">Reading list</h2>
+
+<p>Each entry says what the work is for. The number after it leads to the full reference under Sources.</p>
+
+<h3 data-id="reading-core">Start here</h3>
+
+<ul class="reading">
+<li><b>The T-ED brief.</b> Four pages on Kennedy and Ding, written for a senior leader. Read it before anything else.{{cite:brief}}</li>
+<li><b>Paul Kennedy, <em>The Rise and Fall of the Great Powers</em> (1987).</b> The source of the argument that economic strength decides the long-run balance among great powers, and of the term imperial overstretch.{{cite:kennedy}}</li>
+<li><b>Jeffrey Ding, <em>Technology and the Rise of Great Powers</em> (2024).</b> The book-length case that diffusion, not first invention, decides technological leadership, tested on three industrial revolutions.{{cite:ding-book}}</li>
+<li><b>Jeffrey Ding, “The Rise and Fall of Technological Leadership” (2024).</b> The argument of the book at article length. The fastest way into the theory and its three cases.{{cite:ding-isq}}</li>
+<li><b>Jeffrey Ding, “The Diffusion Deficit in Scientific and Technological Power” (2024).</b> Applies the idea to China and shows how to compare innovation capacity with diffusion capacity.{{cite:ding-deficit}}</li>
+</ul>
+
+<h3 data-id="reading-companion">The companion papers</h3>
+
+<ul class="reading">
+<li><b><em>Technology Policy as Statecraft</em>.</b> For the US–China balance, the CHIPS Act, and Africa and Latin America. Its section 2 reviews five bodies of research and its sources page shows how each reference was checked.{{cite:tpna}}</li>
+<li><b><em>Aid and Investment as Statecraft</em>.</b> For eighty years of US foreign assistance and the pattern of US investment abroad, with nine charts and the data behind them.{{cite:fa}}</li>
+</ul>
+
+<h3 data-id="reading-review">From the companion paper’s review of the research</h3>
+
+<p>These are peer-reviewed articles that the first companion paper relies on. They are described here as that paper describes them.</p>
+
+<ul class="reading">
+<li><b>Kennedy and Lim, “The Innovation Imperative” (2018).</b> A rising state must modernize its technology, and doing so worsens the dominant state’s security environment.{{cite:kennedy-lim}}</li>
+<li><b>Gilli and Gilli, “Why China Has Not Caught Up Yet” (2019).</b> Advanced military systems are much harder to copy than earlier theory assumed. Read it as the case for why the frontier still matters.{{cite:gilli}}</li>
+<li><b>Juhász, Lane and Rodrik, “The New Economics of Industrial Policy” (2024).</b> A review of the newer evidence, more positive than the older view, with effects that depend on design and governance.{{cite:juhasz}}</li>
+<li><b>Borensztein, De Gregorio and Lee (1998); Alfaro and coauthors (2004); Javorcik (2004).</b> The three conditions under which foreign investment helps a host economy: skills, finance and supply links.{{cite:borensztein,alfaro,javorcik}}</li>
+<li><b>Paus and Gallagher, “Missing Links” (2008).</b> What high-technology investment left behind in Costa Rica and Mexico.{{cite:paus}}</li>
+<li><b>Bracken, “Net Assessment: A Practical Guide” (2006).</b> The method behind the first companion paper, in a few pages.{{cite:bracken}}</li>
+</ul>
+
+<h3 data-id="reading-further">Going further on diffusion</h3>
+
+<p>These works are not in the brief or the companion papers. Each record was confirmed with the DOI registry, and each is described here from its abstract or its publisher’s description, not from a reading of the work. Read them before you rely on them.</p>
+
+<ul class="reading">
+<li><b>Comin and Hobijn, “An Exploration of Technology Diffusion” (2010).</b> Data on 15 technologies in 166 countries over two centuries. Countries adopted technologies on average 45 years after their invention, and differences in adoption account for at least a quarter of differences in income per person.{{cite:comin}}</li>
+<li><b>Bresnahan and Trajtenberg, “General Purpose Technologies: ‘Engines of Growth’?” (1995).</b> The economics article behind the term. It describes general purpose technologies as pervasive, open to continued improvement, and a spur to further innovation in the sectors that use them.{{cite:bresnahan}}</li>
+<li><b>Griliches, “Hybrid Corn” (1957).</b> A study of how one technology spread. It fits S-shaped (logistic) curves to the use of hybrid seed corn across the United States and explains the differences between areas by profitability.{{cite:griliches}}</li>
+<li><b>Gilpin, <em>War and Change in World Politics</em> (1981).</b> A theory of international change built on the uneven growth of power among states. Read it beside Kennedy.{{cite:gilpin}}</li>
+<li><b>Cohen and Levinthal, “Absorptive Capacity” (1990).</b> The source of the term: a firm’s ability to recognize the value of new outside information, take it in and apply it, which depends largely on what the firm already knows.{{cite:cohen}}</li>
+<li><b>Horowitz, <em>The Diffusion of Military Power</em> (2010).</b> The military side of the question. To adopt a military innovation a state needs the money to buy or build it and the organizational capacity to change how it recruits, trains and operates.{{cite:horowitz}}</li>
+</ul>
+</section>
+
+<section id="limits" class="level2">
+<h2 data-id="limits">Limits of this guide</h2>
+
+<ul>
+<li><strong>It is a guide, not research.</strong> It adds no new data. Every number comes from one of the two companion papers, which name the official source of each.</li>
+<li><strong>The two books are described at second hand.</strong> The account of Kennedy follows the brief. The account of Ding follows the brief, the publisher’s description of his book and the abstracts of his two articles. Read the works themselves before you cite them.</li>
+<li><strong>The reading of the companion papers is this guide’s.</strong> Neither paper was written about diffusion. Where the guide connects their evidence to Kennedy or Ding, the connection is a judgment, except where the guide quotes a paper making it.</li>
+<li><strong>The evidence is indirect.</strong> Most of it concerns money, plants, minerals and cross-border investment. Neither paper measures how widely a general purpose technology is used inside the United States or China, which is what Ding’s theory is about.</li>
+<li><strong>It covers two countries.</strong> Europe, Japan, South Korea, Taiwan, India and others appear only in passing.</li>
+<li><strong>Figure 2 is an illustration.</strong> Its numbers are invented and its curve is a simplification.</li>
+<li><strong>The cutoff is that of the companion papers.</strong> They reflect information available on December 4 and December 11, 2026. Several of the rules and programs they describe were interim, suspended or under negotiation, and nothing newer has been added here.</li>
+</ul>
+</section>
+
+{{sources}}

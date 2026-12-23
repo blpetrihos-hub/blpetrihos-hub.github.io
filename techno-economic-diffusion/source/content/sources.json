@@ -1,0 +1,181 @@
+{
+  "brief": {
+    "tier": "brief",
+    "url": "https://blpetrihos-hub.github.io/techno-economic-diffusion/Techno_Economic_Diffusion_Brief.pdf",
+    "text": "“Techno Economic Diffusion: A Short Brief on the Ideas of Paul Kennedy and Jeffrey Ding,” four pages. The brief this guide is built around. Sections 2 to 5 follow it closely."
+  },
+  "kennedy": {
+    "tier": "book",
+    "url": "https://openlibrary.org/works/OL3907743W",
+    "text": "Paul Kennedy, <em>The Rise and Fall of the Great Powers: Economic Change and Military Conflict from 1500 to 2000</em> (New York: Random House, 1987). Described here as the brief summarizes it; the library record was confirmed, and the book itself was not read for this guide."
+  },
+  "ding-book": {
+    "tier": "book",
+    "url": "https://doi.org/10.1515/9780691260372",
+    "text": "Jeffrey Ding, <em>Technology and the Rise of Great Powers: How Diffusion Shapes Economic Competition</em> (Princeton: Princeton University Press, 2024). Described here from the brief and from the publisher’s description."
+  },
+  "ding-isq": {
+    "tier": "article",
+    "url": "https://doi.org/10.1093/isq/sqae013",
+    "text": "Jeffrey Ding, “The Rise and Fall of Technological Leadership: General-Purpose Technology Diffusion and Economic Power Transitions,” <em>International Studies Quarterly</em> 68, no. 2 (2024): sqae013. Described from its abstract."
+  },
+  "ding-deficit": {
+    "tier": "article",
+    "url": "https://doi.org/10.1080/09692290.2023.2173633",
+    "text": "Jeffrey Ding, “The Diffusion Deficit in Scientific and Technological Power: Re-assessing China’s Rise,” <em>Review of International Political Economy</em> 31, no. 1 (2024): 173–98. Published online in 2023. Described from its abstract."
+  },
+  "tpna": {
+    "tier": "companion",
+    "url": "https://blpetrihos-hub.github.io/technology-policy-net-assessment/",
+    "text": "<em>Technology Policy as Statecraft: A Net Assessment of the United States and China, 2000–2026, with a Focus on Foreign Direct Investment, the CHIPS and Science Act, Africa and Latin America</em>, white paper. Information as of December 4, 2026. Its sources page records how each of its references was checked."
+  },
+  "fa": {
+    "tier": "companion",
+    "url": "https://blpetrihos-hub.github.io/foreign-assistance-fdi-assessment/",
+    "text": "<em>Aid and Investment as Statecraft: A Historical Assessment of US Foreign Assistance and Foreign Direct Investment, 1946–2026</em>, research brief. Information as of December 11, 2026. Its data file holds the numbers behind its charts."
+  },
+  "nsb": {
+    "tier": "data",
+    "via": "tpna",
+    "url": "https://ncses.nsf.gov/pubs/nsbsep20261",
+    "text": "National Science Board, <em>Science and Engineering Indicators 2026: The State of U.S. Science and Engineering</em> (National Science Foundation, 2026), Figure 23."
+  },
+  "crs-chips": {
+    "tier": "data",
+    "via": "tpna",
+    "url": "https://www.congress.gov/crs-product/R47523",
+    "text": "Emily G. Blevins, Yong W. Kwon and Karen M. Sutter, <em>Frequently Asked Questions: CHIPS Act of 2022 Provisions and Implementation</em>, Congressional Research Service, R47523, 2023."
+  },
+  "crs-fabs": {
+    "tier": "data",
+    "via": "tpna",
+    "url": "https://www.congress.gov/crs-product/R49031",
+    "text": "Yong W. Kwon, <em>Semiconductor Fabrication Facilities Funded by the CHIPS Act: Project Status and Considerations for Congress</em>, Congressional Research Service, R49031, 2026."
+  },
+  "gao-rd": {
+    "tier": "data",
+    "via": "tpna",
+    "url": "https://www.gao.gov/products/gao-26-109121",
+    "text": "US Government Accountability Office, <em>Semiconductors: Commerce Needs Plan to Meet CHIPS for America R&amp;D Requirements</em>, GAO-26-109121, 2026."
+  },
+  "iea": {
+    "tier": "data",
+    "via": "tpna",
+    "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2026",
+    "text": "International Energy Agency, <em>Global Critical Minerals Outlook 2026</em> (IEA, 2026)."
+  },
+  "unctad": {
+    "tier": "data",
+    "via": "tpna",
+    "url": "https://unctad.org/publication/world-investment-report-2026-international-investment-turbulent-era",
+    "text": "UNCTAD, <em>World Investment Report 2026: International Investment in a Turbulent Era</em> (United Nations, 2026)."
+  },
+  "aiddata": {
+    "tier": "report",
+    "via": "tpna",
+    "url": "https://www.aiddata.org/publications/chasing-china",
+    "text": "Bradley C. Parks and coauthors, <em>Chasing China: Learning to Play by Beijing’s Global Lending Rules</em> (AidData at William &amp; Mary, 2025). A research report, not a peer-reviewed article."
+  },
+  "fagov": {
+    "tier": "data",
+    "via": "fa",
+    "url": "https://foreignassistance.gov/data",
+    "text": "US Department of State, ForeignAssistance.gov, “Data Download.” Dataset last updated December 2, 2026."
+  },
+  "bea": {
+    "tier": "data",
+    "via": "fa",
+    "url": "https://www.bea.gov/news/2026/direct-investment-country-and-industry-2025",
+    "text": "US Bureau of Economic Analysis, “Direct Investment by Country and Industry, 2025,” news release of July 21, 2026."
+  },
+  "wb": {
+    "tier": "data",
+    "via": "fa",
+    "url": "https://data.worldbank.org/indicator/BM.KLT.DINV.CD.WD?locations=US",
+    "text": "World Bank, World Development Indicators: foreign direct investment, net outflows, balance of payments, current US dollars, United States. Last updated November 11, 2026."
+  },
+  "crs-intro": {
+    "tier": "data",
+    "via": "fa",
+    "url": "https://www.everycrsreport.com/reports/R40213.html",
+    "text": "Emily M. Morgenstern, <em>Foreign Assistance: An Introduction to U.S. Programs and Policy</em>, Congressional Research Service, R40213, updated January 10, 2022."
+  },
+  "kennedy-lim": {
+    "tier": "article",
+    "via": "tpna",
+    "url": "https://doi.org/10.1093/ia/iiy044",
+    "text": "Andrew B. Kennedy and Darren J. Lim, “The Innovation Imperative: Technology and US–China Rivalry in the Twenty-First Century,” <em>International Affairs</em> 94, no. 3 (2018): 553–72."
+  },
+  "gilli": {
+    "tier": "article",
+    "via": "tpna",
+    "url": "https://doi.org/10.1162/isec_a_00337",
+    "text": "Andrea Gilli and Mauro Gilli, “Why China Has Not Caught Up Yet: Military-Technological Superiority and the Limits of Imitation, Reverse Engineering, and Cyber Espionage,” <em>International Security</em> 43, no. 3 (2019): 141–89."
+  },
+  "juhasz": {
+    "tier": "article",
+    "via": "tpna",
+    "url": "https://doi.org/10.1146/annurev-economics-081023-024638",
+    "text": "Réka Juhász, Nathan Lane and Dani Rodrik, “The New Economics of Industrial Policy,” <em>Annual Review of Economics</em> 16 (2024): 213–42."
+  },
+  "borensztein": {
+    "tier": "article",
+    "via": "tpna",
+    "url": "https://doi.org/10.1016/s0022-1996(97)00033-0",
+    "text": "E. Borensztein, J. De Gregorio and J-W. Lee, “How Does Foreign Direct Investment Affect Economic Growth?” <em>Journal of International Economics</em> 45, no. 1 (1998): 115–35."
+  },
+  "alfaro": {
+    "tier": "article",
+    "via": "tpna",
+    "url": "https://doi.org/10.1016/s0022-1996(03)00081-3",
+    "text": "Laura Alfaro, Areendam Chanda, Sebnem Kalemli-Ozcan and Selin Sayek, “FDI and Economic Growth: The Role of Local Financial Markets,” <em>Journal of International Economics</em> 64, no. 1 (2004): 89–112."
+  },
+  "javorcik": {
+    "tier": "article",
+    "via": "tpna",
+    "url": "https://doi.org/10.1257/0002828041464605",
+    "text": "Beata Smarzynska Javorcik, “Does Foreign Direct Investment Increase the Productivity of Domestic Firms? In Search of Spillovers Through Backward Linkages,” <em>American Economic Review</em> 94, no. 3 (2004): 605–27."
+  },
+  "paus": {
+    "tier": "article",
+    "via": "tpna",
+    "url": "https://doi.org/10.1007/s12116-007-9016-2",
+    "text": "Eva A. Paus and Kevin P. Gallagher, “Missing Links: Foreign Investment and Industrial Development in Costa Rica and Mexico,” <em>Studies in Comparative International Development</em> 43, no. 1 (2008): 53–80."
+  },
+  "bracken": {
+    "tier": "article",
+    "via": "tpna",
+    "url": "https://doi.org/10.55540/0031-1723.2285",
+    "text": "Paul Bracken, “Net Assessment: A Practical Guide,” <em>Parameters</em> 36, no. 1 (2006)."
+  },
+  "comin": {
+    "tier": "article",
+    "url": "https://doi.org/10.1257/aer.100.5.2031",
+    "text": "Diego Comin and Bart Hobijn, “An Exploration of Technology Diffusion,” <em>American Economic Review</em> 100, no. 5 (2010): 2031–59. Described from its abstract."
+  },
+  "bresnahan": {
+    "tier": "article",
+    "url": "https://doi.org/10.1016/0304-4076(94)01598-T",
+    "text": "Timothy F. Bresnahan and Manuel Trajtenberg, “General Purpose Technologies: ‘Engines of Growth’?” <em>Journal of Econometrics</em> 65, no. 1 (1995): 83–108. Described here from its abstract."
+  },
+  "griliches": {
+    "tier": "article",
+    "url": "https://doi.org/10.2307/1905380",
+    "text": "Zvi Griliches, “Hybrid Corn: An Exploration in the Economics of Technological Change,” <em>Econometrica</em> 25, no. 4 (1957): 501–522. Described here from its abstract, read on the Econometric Society’s page for the article."
+  },
+  "cohen": {
+    "tier": "article",
+    "url": "https://doi.org/10.2307/2393553",
+    "text": "Wesley M. Cohen and Daniel A. Levinthal, “Absorptive Capacity: A New Perspective on Learning and Innovation,” <em>Administrative Science Quarterly</em> 35, no. 1 (1990): 128 and following. Described here from its abstract."
+  },
+  "gilpin": {
+    "tier": "book",
+    "url": "https://doi.org/10.1017/CBO9780511664267",
+    "text": "Robert Gilpin, <em>War and Change in World Politics</em> (Cambridge: Cambridge University Press, 1981). Described from the publisher’s description."
+  },
+  "horowitz": {
+    "tier": "book",
+    "url": "https://doi.org/10.1515/9781400835102",
+    "text": "Michael C. Horowitz, <em>The Diffusion of Military Power: Causes and Consequences for International Politics</em> (Princeton: Princeton University Press, 2010). Described here from the publisher’s description."
+  }
+}
