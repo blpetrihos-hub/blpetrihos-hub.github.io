@@ -1,0 +1,107 @@
+
+/* ------------------------------------------------------------------------------------------------
+   Additions for the research guide: companion cards, definition boxes, the adoption illustration,
+   question groups, the step list, key terms and the reading list.
+   ------------------------------------------------------------------------------------------------ */
+
+/* In the flow diagram of this guide, navy marks invention and ochre marks diffusion. The third
+   column (power) takes the plain navy header; the split header belongs to the companion brief. */
+.flow-phase.is-both > header { border-image: none; border-radius: 8px; border-top-color: var(--navy); }
+
+/* The two companion papers */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 1.4rem 0 1.5rem; }
+.card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 15px; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--navy); border-radius: 10px; box-shadow: var(--shadow); font-family: var(--sans); color: var(--text); text-decoration: none; }
+.card + .card { border-top-color: var(--accent); }
+.card:hover { border-color: var(--muted); border-top-color: var(--navy); }
+.card + .card:hover { border-top-color: var(--accent); }
+.card:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.card-kind { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-text); }
+.card b { font-family: var(--serif); font-size: 1.12rem; line-height: 1.25; font-weight: 700; color: var(--navy); }
+.card:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.card-what { font-size: 0.86rem; line-height: 1.45; color: var(--text); }
+.card-use { font-size: 0.82rem; line-height: 1.45; color: var(--muted); margin-top: 2px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.card-use i { font-style: normal; font-weight: 650; color: var(--text); }
+
+/* Definition and example boxes */
+.defbox { background: var(--box); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 16px 22px 4px 20px; margin: 1.5rem 0 1.6rem; }
+.defbox.plain { border-left-color: var(--box-edge); }
+.defbox-label { font-family: var(--sans); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 0.45em; }
+.defbox.plain .defbox-label { color: var(--navy); }
+
+/* The adoption illustration (Figure 2) */
+.model-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; align-items: end; margin: 4px 0 16px; padding: 12px 14px 12px; background: var(--box); border-radius: 8px; font-family: var(--sans); }
+.model-controls label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: end; font-size: 0.8rem; line-height: 1.3; color: var(--muted); }
+.model-controls label span::before { content: ""; display: inline-block; width: 14px; height: 0; border-top: 2.5px solid var(--m-key, var(--muted)); margin-right: 7px; vertical-align: middle; }
+.model-controls output { font-size: 1.02rem; font-weight: 650; color: var(--text); font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
+.model-controls input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 2px 0 0; accent-color: var(--navy); height: 22px; cursor: pointer; }
+.model-controls .btn { grid-column: 1 / -1; justify-self: start; cursor: pointer; }
+figure.model { --m-pioneer: #257de0; --m-follower: #f47230; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) figure.model { --m-pioneer: #338ced; --m-follower: #e76624; } }
+:root[data-theme="dark"] figure.model { --m-pioneer: #338ced; --m-follower: #e76624; }
+.model-controls label.k-pioneer { --m-key: var(--m-pioneer); }
+.model-controls label.k-follower { --m-key: var(--m-follower); }
+.model-readout { font-family: var(--sans); font-size: 0.88rem; line-height: 1.5; color: var(--text); margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--box); border-radius: 0 8px 8px 0; min-height: 4.2em; }
+.model-readout:empty { display: none; }
+.viz .v-mark { stroke: var(--v-ink2); stroke-width: 1; stroke-dasharray: 3 3; }
+.viz text.v-mark-label { fill: var(--v-ink); font-size: 11.5px; font-weight: 600; }
+.viz .v-track { fill: var(--v-grid); }
+.viz .v-dim { opacity: 0.45; }
+
+/* Tags in the tables: which end of the chain a row describes */
+.tag { display: inline-block; font-family: var(--sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.3; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); background: var(--box); color: var(--navy); white-space: nowrap; }
+.paper td .sub .tag { margin-top: 6px; }
+.tag-dif { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent-text); }
+.tag-stay { color: var(--muted); }
+
+/* Research questions */
+.qgroup { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--shadow); padding: 16px 20px 14px; margin: 1.1rem 0; }
+.qgroup .q-from { font-family: var(--sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 3px; }
+.paper .qgroup h4 { font-family: var(--serif); font-size: 1.12rem; line-height: 1.3; color: var(--navy); margin: 0 0 0.55em; text-wrap: balance; }
+.qgroup ul { margin-bottom: 0.7em; }
+.qgroup li { margin-bottom: 0.4em; }
+.qgroup .q-start { font-family: var(--sans); font-size: 0.84rem; line-height: 1.5; color: var(--muted); margin: 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+.qgroup .q-start .label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text); margin-right: 6px; }
+
+/* The method, step by step */
+.paper ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.3rem 0 1.5rem; }
+.paper ol.steps > li { counter-increment: step; position: relative; padding: 0 0 1.05em 3rem; margin: 0; }
+.paper ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0.05em; width: 2rem; height: 2rem; border-radius: 50%; background: var(--box); border: 1px solid var(--rule); color: var(--navy); font-family: var(--sans); font-size: 0.88rem; font-weight: 700; display: grid; place-items: center; }
+.paper ol.steps > li::after { content: ""; position: absolute; left: 1rem; top: 2.3rem; bottom: 0.15rem; border-left: 1.5px solid var(--rule); }
+.paper ol.steps > li:last-child { padding-bottom: 0; }
+.paper ol.steps > li:last-child::after { content: none; }
+
+/* Key terms */
+dl.glossary { margin: 1.3rem 0 1.5rem; border-top: 1px solid var(--rule); }
+dl.glossary > div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 4px 20px; padding: 11px 0 12px; border-bottom: 1px solid var(--rule); }
+dl.glossary dt { font-family: var(--sans); font-size: 0.92rem; font-weight: 650; line-height: 1.4; color: var(--navy); padding-top: 0.12em; }
+dl.glossary dd { margin: 0; font-size: 0.97rem; line-height: 1.55; }
+
+/* Reading list */
+.paper ul.reading { list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+.paper ul.reading > li { padding: 0 0 0 16px; margin: 0 0 0.85em; border-left: 3px solid var(--rule); }
+.paper ul.reading > li b { color: var(--text); }
+
+.paper h4 { font-family: var(--sans); }
+
+@media (max-width: 760px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .model-controls { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  dl.glossary > div { grid-template-columns: minmax(0, 1fr); }
+  .qgroup { padding: 14px 15px 12px; }
+  .defbox { padding: 14px 16px 2px 16px; }
+  .paper ol.steps > li { padding-left: 2.7rem; }
+  .table-wrap td .tag { margin-top: 2px; }
+}
+@media (max-width: 480px) {
+  .nav-wide { display: none; }
+}
+@media print {
+  .model-controls, .nav-wide { display: none !important; }
+  .card, .qgroup { box-shadow: none; break-inside: avoid; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .defbox, dl.glossary > div, .paper ol.steps > li, .paper ul.reading > li, .model-readout { break-inside: avoid; }
+  .card-what, .card-use { font-size: 8.8pt; }
+  dl.glossary dd { font-size: 9.6pt; }
+}
