@@ -51,7 +51,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 18px); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 18px); scroll-padding-bottom: 72px; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -155,6 +155,9 @@ a:hover { text-decoration-thickness: 2px; }
 .keyjudgments ol { padding-left: 1.3em; margin-bottom: 0.4em; }
 .keyjudgments li { margin-bottom: 0.95em; padding-left: 0.2em; }
 .keyjudgments li::marker { font-family: var(--sans); font-weight: 700; color: var(--accent-text); }
+.keyjudgments li > ul { margin: 0.45em 0 0.1em; padding-left: 1.15em; }
+.keyjudgments li > ul > li { margin-bottom: 0.32em; padding-left: 0.1em; }
+.keyjudgments li > ul > li::marker { font-weight: 500; color: var(--muted); }
 
 /* Footnote references */
 a.footnote-ref { text-decoration: none; font-family: var(--sans); font-size: 0.72em; padding: 0 1px; }
@@ -219,8 +222,9 @@ a.footnote-back { text-decoration: none; font-family: var(--sans); margin-left: 
 .to-top { position: fixed; right: 20px; bottom: 20px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--text); border: 1px solid var(--rule); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
 .to-top.show { opacity: 1; pointer-events: auto; }
 
-/* Narrow screens */
-@media (max-width: 980px) {
+/* Narrow screens. The contents column stays a disclosure until the window is wide
+   enough for the contents, the reading column and a section illustration together. */
+@media (max-width: 1279px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px; }
   .sidebar { position: static; max-height: none; overflow: visible; padding: 0; margin-bottom: 28px; }
   .toc-box { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); padding: 0 16px; }
@@ -228,8 +232,11 @@ a.footnote-back { text-decoration: none; font-family: var(--sans); margin-left: 
   .toc-box > summary::after { content: "+"; font-size: 1.1rem; font-weight: 400; }
   .toc-box[open] > summary::after { content: "–"; }
   .toc-box[open] { padding-bottom: 14px; }
-  .toc ul ul { display: none !important; }
+  .toc-box:not([open]) ul ul { display: none !important; }
+  .toc-box[open] ul ul { display: block !important; }
   .paper { width: 100%; max-width: 44rem; margin: 0 auto; }
+}
+@media (max-width: 980px) {
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
 }
 @media (max-width: 640px) {

@@ -20,7 +20,7 @@
 
   // ---- Contents: collapse on small screens ----
   var tocBox = document.getElementById("toc-box");
-  var narrow = window.matchMedia("(max-width: 980px)");
+  var narrow = window.matchMedia("(max-width: 1279px)");
   // On a wide screen the list is always open, so its heading is not a control and is
   // taken out of the Tab order. On a narrow one it opens and closes the list.
   function syncToc() {

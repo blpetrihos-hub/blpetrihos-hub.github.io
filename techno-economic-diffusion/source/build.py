@@ -32,11 +32,11 @@ META = dict(
     title="Techno Economic Diffusion",
     shorttitle="A Research Guide to Kennedy, Ding and How Technology Becomes National Power",
     subtitle="A research guide to how technology spreads through an economy and turns into national power. It explains the ideas of Paul Kennedy and Jeffrey Ding, reads two companion papers through them, and gives you questions, measures and sources for your own work.",
-    status="Research guide",
+    status="Research guide · T-ED",
     preparedfor="Prepared for the Statecraft Simulations Group, Robert M. Gates Initiative in American Statecraft.",
     disclaimer="This is an independent research guide. It has not been reviewed, published or endorsed by the Gates Global Policy Center or William &amp; Mary.",
     description="A research guide to techno economic diffusion (T-ED): the ideas of Paul Kennedy and Jeffrey Ding, evidence from two companion papers on US and Chinese technology policy and on US aid and investment, and a toolkit of research questions, measures and sources.",
-    card_alt="Techno Economic Diffusion: a research guide to how technology spreads through an economy and becomes national power.",
+    card_alt="Techno Economic Diffusion: a research guide, with an illustration of a technology spreading through an economy.",
     page_url="https://blpetrihos-hub.github.io/techno-economic-diffusion/",
     pdf_file=PDF,
     repo_url="https://github.com/blpetrihos-hub/blpetrihos-hub.github.io/tree/main/techno-economic-diffusion",
@@ -60,6 +60,18 @@ NUM = ' class="num"'
 
 def esc(s):
     return html.escape(str(s), quote=True)
+
+
+def shown_url(url):
+    """The address as a reader sees it, with a break after each slash, underscore or hyphen."""
+    shown = re.sub(r"^https://", "", url).rstrip("/")
+    parts = re.split(r"([/_-])", shown)
+    out = []
+    for part in parts:
+        out.append(esc(part))
+        if part in "/_-":
+            out.append("<wbr>")
+    return "".join(out)
 
 
 def n0(v):
@@ -105,6 +117,12 @@ def table(caption, head, rows, num_cols=(), foot=None, tid=None, plain_first=Fal
     return "\n".join(out)
 
 
+def shown_fund(name):
+    """Chart and table labels start with a capital. The data file keeps the source wording."""
+    agency, fund = name.split(": ", 1)
+    return f"{agency}: {fund[:1].upper()}{fund[1:]}"
+
+
 def data_details(head, rows, num_cols, foot=None):
     return ('<details class="viz-data"><summary>Show the data</summary>'
             + table(None, head, rows, num_cols, foot=foot, plain_first=True) + "</details>")
@@ -119,7 +137,7 @@ def chart_tables():
     ch = D["chips"]
     t["chips"] = data_details(
         ["Fund", "US$ billion", "Share of total"],
-        [[name, f"{v:.1f}", pct(v, ch["total"])] for name, v in ch["funds"]], (1, 2),
+        [[shown_fund(name), f"{v:.1f}", pct(v, ch["total"])] for name, v in ch["funds"]], (1, 2),
         foot=["Total", f'{ch["total"]:.1f}', "100.0%"])
     t["refining"] = data_details(
         ["Mineral and stage", "China’s share of the world total"],
@@ -144,7 +162,7 @@ def named_tables():
     t = {}
     t["table-views"] = table(
         "Table 1. Two views of how technology shifts the balance among great powers. Source: the brief.{{cite:brief}}",
-        ["", "Leading sector view", "Ding’s diffusion view"],
+        ["Compared on", "Leading sector view", "Ding’s diffusion view"],
         [
             ["What wins", "Dominate a few hot new industries", "Spread foundational technologies across many industries"],
             ["When advantage shows", "Early, right after breakthroughs", "Late, after years of broad adoption"],
@@ -255,13 +273,21 @@ def build_body():
 
     notes = ['<section id="sources" class="level2 unnumbered footnotes" role="doc-endnotes">',
              '<h2 data-id="sources" unnumbered>Sources</h2>',
-             f'<p>Numbered in the order they are first cited. The brief, the two companion papers, the books and the journal articles that are not marked otherwise were confirmed with the DOI registry, the publisher or a library record on {CHECKED_ON}. A source marked “cited as reported in” a companion paper was checked by that paper and was not opened again for this guide.</p>',
+             '<p>Numbered in the order they are first cited. Each number in the guide leads to the entry below.</p>',
+             f'<p>Unless a note says otherwise, the brief, the two companion papers, the books and the journal articles were confirmed with the DOI registry, the publisher or a library record on {CHECKED_ON}. A source marked as cited as reported in a companion paper was checked by that paper, and this guide did not open it again.</p>',
+             '<figure class="side-art">',
+             '<img src="assets/img/side-sources.jpg" width="720" height="960" alt="Illustration: a closed ledger, a box of blank cards, a pen and a lamp, with a path leading back to a factory, a farm and a clinic." loading="lazy" decoding="async">',
+             '<figcaption>Illustration. Each claim leads back to a checked source.</figcaption>',
+             '</figure>',
              '<ol class="source-list">']
     for i, key in enumerate(order, 1):
         s = SOURCES[key]
         via = f' {VIA[s["via"]]}' if s.get("via") else ""
-        notes.append(f'<li id="fn{i}"><p>{s["text"]}{via} <a href="{esc(s["url"])}">{esc(s["url"])}</a>'
-                     f' <span class="tier">{TIERS[s["tier"]]}</span></p></li>')
+        notes.append(
+            f'<li id="fn{i}"><p class="source-cite">{s["text"]}{via}</p>'
+            f'<p class="source-where"><a href="{esc(s["url"])}">{shown_url(s["url"])}</a></p>'
+            f'<p class="source-kind"><span class="tier">{TIERS[s["tier"]]}</span></p></li>'
+        )
     notes.append("</ol></section>")
     body = body.replace("{{sources}}", "\n".join(notes))
 
@@ -334,6 +360,109 @@ def build_body():
     tcaps = re.findall(r"<caption>Table (\d+)\.", body)
     if tabs != [str(i) for i in range(1, len(tabs) + 1)] or tcaps != tabs:
         raise SystemExit(f"table numbers out of order: ids {tabs}, captions {tcaps}")
+
+    # Mark sections that carry a margin illustration. The figure stays in the text,
+    # after the opening paragraph, so smaller screens still meet it while reading.
+    # On a wide screen the opening and the illustration share a lead, and the
+    # figures and tables below it use the full width of the page.
+    def top_blocks(html):
+        """Split a fragment into its top-level pieces, keeping the whitespace before each."""
+        blocks, i, n = [], 0, len(html)
+        while i < n:
+            start = i
+            while i < n and html[i].isspace():
+                i += 1
+            if i >= n or html.startswith("</section>", i) or html[i] != "<":
+                blocks.append(html[start:])
+                break
+            m = re.match(r"<([A-Za-z][\w:-]*)", html[i:])
+            if not m:
+                blocks.append(html[start:])
+                break
+            tag = m.group(1).lower()
+            gt = html.find(">", i)
+            if gt == -1:
+                blocks.append(html[start:])
+                break
+            if html[gt - 1] == "/" or tag in {"img", "br", "hr", "input"}:
+                i = gt + 1
+                blocks.append(html[start:i])
+                continue
+            depth, pos = 1, gt + 1
+            token = re.compile(r"<(/?)" + re.escape(tag) + r"\b", re.I)
+            while depth and pos < n:
+                mm = token.search(html, pos)
+                if not mm:
+                    pos = n
+                    break
+                end = html.find(">", mm.end())
+                if end == -1:
+                    pos = n
+                    break
+                if mm.group(1):
+                    depth -= 1
+                elif html[end - 1] != "/":
+                    depth += 1
+                pos = end + 1
+            i = pos
+            blocks.append(html[start:i])
+        return blocks
+
+    def lead_stops(block, taken):
+        s = block.lstrip()
+        if s.startswith(("</section>", "<figure", '<div id="table-', '<div class="qgroup"', '<div class="cards"', "<dl", '<ul class="reading"')):
+            return True
+        # A subsection heading stays with the text under it, unless the picture
+        # would otherwise sit beside nothing but the heading.
+        return s.startswith("<h3") and taken > 0
+
+    def mark_side_art(m):
+        section = m.group(0)
+        if 'class="side-art"' not in section:
+            return section
+        section = section.replace('class="', 'class="has-side ', 1)
+        lead = re.search(
+            r'(<section\b[^>]*>)(.*?)(<figure class="side-art">.*?</figure>)',
+            section,
+            flags=re.S,
+        )
+        if not lead:
+            return section
+        rest = section[lead.end():]
+        extra, taken = [], 0
+        blocks = top_blocks(rest)
+        sid = re.search(r'\bid="([^"]+)"', lead.group(1))
+        # These sections are lists, not charts. Keeping the list in the lead lets
+        # it start beside the picture instead of leaving a blank gap under a short opening.
+        keep_list = bool(sid) and sid.group(1) in {"glossary", "reading", "limits", "sources"}
+        for i, block in enumerate(blocks):
+            nxt = blocks[i + 1].lstrip() if i + 1 < len(blocks) else ""
+            if block.lstrip().startswith("</section>"):
+                break
+            # A reading-list heading stays with its list. The picture is taller
+            # than the opening line, and a heading left beside it would sit
+            # apart from the entries.
+            if not keep_list and (lead_stops(block, taken) or (block.lstrip().startswith("<h3") and nxt.startswith('<ul class="reading"'))):
+                break
+            extra.append(block)
+            if block.strip():
+                taken += 1
+        joined = "".join(extra)
+        # The blocks after the picture stay in the lead, so on a wide screen the
+        # opening runs beside the illustration instead of leaving a gap.
+        return (
+            lead.group(1)
+            + '<div class="section-lead"><div class="section-lead-copy">'
+            + lead.group(2)
+            + "</div>"
+            + lead.group(3)
+            + '<div class="section-lead-more">'
+            + joined.strip()
+            + "</div></div>"
+            + rest[len(joined):]
+        )
+
+    body = re.sub(r"<section\b[^>]*>.*?</section>", mark_side_art, body, flags=re.S)
     return body, "\n".join(toc), len(order), len(figs), len(tabs)
 
 
@@ -370,7 +499,7 @@ def text_checks(body):
         ("strategic sectors", f'barely 10 percent of the projects in those sectors, against more than 20 percent' if sf["ldc_lmic_share_of_strategic_sector_projects_pct"] == "barely 10" else None),
         ("investment total", f'${inv["total"] / 1e6:.2f} trillion'),
         ("investment Europe and Africa", f'Europe held {p1(reg["Europe"], inv["total"])} and Africa {p1(reg["Africa"], inv["total"])}'),
-        ("investment summary", f'{p1(reg["Europe"], inv["total"])} of what US companies own abroad sitting in Europe against {p1(reg["Africa"], inv["total"])} in Africa'),
+        ("investment summary", f'Of what US companies own abroad, {p1(reg["Europe"], inv["total"])} is in Europe and {p1(reg["Africa"], inv["total"])} is in Africa'),
         ("holding companies", f'{p1(ind["Holding companies (nonbank)"], inv["total"])}, is held through holding companies, and manufacturing is {p1(ind["Manufacturing"], inv["total"])}'),
         ("invested abroad 2025", f'${inv["invested_abroad_2025_bn"]} billion abroad, eight times the {b(aid[2025][0])} of aid' if 7.5 <= times < 8.5 else None),
         ("aid peaks", f"peaked at {b(aid[1949][1])} in 1949, sank to {b(aid[1997][1])} in 1997, climbed to {b(aid[2023][1])} in 2023 and fell to {b(aid[2025][1])} in 2025, {p0(aid[2024][1] - aid[2025][1], aid[2024][1])} below 2024"),
@@ -437,6 +566,20 @@ def main():
     card = ROOT / "site" / "card.png"
     if card.exists():
         shutil.copy(card, SITE / "assets" / "card.png")
+    img_src = ROOT / "site" / "img"
+    img_dst = SITE / "assets" / "img"
+    if img_dst.exists():
+        shutil.rmtree(img_dst)
+    if img_src.exists():
+        shutil.copytree(img_src, img_dst)
+    missing = [name for name in (
+        "hero-diffusion.jpg", "emblem-ted.jpg", "favicon-ted.png", "apple-touch-ted.png",
+        "side-brief.jpg", "side-use.jpg", "side-chain.jpg", "side-base.jpg",
+        "side-skills.jpg", "side-borders.jpg", "side-research.jpg", "side-commitments.jpg", "side-together.jpg",
+        "side-evidence.jpg", "side-terms.jpg", "side-reading.jpg", "side-limits.jpg", "side-sources.jpg",
+    ) if not (img_dst / name).exists()]
+    if missing:
+        raise SystemExit(f"illustrations missing: {missing}")
     print(f"wrote the site to {SITE.name}/  ({count} sources, {nfigs} figures, {ntabs} tables, "
           f"{checked} figures in the text checked against the data, about {reading_time(body)} minutes to read)")
 

@@ -6,6 +6,8 @@
 <title>$title$: $shorttitle$</title>
 <meta name="description" content="$description$">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151b" media="(prefers-color-scheme: dark)">
 <!-- Reachable by link, kept out of search results. Remove this line to allow indexing. -->
 <meta name="robots" content="noindex">
 <meta property="og:type" content="article">
@@ -20,8 +22,9 @@
 <meta property="og:image:alt" content="$card_alt$">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="$page_url$">
-<!-- The site's mark: a navy field with one corner held in ochre, as on the two companion papers. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cstyle%3E.n%7Bfill:%231f3a5f%7D.a%7Bfill:%23a5741a%7D@media (prefers-color-scheme:dark)%7B.n%7Bfill:%23a9c4ea%7D.a%7Bfill:%23e0b25a%7D%7D%3C/style%3E%3Cpath class='n' d='M7 2.5h10a4.5 4.5 0 0 1 4.5 4.5v3.7a1.1 1.1 0 0 1-1.1 1.1h-7.5a1.1 1.1 0 0 0-1.1 1.1v7.5a1.1 1.1 0 0 1-1.1 1.1H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5z'/%3E%3Cpath class='a' d='M14.9 13.6h5.5a1.1 1.1 0 0 1 1.1 1.1V17a4.5 4.5 0 0 1-4.5 4.5h-2.1a1.1 1.1 0 0 1-1.1-1.1v-5.7a1.1 1.1 0 0 1 1.1-1.1z'/%3E%3C/svg%3E">
+<!-- The small mark is a workshop, a factory and the path between them. The apple icon keeps the fuller emblem. -->
+<link rel="icon" href="assets/img/favicon-ted.png" type="image/png" sizes="128x128">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-ted.png">
 <script>
 // Apply the reader's theme before the page paints, so there is no flash.
 // Adding ?theme=light or ?theme=dark to the address sets it for one visit.
@@ -42,8 +45,9 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="./" aria-label="$brand$, home">
-      <svg class="brand-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="mark-field" d="M7 2.5h10a4.5 4.5 0 0 1 4.5 4.5v3.7a1.1 1.1 0 0 1-1.1 1.1h-7.5a1.1 1.1 0 0 0-1.1 1.1v7.5a1.1 1.1 0 0 1-1.1 1.1H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5z"/><path class="mark-corner" d="M14.9 13.6h5.5a1.1 1.1 0 0 1 1.1 1.1V17a4.5 4.5 0 0 1-4.5 4.5h-2.1a1.1 1.1 0 0 1-1.1-1.1v-5.7a1.1 1.1 0 0 1 1.1-1.1z"/></svg>
+      <img class="brand-mark" src="assets/img/favicon-ted.png" width="64" height="64" alt="">
       <span class="brand-text">$brand$</span>
+      <span class="brand-short">T-ED</span>
     </a>
     <nav class="topnav" aria-label="Site">
       <a href="./" aria-current="page">Guide</a>
@@ -60,26 +64,44 @@
 
 <div class="hero">
   <div class="hero-inner">
-    <p class="eyebrow">$status$</p>
-    <h1 class="title">$title$</h1>
-    <p class="subtitle">$subtitle$</p>
-    <p class="preparedfor">$preparedfor$</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="$pdf_file$" download>
-        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v11m0 0-4.2-4.2M12 14l4.2-4.2M4.5 17.5v2a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Download the brief (PDF)
-      </a>
-      <a class="btn" href="#idea">Start with the idea</a>
-      <a class="btn" href="#evidence">See the evidence</a>
-      <a class="btn" href="#toolkit">Open the research toolkit</a>
-      <a class="btn" href="data/data.json" download="techno-economic-diffusion-data.json">Get the data</a>
+    <div class="hero-copy">
+      <div class="hero-title">
+        <img class="hero-emblem" src="assets/img/emblem-ted.jpg" width="1024" height="1024" alt="Emblem: a workshop, a factory, a farm and a clinic joined by a path that spreads across the hills.">
+        <div class="hero-title-text">
+          <p class="eyebrow">$status$</p>
+          <h1 class="title"><span class="title-line">Techno Economic</span> <span class="title-line">Diffusion</span></h1>
+          <p class="title-chain" aria-label="Invention, then diffusion, then national power">
+            <span>Invention</span>
+            <span>Diffusion</span>
+            <span>National power</span>
+          </p>
+        </div>
+      </div>
+      <p class="subtitle">$subtitle$</p>
+      <p class="preparedfor">$preparedfor$</p>
     </div>
-    <dl class="facts">
-      <div><dt>Built on</dt><dd>A four-page brief <small>on Paul Kennedy and Jeffrey Ding</small></dd></div>
-      <div><dt>Evidence from</dt><dd>Two companion papers <small>$figure_count$ figures, $table_count$ tables</small></dd></div>
-      <div><dt>Reading time</dt><dd>$reading_time$ minutes <small>$source_count$ sources cited</small></dd></div>
-    </dl>
-    <p class="disclaimer">$disclaimer$</p>
+    <figure class="hero-art">
+      <img src="assets/img/hero-diffusion.jpg" width="1280" height="720" alt="Illustration: a single idea spreads from a workshop into factories, farms, a hospital and a port." fetchpriority="high" decoding="async">
+      <figcaption>Illustration. Invention at one edge, diffusion across the economy.</figcaption>
+    </figure>
+    <div class="hero-rest">
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="$pdf_file$" download>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v11m0 0-4.2-4.2M12 14l4.2-4.2M4.5 17.5v2a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download the brief (PDF)
+        </a>
+        <a class="btn" href="#idea">Start with the idea</a>
+        <a class="btn" href="#evidence">See the evidence</a>
+        <a class="btn" href="#toolkit">Open the toolkit</a>
+        <a class="btn" href="data/data.json" download="techno-economic-diffusion-data.json">Get the data</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Built on</dt><dd>A four-page brief <small>on Paul Kennedy and Jeffrey Ding</small></dd></div>
+        <div><dt>Evidence from</dt><dd>Two companion papers <small>$figure_count$ figures, $table_count$ tables</small></dd></div>
+        <div><dt>Reading time</dt><dd>$reading_time$ minutes <small>$source_count$ sources cited</small></dd></div>
+      </dl>
+      <p class="disclaimer">$disclaimer$</p>
+    </div>
   </div>
 </div>
 

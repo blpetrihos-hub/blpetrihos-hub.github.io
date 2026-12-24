@@ -17,8 +17,8 @@ A research guide to techno economic diffusion (T-ED): how a technology spreads t
 | 2 to 5 | The idea, Kennedy, Ding, and how the two fit together. These follow the brief closely. Figure 2 is an illustration with sliders, not data |
 | 6 What the companion papers show | Five charts and a table drawn from the companion papers, each tied to one link of the chain from invention to power |
 | 7 Research toolkit | Research questions, a step-by-step method, what to measure and where to find it, notes for simulation design, common mistakes |
-| 8 to 10 | Key terms, an annotated reading list, and the limits of the guide |
-| Sources | Every source, numbered in the order it is first cited, with how it was checked |
+| 8 to 10 | Key terms, an annotated reading list, and the limits of the guide. Each of these sections also carries an illustration |
+| Sources | Every source, numbered in the order it is first cited, with how it was checked, beside an illustration of the record |
 
 ## What is in this folder
 
@@ -29,7 +29,7 @@ A research guide to techno economic diffusion (T-ED): how a technology spreads t
 | `source/content/sources.json` | The sources, cited in the text by key |
 | `source/content/Techno_Economic_Diffusion_Brief.pdf` | The four-page brief |
 | `source/data/make_data.py` | The figures taken from the companion papers, with checks that they add up; writes `data.json` |
-| `source/site/` | The page template, styles and scripts. `charts.js` draws the charts and the illustration; `make_card.py` draws the picture shown when the link is shared |
+| `source/site/` | The page template, styles and scripts. `charts.js` draws the charts and the illustration; `make_card.py` draws the picture shown when the link is shared; `img/` holds the illustrations |
 | `source/build.py` | Builds the website from the files above |
 
 ## Where the numbers come from
@@ -40,6 +40,8 @@ The guide adds no new data. Every number is copied from one of the two companion
 - **From *Aid and Investment as Statecraft*** (information as of December 11, 2026): US foreign assistance 1946–2025 (ForeignAssistance.gov) and what US companies own abroad (Bureau of Economic Analysis). `make_data.py` reads these from that paper's own data file, `../foreign-assistance-fdi-assessment/data/data.json`, so the two sites cannot disagree.
 
 The account of Kennedy follows the brief. The account of Ding follows the brief, the publisher's description of his book and the abstracts of his two articles. Works outside the brief and the companion papers are described from their abstracts or publishers' descriptions, and the Sources section says so for each.
+
+The illustrations and the title emblem were made for this guide. They are illustrations, and they show no real place. The emblem sits with the title: a workshop, a path, a factory, a farm and a clinic. From a tablet width up, each section illustration sits beside the opening of its section, and the figures below it use the full width. The key terms, the reading list, the limits and the sources stay beside their pictures, and those lists use the width up to the picture, because those sections are lists rather than charts. On a phone each picture sits with the opening of its section, shown in full. Two further drawings sit beside the overstretch warning and the note on diffusion across borders, and the text beside them stays clear of the drawing. Figure 1 keeps its three steps side by side whenever the figure itself is wide enough.
 
 ## Building it
 

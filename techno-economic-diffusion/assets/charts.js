@@ -89,7 +89,7 @@
   // ---- Charts read along the x axis ----
   // cfg: { x: [labels], xv: [numbers, optional: positions along the axis], series: [{name, key, values}],
   //        yTitle, fmt, tickEvery | ticks: [indexes], yMax, yStep, notes: [{i, s, below}], area,
-  //        points (a dot on every value), mark: {v, text}, xPrefix, label }
+  //        points (a dot on every value), endLabels, mark: {v, text}, xPrefix, label }
   function xChart(root, cfg) {
     root.textContent = "";
     if (cfg.series.length > 1) legend(root, cfg.series.map(function (s) { return { name: s.name, key: s.key, shape: "line" }; }));
@@ -104,7 +104,14 @@
     var yMax = cfg.yMax || nm.max, step = cfg.yStep || nm.step;
     var tickLabels = [];
     for (var tv = 0; tv <= yMax + 1e-9; tv += step) tickLabels.push(tv);
-    var m = { l: 12 + Math.max.apply(null, tickLabels.map(function (v) { return textWidth(num(v), 12); })), r: 16, t: 26, b: 26 };
+    var endPad = 22;
+    if (cfg.endLabels) {
+      var widest = 0;
+      cfg.series.forEach(function (s) { widest = Math.max(widest, textWidth(cfg.fmt(s.values[n - 1]), 11, 650)); });
+      // Leave the last points clear. The labels sit to their right.
+      endPad = Math.ceil(widest) + (narrow ? 16 : 18);
+    }
+    var m = { l: 12 + Math.max.apply(null, tickLabels.map(function (v) { return textWidth(num(v), 12); })), r: endPad, t: 26, b: 26 };
     var pw = W - m.l - m.r, ph = Ht - m.t - m.b;
     function XV(v) { return m.l + pw * (v - xv[0]) / (xv[n - 1] - xv[0]); }
     function X(i) { return XV(xv[i]); }
@@ -132,18 +139,63 @@
     if (cfg.mark) {
       var mx = XV(cfg.mark.v);
       S("line", { x1: mx, x2: mx, y1: m.t, y2: m.t + ph, "class": "v-mark" }, svg);
-      var right = mx + 8 + textWidth(cfg.mark.text, 11.5, 600) < W - m.r;
-      // Rising curves leave the lower right and the upper left of the plot empty.
-      T(svg, right ? mx + 6 : mx - 6, right ? m.t + ph - 8 : m.t + 11, cfg.mark.text, "v-mark-label", right ? "start" : "end");
+      var labelW = textWidth(cfg.mark.text, 11.5, 600);
+      var placeRight = mx + 8 + labelW < W - 4;
+      var span = xv[n - 1] - xv[0];
+      // An early crossover sits on the axis, where both curves are still low.
+      // The label goes to the top of the plot so it stays off the baseline.
+      var early = cfg.mark.v < xv[0] + span * 0.18;
+      var lx = placeRight ? mx + 6 : mx - 6;
+      var anchor = placeRight ? "start" : "end";
+      var ly = early || !placeRight ? m.t + 14 : m.t + ph - 14;
+      if (!placeRight && lx - labelW < 4) { lx = 4; anchor = "start"; }
+      T(svg, lx, ly, cfg.mark.text, "v-mark-label", anchor);
     }
     cfg.series.forEach(function (s) {
       var d = "";
       for (var i = 0; i < n; i++) d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(s.values[i]).toFixed(1);
       if (cfg.area) S("path", { d: d + "L" + X(n - 1).toFixed(1) + " " + Y(0) + "L" + X(0).toFixed(1) + " " + Y(0) + "Z", fill: col(s.key), opacity: 0.1 }, svg);
       S("path", { d: d, "class": "v-line", stroke: col(s.key) }, svg);
-      if (cfg.points) for (i = 0; i < n; i++) S("circle", { cx: X(i), cy: Y(s.values[i]), r: 4, fill: col(s.key), "class": "v-dot" }, svg);
+      if (cfg.points) for (i = 0; i < n; i++) {
+        var cx = X(i), cy = Y(s.values[i]);
+        // Two series can finish almost on top of each other. The later one is drawn
+        // as a ring so the earlier point stays visible.
+        var near = i === n - 1 && cfg.series.some(function (o) {
+          return o !== s && Math.abs(Y(o.values[n - 1]) - cy) < 9;
+        });
+        if (near && cfg.series.indexOf(s) > 0) S("circle", { cx: cx, cy: cy, r: 6.4, fill: "none", stroke: col(s.key), "stroke-width": 2.4, "class": "v-dot" }, svg);
+        else S("circle", { cx: cx, cy: cy, r: 4, fill: col(s.key), "class": "v-dot" }, svg);
+      }
       else S("circle", { cx: X(n - 1), cy: Y(s.values[n - 1]), r: 4.5, fill: col(s.key), "class": "v-dot" }, svg);
     });
+    if (cfg.endLabels) {
+      var ends = cfg.series.map(function (s) {
+        var y = Y(s.values[n - 1]);
+        return { key: s.key, text: cfg.fmt(s.values[n - 1]), y: y, pointY: y };
+      }).sort(function (a, b) { return a.y - b.y; });
+      // 11px labels are about 15px tall. A smaller step lets 29.6% and 29.0% touch.
+      var gap = narrow ? 19 : 20;
+      for (var e = 1; e < ends.length; e++) {
+        if (ends[e].y - ends[e - 1].y < gap) ends[e].y = ends[e - 1].y + gap;
+      }
+      var floor = m.t + ph - 2;
+      var spill = ends[ends.length - 1].y - floor;
+      if (spill > 0) ends.forEach(function (it) { it.y -= spill; });
+      if (ends[0].y < m.t + 8) {
+        var lift = m.t + 8 - ends[0].y;
+        ends.forEach(function (it) { it.y += lift; });
+      }
+      ends.forEach(function (it) {
+        if (Math.abs(it.y - it.pointY) > 1.5) {
+          S("line", {
+            x1: X(n - 1) + 5, y1: it.pointY,
+            x2: X(n - 1) + (narrow ? 8 : 10), y2: it.y,
+            stroke: col(it.key), "stroke-width": 1, opacity: 0.7
+          }, svg);
+        }
+        T(svg, X(n - 1) + (narrow ? 9 : 11), it.y + 4, it.text, "v-end-label", "start").setAttribute("fill", col(it.key));
+      });
+    }
 
     // Numbered markers; the list under the chart says what each one is.
     (cfg.notes || []).forEach(function (nt, k) {
@@ -301,8 +353,8 @@
       label: "Line chart of two invented adoption curves over " + YEARS + " years. " + modelText(s),
       yTitle: "% of the economy using the technology",
       series: [
-        { name: "Pioneer: starts first, adopts over " + plural(s.p, "year"), key: "s1", values: pv },
-        { name: "Follower: starts " + (s.lag ? plural(s.lag, "year") + " later" : "at the same time") + ", adopts over " + plural(s.f, "year"), key: "s2", values: fv }
+        { name: "Pioneer: " + plural(s.p, "year") + " from 10% to 90%", key: "s1", values: pv },
+        { name: "Follower: " + (s.lag ? plural(s.lag, "year") + " behind, " : "same start, ") + plural(s.f, "year") + " to 90%", key: "s2", values: fv }
       ],
       fmt: function (v) { return (v > 99.5 ? ">99" : v < 0.5 ? "<1" : Math.round(v)) + "%"; },
       mark: cross !== null && cross <= YEARS && adoption(cross, 0, s.p) <= 99 ? { v: cross, text: "Follower passes, year " + Math.round(cross) } : null
@@ -311,9 +363,13 @@
     if (out) out.textContent = modelText(s);
     [["m-pioneer", s.p], ["m-lag", s.lag], ["m-follower", s.f]].forEach(function (p) {
       var o = document.getElementById(p[0] + "-out");
-      if (o) o.textContent = p[1];
+      if (o) o.textContent = plural(p[1], "year");
       var inp = document.getElementById(p[0]);
-      if (inp) inp.setAttribute("aria-valuetext", plural(p[1], "year"));
+      if (inp) {
+        inp.setAttribute("aria-valuetext", plural(p[1], "year"));
+        var pct = ((inp.value - inp.min) / (inp.max - inp.min)) * 100;
+        inp.style.setProperty("--fill", pct + "%");
+      }
     });
   }
 
@@ -325,7 +381,7 @@
     "model": drawModel,
     "rd-shares": function (el) {
       xChart(el, {
-        x: D.rd_shares.years, xv: D.rd_shares.years, ticks: D.rd_shares.years.map(function (_, i) { return i; }), points: true,
+        x: D.rd_shares.years, xv: D.rd_shares.years, ticks: D.rd_shares.years.map(function (_, i) { return i; }), points: true, endLabels: true,
         label: "Line chart of the share of world research and development spending held by the United States, China, the EU-27 and Japan in 2000, 2010 and 2024.",
         yTitle: "% of world research and development spending",
         series: D.rd_shares.series.map(function (s, i) { return { name: s[0], key: "s" + (i + 1), values: s[1] }; }),
@@ -336,11 +392,14 @@
       rowChart(el, {
         label: "Bar chart of CHIPS Act of 2022 appropriations by fund.",
         fmt: function (v) { return "$" + num(v, 1) + " bn"; },
-        legend: [{ name: "Funds for plants, research, defense and international work", key: "s1" }, { name: "Workforce and education fund", key: "s2" }],
+        legend: [{ name: "Manufacturing, research, defense and international funds", key: "s1" }, { name: "Workforce and education fund", key: "s2" }],
         rows: D.chips.funds.map(function (f) {
           var parts = f[0].split(": "), share = (f[1] / D.chips.total * 100).toFixed(1) + "%";
           var key = FUND_KEYS[f[0]] || "s1";
-          return { label: parts[0], sub: parts[1], value: f[1], key: key, aria: share + " of the total", tip: [{ key: key, name: "Appropriated, 2022–2027", value: "$" + num(f[1], 1) + " bn" }, { name: "Share of the $" + D.chips.total + " bn total", value: share }] };
+          var fund = parts[1].charAt(0).toUpperCase() + parts[1].slice(1);
+          // The acronym is spelled out in the caption. On the chart it wraps the label.
+          var shown = fund === "International fund (ITSI)" ? "International fund" : fund;
+          return { label: shown, sub: parts[0], value: f[1], key: key, aria: fund + ", " + parts[0] + ": " + share + " of the total", tip: [{ key: key, name: fund, value: "$" + num(f[1], 1) + " bn" }, { name: parts[0], value: share + " of the $" + D.chips.total + " bn total" }] };
         })
       });
     },
@@ -385,12 +444,36 @@
   nodes.forEach(draw);
 
   // A link to a place in the page is followed before the charts are drawn, and drawing them moves
-  // everything below it. Go to the place again once they are in.
-  if (location.hash.length > 1) {
+  // everything below it. Pictures and fonts can move it again. Go back to the place until the
+  // reader scrolls, then leave the page where they put it. The same settling runs when a later
+  // link changes the hash, because a picture that loads on the way can shift the target.
+  var readerMoved = false;
+  var markMoved = function () { readerMoved = true; };
+  window.addEventListener("wheel", markMoved, { passive: true });
+  window.addEventListener("touchmove", markMoved, { passive: true });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === " " || e.key === "PageDown" || e.key === "PageUp" || e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End") readerMoved = true;
+  });
+  function settleHash() {
+    if (location.hash.length < 2) return;
     var target = null;
     try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
-    if (target) requestAnimationFrame(function () { target.scrollIntoView({ behavior: "instant", block: "start" }); });
+    if (!target) return;
+    readerMoved = false;
+    var go = function () {
+      if (!readerMoved) target.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    requestAnimationFrame(go);
+    if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    Array.prototype.forEach.call(document.images, function (img) {
+      if (!img.complete) img.addEventListener("load", go, { once: true });
+    });
+    setTimeout(go, 400);
+    setTimeout(go, 1200);
   }
+  settleHash();
+  window.addEventListener("hashchange", settleHash);
 
   // The sliders of Figure 2 redraw it as they move.
   var modelEl = document.querySelector('.viz[data-chart="model"]');
