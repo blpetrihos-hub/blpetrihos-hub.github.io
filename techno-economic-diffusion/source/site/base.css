@@ -2,6 +2,7 @@
    No web fonts and no external assets: every font below ships with the reader's device. */
 
 :root {
+  color-scheme: light;
   --bg: #fbfaf7;
   --surface: #ffffff;
   --text: #1c2430;
@@ -21,6 +22,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #11151b;
     --surface: #181d25;
     --text: #e4e7eb;
@@ -36,6 +38,7 @@
   }
 }
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #11151b;
   --surface: #181d25;
   --text: #e4e7eb;

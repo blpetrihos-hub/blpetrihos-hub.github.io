@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Techno Economic Diffusion: A Research Guide to Kennedy, Ding and How Technology Becomes National Power</title>
 <meta name="description" content="A research guide to techno economic diffusion (T-ED): the ideas of Paul Kennedy and Jeffrey Ding, evidence from two companion papers on US and Chinese technology policy and on US aid and investment, and a toolkit of research questions, measures and sources.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11151b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#11151b">
 <!-- Reachable by link, kept out of search results. Remove this line to allow indexing. -->
 <meta name="robots" content="noindex">
 <meta property="og:type" content="article">
@@ -26,17 +25,25 @@
 <link rel="icon" href="assets/img/favicon-ted.png" type="image/png" sizes="128x128">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-ted.png">
 <script>
-// Apply the reader's theme before the page paints, so there is no flash.
-// Adding ?theme=light or ?theme=dark to the address sets it for one visit.
+// Dark is the default. A saved choice, or ?theme=light / ?theme=dark for one visit, replaces it.
+// This runs before the page paints, so there is no flash.
 (function () {
+  var theme = "dark";
   try {
     var asked = new URLSearchParams(location.search).get("theme");
     var saved = asked || localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    if (saved === "light" || saved === "dark") theme = saved;
   } catch (e) {}
+  var root = document.documentElement;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
+  var scheme = document.querySelector('meta[name="color-scheme"]');
+  var color = document.querySelector('meta[name="theme-color"]');
+  if (scheme) scheme.setAttribute("content", theme);
+  if (color) color.setAttribute("content", theme === "dark" ? "#11151b" : "#fbfaf7");
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=4e8f38e20c">
+<link rel="stylesheet" href="assets/style.css?v=83a9b0a814">
 </head>
 <body class="page-paper">
 <a class="skip-link" href="#main">Skip to the guide</a>
@@ -1025,7 +1032,7 @@
 </a>
 <div class="note-pop" id="note-pop" role="tooltip" hidden></div>
 <script type="application/json" id="chart-data">{"rd_shares":{"years":[2000,2010,2024],"series":[["United States",[38.9,31.2,29.0]],["China",[4.8,16.2,29.6]],["EU-27",[23.6,21.0,17.6]],["Japan",[14.3,10.7,6.7]]]},"chips":{"total":52.7,"funds":[["Commerce: manufacturing incentives",39.0],["Commerce: research and development",11.0],["Defense: CHIPS defense fund",2.0],["State: international fund (ITSI)",0.5],["National Science Foundation: workforce and education",0.2]]},"refining":[["Battery-grade graphite",90,"over 90%"],["Magnet rare earth separation",85,"85%"],["Cobalt refining",75,"75%"],["Lithium refining",70,"70%"],["Copper refining capacity",50,"just under 50%"]],"investment":{"total":7135807,"regions":[["Europe",4300157],["Asia and Pacific",1188336],["Latin America and other Western Hemisphere",1022006],["Canada",488080],["Middle East",99324],["Africa",37905]]},"aid":{"1946":[3076,40638],"1947":[6708,79924],"1948":[3180,34611],"1949":[8301,87399],"1950":[5971,63760],"1951":[7613,77121],"1952":[6814,66364],"1953":[4980,47635],"1954":[4768,45070],"1955":[4097,38450],"1956":[4848,44357],"1957":[4871,42954],"1958":[4015,34363],"1959":[5074,42777],"1960":[5218,43393],"1961":[5481,44967],"1962":[6532,53051],"1963":[6385,51237],"1964":[5265,41757],"1965":[5421,42261],"1966":[6904,52678],"1967":[6339,46945],"1968":[6757,48342],"1969":[6639,45425],"1970":[6513,42311],"1971":[7793,48166],"1972":[8987,53022],"1973":[9429,53328],"1974":[8479,44767],"1975":[6887,32950],"1976":[7006,31341],"1977":[7756,32353],"1978":[8999,35177],"1979":[13837,50040],"1980":[9682,32204],"1981":[10517,31860],"1982":[12167,34460],"1983":[13836,37552],"1984":[14864,38944],"1985":[18107,45905],"1986":[15816,39214],"1987":[13873,33645],"1988":[13963,32799],"1989":[14443,32611],"1990":[16003,34858],"1991":[16960,35667],"1992":[15726,32265],"1993":[16569,33215],"1994":[16244,31867],"1995":[15593,29956],"1996":[14497,27336],"1997":[13927,25803],"1998":[14932,27323],"1999":[18299,33074],"2000":[17109,30293],"2001":[16017,27688],"2002":[19058,32435],"2003":[29466,49204],"2004":[32567,53084],"2005":[35460,56094],"2006":[37243,57061],"2007":[39728,59237],"2008":[46721,68247],"2009":[46648,67451],"2010":[48322,69271],"2011":[49057,68941],"2012":[49977,68983],"2013":[45770,62050],"2014":[43562,57998],"2015":[49990,65875],"2016":[49606,64850],"2017":[48339,62144],"2018":[47935,60286],"2019":[48765,60229],"2020":[52489,63986],"2021":[53430,62989],"2022":[78692,86645],"2023":[100038,105279],"2024":[85774,88034],"2025":[48313,48313]}}</script>
-<script src="assets/site.js?v=4e8f38e20c" defer></script>
-<script src="assets/charts.js?v=4e8f38e20c" defer></script>
+<script src="assets/site.js?v=83a9b0a814" defer></script>
+<script src="assets/charts.js?v=83a9b0a814" defer></script>
 </body>
 </html>

@@ -7,13 +7,21 @@
   // ---- Theme toggle (remembers the reader's choice) ----
   var toggle = document.getElementById("theme-toggle");
   function currentTheme() {
-    if (root.dataset.theme) return root.dataset.theme;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return root.dataset.theme === "light" ? "light" : "dark";
   }
+  function applyTheme(next) {
+    root.dataset.theme = next;
+    root.style.colorScheme = next;
+    var scheme = document.querySelector('meta[name="color-scheme"]');
+    var color = document.querySelector('meta[name="theme-color"]');
+    if (scheme) scheme.setAttribute("content", next);
+    if (color) color.setAttribute("content", next === "dark" ? "#11151b" : "#fbfaf7");
+  }
+  applyTheme(currentTheme());
   if (toggle) {
     toggle.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
+      applyTheme(next);
       try { localStorage.setItem("theme", next); } catch (e) {}
     });
   }
