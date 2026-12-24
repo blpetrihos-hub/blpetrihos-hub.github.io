@@ -118,7 +118,7 @@
     function Y(v) { return m.t + ph * (1 - v / yMax); }
 
     var svg = S("svg", { viewBox: "0 0 " + W + " " + Ht, role: "img", tabindex: 0, "aria-label": cfg.label + " Use the left and right arrow keys to read the values." }, root);
-    T(svg, 0, 11, cfg.yTitle, null, "start");
+    T(svg, W / 2, 11, cfg.yTitle, null, "middle");
     tickLabels.forEach(function (v) {
       S("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), "class": v === 0 ? "v-axis" : "v-grid" }, svg);
       T(svg, m.l - 7, Y(v) + 4, num(v), null, "end");
@@ -283,8 +283,8 @@
       rowEls.push(g);
       var by;
       if (stacked) {
-        T(g, 0, y + 13, r.label, "v-label", "start");
-        if (r.sub) T(g, 0, y + 29, r.sub, null, "start");
+        T(g, W / 2, y + 13, r.label, "v-label", "middle");
+        if (r.sub) T(g, W / 2, y + 29, r.sub, null, "middle");
         by = y + (r.sub ? 38 : 21);
       } else {
         by = y + (rowH - bh) / 2;
