@@ -1,0 +1,623 @@
+
+/* ------------------------------------------------------------------------------------------------
+   Additions for the research guide: companion cards, definition boxes, the adoption illustration,
+   question groups, the step list, key terms and the reading list.
+   ------------------------------------------------------------------------------------------------ */
+
+/* In the flow diagram of this guide, navy marks invention and ochre marks diffusion. The third
+   column (power) takes the plain navy header; the split header belongs to the companion brief. */
+.flow-phase.is-both > header { border-image: none; border-radius: 8px; border-top-color: var(--navy); }
+/* Three steps in each column. The late productivity gain sits under the chain,
+   and on a narrow screen it falls between diffusion and power. */
+.flow-cols {
+  grid-template-areas:
+    "inv dif pow"
+    "late late late";
+}
+.flow-phase:not(.is-congress):not(.is-both) { grid-area: inv; }
+.flow-phase.is-congress { grid-area: dif; }
+.flow-phase.is-both { grid-area: pow; }
+.flow-late {
+  grid-area: late;
+  margin-top: 16px;
+  padding: 12px 16px 13px;
+  background: var(--box);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--sans);
+}
+.flow-late-kicker {
+  margin: 0 0 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.flow-late p { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+.flow-late b { color: var(--text); font-weight: 650; }
+@media (max-width: 760px) {
+  .flow-cols {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "inv"
+      "dif"
+      "late"
+      "pow";
+  }
+  .flow-late { margin-top: 18px; }
+  .flow-phase.is-both { margin-top: 26px; }
+  .flow-phase.is-both > header::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -20px;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg);
+  }
+}
+@media print {
+  .flow-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "inv dif pow"
+      "late late late";
+  }
+  .flow-phase.is-both { margin-top: 0; }
+  .flow-phase.is-both > header::before { content: none; }
+  .flow-late { break-inside: avoid; }
+}
+/* The reading column is 44rem. Four break-point cards in that width wrap into thin strips. */
+figure.flow { container-type: inline-size; }
+@container (max-width: 760px) {
+  .flow-cards, .flow-cards.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Beside the contents column the figure can be too narrow for three steps.
+   Stack the chain when the figure itself is tight, even if the window is wide. */
+@container (max-width: 679px) {
+  .flow-cols {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "inv"
+      "dif"
+      "late"
+      "pow";
+    gap: 0;
+  }
+  .flow-phase + .flow-phase { margin-top: 26px; }
+  .flow-phase:not(:last-child) > header::after { content: none; }
+  .flow-phase.is-congress > header::before,
+  .flow-phase.is-both > header::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -20px;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg);
+  }
+  .flow-late { margin-top: 18px; }
+}
+/* A tablet can still hold the three steps side by side. The companion stylesheet
+   stacks them below 761px, so restore the row when the figure itself is wide enough. */
+@container (min-width: 680px) {
+  figure.flow .flow-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "inv dif pow"
+      "late late late";
+    gap: 14px;
+  }
+  figure.flow .flow-phase + .flow-phase { margin-top: 0; }
+  figure.flow .flow-phase.is-both { margin-top: 0; }
+  figure.flow .flow-late { margin-top: 16px; }
+  figure.flow .flow-phase.is-congress > header::before,
+  figure.flow .flow-phase.is-both > header::before { content: none; }
+  figure.flow .flow-phase:not(:last-child) > header::after {
+    content: "";
+    position: absolute;
+    right: -12px;
+    top: 26px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--muted);
+    border-top: 2px solid var(--muted);
+    transform: rotate(45deg);
+  }
+}
+@media print {
+  figure.flow .flow-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "inv dif pow"
+      "late late late";
+    gap: 14px;
+  }
+  figure.flow .flow-phase + .flow-phase { margin-top: 0; }
+  figure.flow .flow-phase.is-congress > header::before,
+  figure.flow .flow-phase.is-both > header::before { content: none; }
+  figure.flow .flow-phase:not(:last-child) > header::after {
+    content: "";
+    position: absolute;
+    right: -12px;
+    top: 26px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--muted);
+    border-top: 2px solid var(--muted);
+    transform: rotate(45deg);
+  }
+}
+
+/* The two companion papers */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 1.4rem 0 1.5rem; }
+.card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 15px; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--navy); border-radius: 10px; box-shadow: var(--shadow); font-family: var(--sans); color: var(--text); text-decoration: none; }
+.card + .card { border-top-color: var(--accent); }
+.card:hover { border-color: var(--muted); border-top-color: var(--navy); }
+.card + .card:hover { border-top-color: var(--accent); }
+.card:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.card-kind { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-text); }
+.card b { font-family: var(--serif); font-size: 1.12rem; line-height: 1.25; font-weight: 700; color: var(--navy); }
+.card:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.card-what { font-size: 0.86rem; line-height: 1.45; color: var(--text); }
+.card-use { font-size: 0.82rem; line-height: 1.45; color: var(--muted); margin-top: 2px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.card-use i { font-style: normal; font-weight: 650; color: var(--text); }
+
+/* Definition and example boxes */
+.defbox { background: var(--box); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 16px 22px 4px 20px; margin: 1.5rem 0 1.6rem; }
+.defbox.plain { border-left-color: var(--box-edge); }
+.defbox-label { font-family: var(--sans); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 0.45em; }
+.defbox.plain .defbox-label { color: var(--navy); }
+
+/* The adoption illustration (Figure 2). The controls stack on a phone and sit
+   in a row once the figure itself is wide enough to hold three short sliders. */
+figure.model { container-type: inline-size; }
+.model-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: stretch; margin: 4px 0 16px; padding: 12px; background: var(--box); border-radius: 8px; font-family: var(--sans); }
+.model-controls label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: baseline; padding: 10px 12px 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; font-size: 0.8rem; line-height: 1.3; color: var(--muted); }
+.model-controls label span { font-weight: 650; color: var(--text); }
+.model-controls label span::before { content: ""; display: inline-block; width: 14px; height: 0; border-top: 2.5px solid var(--m-key, var(--muted)); margin-right: 7px; vertical-align: middle; }
+.model-controls label small { grid-column: 1 / -1; font-size: 0.72rem; line-height: 1.35; color: var(--muted); }
+.model-controls output { font-size: 0.98rem; font-weight: 650; color: var(--text); font-variant-numeric: tabular-nums; min-width: 7.2ch; text-align: right; white-space: nowrap; }
+.model-controls input[type="range"] {
+  grid-column: 1 / -1; width: 100%; margin: 8px 0 2px; height: 22px; cursor: pointer;
+  appearance: none; -webkit-appearance: none; background: transparent;
+}
+.model-controls input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px;
+  background: linear-gradient(to right, var(--m-key, var(--navy)) var(--fill, 50%), color-mix(in srgb, var(--rule) 55%, var(--muted)) var(--fill, 50%));
+}
+.model-controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%;
+  background: var(--m-key, var(--navy)); border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--m-key, var(--navy)) 35%, transparent);
+}
+.model-controls input[type="range"]::-moz-range-track {
+  height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--rule) 55%, var(--muted));
+}
+.model-controls input[type="range"]::-moz-range-progress {
+  height: 6px; border-radius: 999px; background: var(--m-key, var(--navy));
+}
+.model-controls input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--m-key, var(--navy)); border: 2px solid var(--surface);
+}
+.model-controls input[type="range"]:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .model-controls input[type="range"]::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, var(--m-key, var(--navy)) var(--fill, 50%), #4a5564 var(--fill, 50%));
+  }
+  :root:not([data-theme="light"]) .model-controls input[type="range"]::-moz-range-track { background: #4a5564; }
+}
+:root[data-theme="dark"] .model-controls input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--m-key, var(--navy)) var(--fill, 50%), #4a5564 var(--fill, 50%));
+}
+:root[data-theme="dark"] .model-controls input[type="range"]::-moz-range-track { background: #4a5564; }
+.model-controls .btn { grid-column: 1 / -1; justify-self: end; cursor: pointer; }
+@container (min-width: 600px) {
+  .model-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+}
+/* On a wide figure the reset sits with the sliders instead of on a row of its own. */
+@container (min-width: 860px) {
+  .model-controls { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: stretch; }
+  .model-controls .btn { grid-column: auto; align-self: end; margin: 0 2px 4px 2px; }
+}
+figure.model { --m-pioneer: #257de0; --m-follower: #f47230; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) figure.model { --m-pioneer: #338ced; --m-follower: #e76624; } }
+:root[data-theme="dark"] figure.model { --m-pioneer: #338ced; --m-follower: #e76624; }
+.model-controls label.k-pioneer { --m-key: var(--m-pioneer); }
+.model-controls label.k-follower { --m-key: var(--m-follower); }
+.model-controls label.k-lag { --m-key: var(--navy); }
+.model-readout { font-family: var(--sans); font-size: 0.88rem; line-height: 1.5; color: var(--text); margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--box); border-radius: 0 8px 8px 0; min-height: 4.2em; }
+.model-readout:empty { display: none; }
+.viz .v-mark { stroke: var(--v-ink2); stroke-width: 1; stroke-dasharray: 3 3; }
+.viz text.v-mark-label { fill: var(--v-ink); font-size: 11.5px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
+.viz text.v-end-label { font-size: 11px; font-weight: 650; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.viz .v-track { fill: var(--v-grid); }
+.viz .v-dim { opacity: 0.45; }
+
+/* Tags in the tables: which end of the chain a row describes */
+.tag { display: inline-block; font-family: var(--sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.3; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); background: var(--box); color: var(--navy); white-space: nowrap; }
+.paper td .sub .tag { margin-top: 6px; }
+.tag-dif { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent-text); }
+.tag-stay { color: var(--muted); }
+
+/* Research questions */
+.qgroup { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--shadow); padding: 16px 20px 14px; margin: 1.1rem 0; }
+.qgroup .q-from { font-family: var(--sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 3px; }
+.paper .qgroup h4 { font-family: var(--serif); font-size: 1.12rem; line-height: 1.3; color: var(--navy); margin: 0 0 0.55em; text-wrap: balance; }
+.qgroup ul { margin-bottom: 0.7em; }
+.qgroup li { margin-bottom: 0.4em; }
+.qgroup .q-start { font-family: var(--sans); font-size: 0.84rem; line-height: 1.5; color: var(--muted); margin: 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+.qgroup .q-start .label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text); margin-right: 6px; }
+
+/* The method, step by step */
+.paper ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.3rem 0 1.5rem; }
+.paper ol.steps > li { counter-increment: step; position: relative; padding: 0 0 1.05em 3rem; margin: 0; }
+.paper ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0.05em; width: 2rem; height: 2rem; border-radius: 50%; background: var(--box); border: 1px solid var(--rule); color: var(--navy); font-family: var(--sans); font-size: 0.88rem; font-weight: 700; display: grid; place-items: center; }
+.paper ol.steps > li::after { content: ""; position: absolute; left: 1rem; top: 2.3rem; bottom: 0.15rem; border-left: 1.5px solid var(--rule); }
+.paper ol.steps > li:last-child { padding-bottom: 0; }
+.paper ol.steps > li:last-child::after { content: none; }
+
+/* Key terms */
+dl.glossary { margin: 1.3rem 0 1.5rem; border-top: 1px solid var(--rule); }
+dl.glossary > div { display: grid; grid-template-columns: 13.25rem minmax(0, 1fr); gap: 4px 20px; padding: 11px 0 12px; border-bottom: 1px solid var(--rule); }
+dl.glossary dt { font-family: var(--sans); font-size: 0.92rem; font-weight: 650; line-height: 1.4; color: var(--navy); padding-top: 0.12em; }
+dl.glossary dd { margin: 0; font-size: 0.97rem; line-height: 1.55; }
+
+/* Reading list */
+.paper ul.reading { list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+.paper ul.reading > li { padding: 0 0 0 16px; margin: 0 0 0.85em; border-left: 3px solid var(--rule); }
+.paper ul.reading > li b { color: var(--text); }
+
+/* Sources: the citation, then the address and how the source was checked. */
+section.footnotes .source-list { font-size: 0.95rem; line-height: 1.55; }
+section.footnotes .source-list > li { margin: 0; padding: 0.72rem 0 0.78rem; border-bottom: 1px solid var(--rule); }
+section.footnotes .source-list > li:first-child { border-top: 1px solid var(--rule); }
+section.footnotes .source-cite { margin: 0 0 0.32rem; }
+section.footnotes .source-where { margin: 0; font-family: var(--sans); font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
+section.footnotes .source-where a { color: var(--muted); overflow-wrap: normal; word-break: normal; }
+section.footnotes .source-where a:hover { color: var(--link); }
+section.footnotes .source-kind { margin: 0.28rem 0 0; }
+section.footnotes .tier, .note-pop .tier { display: inline-block; font-family: var(--sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; background: var(--box); color: var(--navy); white-space: nowrap; }
+.note-pop { max-width: min(26rem, calc(100vw - 24px)); overflow-wrap: break-word; }
+.note-pop .source-cite { margin: 0; }
+.note-pop .source-where { margin: 8px 0 0; font-size: 0.78rem; color: var(--muted); }
+.note-pop .source-where a { overflow-wrap: normal; word-break: normal; }
+.note-pop .source-kind { margin: 6px 0 0; }
+
+.paper h4 { font-family: var(--sans); }
+
+/* Title lockup: the emblem sits with the name, in the same navy and ochre as the illustrations. */
+.hero-title { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 22px; margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 28%, var(--rule)); }
+.hero-title-text { min-width: 0; }
+.hero-title .eyebrow { margin: 0 0 7px; }
+.hero-title .title { margin: 0; max-width: none; text-wrap: unset; letter-spacing: -0.025em; line-height: 1.02; }
+.hero-title .title-line { display: block; white-space: nowrap; }
+.hero-title .title-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.28em 0; margin: 11px 0 0; font-family: var(--sans); font-size: 0.76rem; font-weight: 650; line-height: 1.3; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.hero-title .title-chain span { display: inline-flex; align-items: center; }
+.hero-title .title-chain span + span::before { content: ""; width: 1.15em; height: 2px; margin: 0 0.55em; background: var(--accent); border-radius: 999px; }
+.hero-emblem { width: 148px; height: 148px; object-fit: cover; flex: none; border-radius: 26px; border: 1px solid #e4dccb; background: #f6f1e6; box-shadow: var(--shadow); }
+:root[data-theme="dark"] .hero-emblem { border-color: #3a3428; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-emblem { border-color: #3a3428; }
+}
+.brand-mark { width: 28px; height: 28px; object-fit: cover; border-radius: 7px; background: #f6f1e6; border: 1px solid #e4dccb; }
+.brand-short { display: none; white-space: nowrap; }
+/* The full name does not fit beside the nav until the window is wide enough.
+   Below that, the short name stays whole instead of being cut off. */
+@media (max-width: 679px) {
+  .brand-text { display: none; }
+  .brand-short { display: inline; font-family: var(--sans); font-weight: 650; letter-spacing: 0.04em; }
+}
+@media (max-width: 640px) {
+  .hero-title { column-gap: 12px; padding-bottom: 14px; align-items: start; }
+  .hero-emblem { width: 76px; height: 76px; border-radius: 16px; margin-top: 2px; }
+  .hero-title .eyebrow { margin-bottom: 5px; }
+  .hero-title .title { font-size: clamp(1.72rem, 6.6vw, 2.15rem); line-height: 1.06; }
+  .hero-title .title-chain { flex-wrap: nowrap; margin-top: 8px; font-size: 0.64rem; letter-spacing: 0.05em; }
+  .hero-title .title-chain span + span::before { width: 0.85em; margin: 0 0.4em; }
+  .brand-mark { width: 26px; height: 26px; }
+}
+@media (max-width: 390px) {
+  .hero-title .title-line { white-space: normal; }
+}
+@media (max-width: 360px) {
+  .hero-emblem { width: 68px; height: 68px; border-radius: 14px; }
+  .hero-title { column-gap: 10px; }
+  .hero-title .title { font-size: 1.52rem; }
+  .hero-title .title-chain { font-size: 0.58rem; letter-spacing: 0.035em; }
+}
+
+/* Illustrations. They sit on a warm card so the drawings keep their own ground in dark mode. */
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr); grid-template-areas: "copy art" "rest rest"; gap: 22px 40px; align-items: start; }
+.hero-copy { grid-area: copy; }
+.hero-art { grid-area: art; align-self: center; }
+.hero-rest { grid-area: rest; }
+.hero-rest .hero-actions { margin-bottom: 22px; }
+.hero-rest .facts { margin-bottom: 18px; }
+.preparedfor { text-wrap: pretty; }
+.hero-art, .side-art, .plate { margin: 0; padding: 0; background: #f6f1e6; border: 1px solid #e4dccb; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.hero-art img, .side-art img, .plate img { display: block; width: 100%; height: auto; }
+.hero-art figcaption, .side-art figcaption, .plate figcaption { margin: 0; padding: 9px 13px 11px; border-top: 1px solid #e4dccb; background: #f6f1e6; color: #5c564c; font-family: var(--sans); font-size: 0.78rem; line-height: 1.4; text-wrap: balance; }
+.plate { max-width: 17.5rem; margin: 1.15rem auto 1.35rem; }
+.side-art { max-width: 16.5rem; margin: 0.35rem auto 1.2rem; }
+/* A subsection drawing stays with its note. On a wide screen it sits in the same
+   side column as the section illustration, so the paragraph is not broken by a picture. */
+@media (min-width: 700px) {
+  .has-side > h3,
+  .has-side > figure:not(.plate),
+  .has-side > .table-wrap { clear: both; }
+  /* Paragraphs wrap beside a floated drawing. A box or a list is a block, so it
+     has to shrink beside the drawing or its edge runs underneath the picture. */
+  .has-side > .plate ~ .defbox,
+  .has-side > .plate ~ .aside,
+  .has-side > .plate ~ ul,
+  .has-side > .plate ~ ol { display: flow-root; }
+}
+@media (min-width: 700px) and (max-width: 980px) {
+  .has-side > .plate {
+    float: right;
+    width: 13.4rem;
+    max-width: 13.4rem;
+    margin: 0.15rem 0 1.05rem 1.15rem;
+  }
+}
+
+/* Between a phone and a small tablet, the picture sits with the opening of its section
+   and stays out of the numbered lists, charts and tables that follow. */
+@media (min-width: 700px) and (max-width: 739px) {
+  .has-side .side-art {
+    float: none;
+    width: 16.2rem;
+    max-width: 16.2rem;
+    margin: 0.35rem auto 1.2rem;
+  }
+}
+/* Sources already draws its own rule. The heading should not draw a second one. */
+section.footnotes > h2,
+section.footnotes .section-lead-copy > h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+/* A tablet still has room for the title and the illustration side by side.
+   Below that the illustration takes the full measure instead of sitting in a short column. */
+@media (max-width: 899px) {
+  /* The illustration follows the introduction, before the buttons and the facts,
+     so a reader meets the picture without scrolling past the whole opening. */
+  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "rest"; gap: 18px; }
+  .hero-art { max-width: none; }
+  .hero-rest .hero-actions { margin-top: 4px; }
+  .hero-rest .disclaimer { margin-bottom: 18px; }
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+  .hero-inner { gap: 18px 28px; }
+  .hero-art { max-width: none; }
+  .hero-emblem { width: 118px; height: 118px; border-radius: 22px; }
+  .hero-title { column-gap: 16px; }
+  .hero-title .title { font-size: clamp(2.05rem, 3.4vw, 2.7rem); }
+}
+/* At 1280 the wide layout starts, but the title column is still a few pixels
+   short of "Techno Economic" at the full display size. */
+@media (min-width: 1280px) and (max-width: 1339px) {
+  .hero-emblem { width: 132px; height: 132px; border-radius: 24px; }
+  .hero-title { column-gap: 18px; }
+  .hero-title .title { font-size: 3.75rem; }
+}
+@media (min-width: 860px) and (max-width: 1120px) {
+  .hero-actions { gap: 8px; }
+  .hero-actions .btn { padding: 9px 12px; font-size: 0.9rem; }
+}
+@media (max-width: 360px) {
+  .topbar-inner { padding: 0 10px; gap: 6px; }
+  .topnav { gap: 2px; }
+  .topnav > a:not(.btn) { padding: 6px 6px; }
+  .btn-small { padding: 7px 8px; }
+}
+@media (max-width: 739px) {
+  .side-art { max-width: 15.5rem; }
+  .plate { max-width: 15.5rem; }
+}
+/* Keep the whole drawing. Cropping a tall illustration hides the scene the caption describes. */
+@media (max-width: 699px) {
+  .side-art img, .plate img { height: auto; object-fit: contain; }
+}
+@media (max-width: 640px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+/* Three facts in two columns leave the reading time alone on a second row. */
+@media (min-width: 641px) and (max-width: 1279px) {
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; }
+}
+.hero-actions .btn { white-space: nowrap; }
+/* On a tablet the five actions sit in two columns, so a long label does not wrap inside its button. */
+@media (min-width: 641px) and (max-width: 819px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hero-actions .btn { justify-content: center; }
+  .hero-actions .btn:nth-child(5) { grid-column: 1 / -1; width: min(100%, 18rem); justify-self: center; }
+}
+/* Five actions wrap as three and two, so the last button is not left alone. */
+@media (min-width: 820px) and (max-width: 979px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hero-actions .btn { justify-content: center; grid-column: span 2; }
+  .hero-actions .btn:nth-child(4) { grid-column: 2 / span 2; }
+  .hero-actions .btn:nth-child(5) { grid-column: 4 / span 2; }
+}
+@media (max-width: 1439px) {
+  /* A fixed button covers the corner of a chart or a break card once the page
+     fills the window. The reader can still scroll, and the contents stay in view. */
+  .to-top { display: none; }
+}
+@media (max-width: 640px) {
+  .layout { padding-bottom: 48px; }
+}
+
+/* The lead wrappers are invisible on a phone, so the picture can sit in the opening. */
+.section-lead, .section-lead-copy, .section-lead-more { display: contents; }
+
+/* From a tablet width up, the illustration sits beside the opening. Figures and tables
+   below it keep the reading measure, and on a laptop they use the full page. */
+@media (min-width: 740px) {
+  .section-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 168px;
+    grid-template-rows: auto auto;
+    column-gap: 18px;
+    align-content: start;
+    align-items: start;
+    margin-top: 3.2rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--rule);
+  }
+  .paper > section:first-child .section-lead { margin-top: 0; padding-top: 0; border-top: 0; }
+  /* Sources already draws its own rule. The lead supplies the rule once the picture is beside it. */
+  section.footnotes.has-side { margin-top: 0; padding-top: 0; border-top: 0; }
+  .section-lead-copy, .section-lead-more { display: block; min-width: 0; }
+  .section-lead-copy { grid-column: 1; grid-row: 1; }
+  .section-lead-more { grid-column: 1; grid-row: 2; }
+  .section-lead-copy > h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+  .section-lead-more:empty { display: none; }
+  .section-lead > .side-art {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--topbar-h) + 18px);
+    width: 168px;
+    max-width: none;
+    margin: 0;
+  }
+  .has-side > .plate {
+    float: right;
+    width: 168px;
+    max-width: 168px;
+    margin: 0.1rem 0 1.05rem 18px;
+  }
+}
+@media (min-width: 981px) {
+  .paper { max-width: none; }
+  .paper > section.level2 { max-width: 44rem; }
+  .paper > section.has-side { max-width: none; }
+  /* The reading column stays 44rem, and the illustration stays beside it.
+     A gap between the text and the picture reads as a hole in the page. */
+  .section-lead {
+    grid-template-columns: minmax(0, 44rem) 208px;
+    column-gap: 22px;
+    max-width: calc(44rem + 22px + 208px);
+  }
+  /* These sections are lists. The list can use the width up to the picture. */
+  #glossary .section-lead,
+  #reading .section-lead,
+  #sources .section-lead,
+  #limits .section-lead {
+    grid-template-columns: minmax(0, 1fr) 208px;
+    max-width: none;
+  }
+  .section-lead > .side-art {
+    top: calc(var(--topbar-h) + 22px);
+    width: 208px;
+  }
+  .has-side > p,
+  .has-side > h3,
+  .has-side > ol,
+  .has-side > ul,
+  .has-side > .defbox,
+  .has-side > .aside,
+  .has-side > .qgroup,
+  .has-side > .cards,
+  .has-side > .keyjudgments,
+  .has-side > dl { max-width: 44rem; }
+  .has-side > .plate {
+    width: 208px;
+    max-width: 208px;
+    margin: 0.1rem 0 1.1rem 22px;
+    margin-right: max(0px, calc(100% - (44rem + 22px + 208px)));
+  }
+  .toc a { text-wrap: pretty; }
+}
+@media (min-width: 1280px) {
+  .topbar-inner, .hero-inner, .layout, .footer-inner { max-width: 1360px; }
+  .layout { grid-template-columns: 246px minmax(0, 1fr); gap: 28px; }
+  .section-lead {
+    grid-template-columns: minmax(0, 44rem) 232px;
+    column-gap: 26px;
+    max-width: calc(44rem + 26px + 232px);
+  }
+  #glossary .section-lead,
+  #reading .section-lead,
+  #sources .section-lead,
+  #limits .section-lead {
+    grid-template-columns: minmax(0, 1fr) 232px;
+    max-width: none;
+  }
+  .section-lead > .side-art { width: 232px; }
+  .has-side > .plate {
+    width: 232px;
+    max-width: 232px;
+    margin-left: 26px;
+    margin-right: max(0px, calc(100% - (44rem + 26px + 232px)));
+  }
+}
+/* Beside the picture the glossary column is too narrow for a term and its definition
+   on one line. Stack them until the reading column has its full measure. */
+@media (min-width: 740px) and (max-width: 980px) {
+  #glossary dl.glossary > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  #glossary dl.glossary dt { padding-top: 0; }
+}
+@media print {
+  .hero-inner { display: block; }
+  .hero-art, .side-art, .plate, .hero-emblem { box-shadow: none; break-inside: avoid; }
+  .hero-title { break-inside: avoid; }
+  .has-side .side-art, .side-art, .plate,
+  .has-side > .plate {
+    float: none;
+    position: static;
+    width: auto;
+    max-width: 14rem;
+    margin: 0.7rem auto 1rem;
+  }
+  .hero-art { break-inside: avoid; max-width: none; }
+  .side-art img, .plate img { height: auto; }
+  .paper > section.has-side { display: block; max-width: none; }
+  .section-lead, .section-lead-copy, .section-lead-more { display: block; max-width: none; }
+  .has-side .side-art, .section-lead > .side-art { position: static; top: auto; right: auto; width: auto; margin-top: 0.6rem; grid-row: auto; grid-column: auto; }
+  .has-side .defbox, .has-side .aside, .has-side .qgroup { overflow: visible; }
+}
+
+@media (max-width: 760px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  dl.glossary > div { grid-template-columns: minmax(0, 1fr); }
+  .qgroup { padding: 14px 15px 12px; }
+  .defbox { padding: 14px 16px 2px 16px; }
+  .paper ol.steps > li { padding-left: 2.7rem; }
+  .table-wrap td .tag { margin-top: 2px; }
+}
+@media (max-width: 480px) {
+  .nav-wide { display: none; }
+}
+@media print {
+  .model-controls, .nav-wide { display: none !important; }
+  .card, .qgroup { box-shadow: none; break-inside: avoid; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .defbox, dl.glossary > div, .paper ol.steps > li, .paper ul.reading > li, .model-readout, section.footnotes .source-list > li { break-inside: avoid; }
+  .hero-title { border-bottom-color: #d9d0bf; }
+  .card-what, .card-use { font-size: 8.8pt; }
+  dl.glossary dd { font-size: 9.6pt; }
+}
