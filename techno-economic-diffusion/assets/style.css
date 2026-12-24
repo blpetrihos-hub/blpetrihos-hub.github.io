@@ -120,7 +120,6 @@ a:hover { text-decoration-thickness: 2px; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: 10px 44px; margin: 0 0 26px; padding: 18px 0 0; border-top: 1px solid var(--rule); font-family: var(--sans); }
 .facts dt { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .facts dd { margin: 2px 0 0; font-size: 1.02rem; font-weight: 650; }
-.disclaimer { font-family: var(--sans); font-size: 0.88rem; color: var(--muted); max-width: 70ch; margin: 0; }
 
 /* Layout */
 .layout { max-width: 1180px; margin: 0 auto; padding: 44px 24px 80px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: start; }
@@ -910,7 +909,6 @@ section.footnotes .section-lead-copy > h2 {
   .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "rest"; gap: 18px; }
   .hero-art { max-width: none; }
   .hero-rest .hero-actions { margin-top: 4px; }
-  .hero-rest .disclaimer { margin-bottom: 18px; }
 }
 @media (min-width: 900px) and (max-width: 1279px) {
   .hero-inner { gap: 18px 28px; }

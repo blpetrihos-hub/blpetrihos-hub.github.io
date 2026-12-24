@@ -419,7 +419,6 @@ section.footnotes .section-lead-copy > h2 {
   .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "rest"; gap: 18px; }
   .hero-art { max-width: none; }
   .hero-rest .hero-actions { margin-top: 4px; }
-  .hero-rest .disclaimer { margin-bottom: 18px; }
 }
 @media (min-width: 900px) and (max-width: 1279px) {
   .hero-inner { gap: 18px 28px; }
