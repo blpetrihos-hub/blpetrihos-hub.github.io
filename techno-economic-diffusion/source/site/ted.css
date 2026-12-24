@@ -308,11 +308,12 @@ section.footnotes .tier, .note-pop .tier { display: inline-block; font-family: v
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .hero-emblem { border-color: #3a3428; }
 }
-.brand-mark { width: 28px; height: 28px; object-fit: cover; border-radius: 7px; background: #f6f1e6; border: 1px solid #e4dccb; }
+/* The name sits in the middle of the space between the left edge of the banner and Guide. */
+.brand { flex: 1 1 auto; justify-content: center; gap: 0; text-align: center; }
 .brand-short { display: none; white-space: nowrap; }
 /* The full name does not fit beside the nav until the window is wide enough.
    Below that, the short name stays whole instead of being cut off. */
-@media (max-width: 679px) {
+@media (max-width: 579px) {
   .brand-text { display: none; }
   .brand-short { display: inline; font-family: var(--sans); font-weight: 650; letter-spacing: 0.04em; }
 }
@@ -323,7 +324,6 @@ section.footnotes .tier, .note-pop .tier { display: inline-block; font-family: v
   .hero-title .title { font-size: clamp(1.72rem, 6.6vw, 2.15rem); line-height: 1.06; }
   .hero-title .title-chain { flex-wrap: nowrap; margin-top: 8px; font-size: 0.64rem; letter-spacing: 0.05em; }
   .hero-title .title-chain span + span::before { width: 0.85em; margin: 0 0.4em; }
-  .brand-mark { width: 26px; height: 26px; }
 }
 @media (max-width: 390px) {
   .hero-title { grid-template-columns: auto minmax(0, 1fr); }
