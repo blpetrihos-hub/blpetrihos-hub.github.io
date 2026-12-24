@@ -167,6 +167,7 @@ table .neg { color: var(--muted); }
 /* Print and PDF: always the light palette, whatever theme the reader is using on screen. */
 @media print {
   :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    color-scheme: light;
     --bg: #ffffff; --surface: #ffffff; --text: #1c2430; --muted: #5b6573; --rule: #dcdfe4; --navy: #1f3a5f;
     --link: #1f4f8a; --accent: #a5741a; --accent-text: #8c5f10; --box: #f1f3f7; --box-edge: #1f3a5f; --shadow: none;
   }

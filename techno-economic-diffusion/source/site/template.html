@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title$: $shorttitle$</title>
 <meta name="description" content="$description$">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11151b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#11151b">
 <!-- Reachable by link, kept out of search results. Remove this line to allow indexing. -->
 <meta name="robots" content="noindex">
 <meta property="og:type" content="article">
@@ -26,14 +25,22 @@
 <link rel="icon" href="assets/img/favicon-ted.png" type="image/png" sizes="128x128">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-ted.png">
 <script>
-// Apply the reader's theme before the page paints, so there is no flash.
-// Adding ?theme=light or ?theme=dark to the address sets it for one visit.
+// Dark is the default. A saved choice, or ?theme=light / ?theme=dark for one visit, replaces it.
+// This runs before the page paints, so there is no flash.
 (function () {
+  var theme = "dark";
   try {
     var asked = new URLSearchParams(location.search).get("theme");
     var saved = asked || localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    if (saved === "light" || saved === "dark") theme = saved;
   } catch (e) {}
+  var root = document.documentElement;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
+  var scheme = document.querySelector('meta[name="color-scheme"]');
+  var color = document.querySelector('meta[name="theme-color"]');
+  if (scheme) scheme.setAttribute("content", theme);
+  if (color) color.setAttribute("content", theme === "dark" ? "#11151b" : "#fbfaf7");
 })();
 </script>
 <link rel="stylesheet" href="assets/style.css?v=$asset_version$">

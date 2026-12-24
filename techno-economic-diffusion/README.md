@@ -1,6 +1,6 @@
 # Techno Economic Diffusion
 
-A research guide to techno economic diffusion (T-ED): how a technology spreads through an economy and turns into national power. It explains the ideas of Paul Kennedy and Jeffrey Ding, reads two companion papers through them, and gives students questions, measures and sources for their own work. Prepared for the Statecraft Simulations Group.
+A research guide to techno economic diffusion (T-ED): how a technology spreads through an economy and turns into national power. It explains the ideas of Paul Kennedy and Jeffrey Ding, reads two companion papers through them, and gives students questions, measures and sources for their own work. Prepared for the Statecraft Simulations Group. Made by Ben Petrihos, Founding Fellow and White Cell Lead.
 
 - **Read it online:** <https://blpetrihos-hub.github.io/techno-economic-diffusion/>
 - **The brief it is built around:** [Techno_Economic_Diffusion_Brief.pdf](Techno_Economic_Diffusion_Brief.pdf)

@@ -118,7 +118,7 @@
     function Y(v) { return m.t + ph * (1 - v / yMax); }
 
     var svg = S("svg", { viewBox: "0 0 " + W + " " + Ht, role: "img", tabindex: 0, "aria-label": cfg.label + " Use the left and right arrow keys to read the values." }, root);
-    T(svg, 0, 11, cfg.yTitle, null, "start");
+    T(svg, W / 2, 11, cfg.yTitle, null, "middle");
     tickLabels.forEach(function (v) {
       S("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), "class": v === 0 ? "v-axis" : "v-grid" }, svg);
       T(svg, m.l - 7, Y(v) + 4, num(v), null, "end");
@@ -259,7 +259,8 @@
     root.textContent = "";
     if (cfg.legend) legend(root, cfg.legend);
     var W = Math.max(280, root.clientWidth);
-    var stacked = W < 540;
+    // Names sit centered above each bar at every width, so the chart text matches the rest of the page.
+    var stacked = true;
     function shown(r) { return r.text || cfg.fmt(r.value); }
     var labelW = stacked ? 0 : Math.min(W * 0.42, 14 + Math.max.apply(null, cfg.rows.map(function (r) {
       return Math.max(textWidth(r.label, 12.5), r.sub ? textWidth(r.sub, 12) : 0);
@@ -283,8 +284,8 @@
       rowEls.push(g);
       var by;
       if (stacked) {
-        T(g, 0, y + 13, r.label, "v-label", "start");
-        if (r.sub) T(g, 0, y + 29, r.sub, null, "start");
+        T(g, W / 2, y + 13, r.label, "v-label", "middle");
+        if (r.sub) T(g, W / 2, y + 29, r.sub, null, "middle");
         by = y + (r.sub ? 38 : 21);
       } else {
         by = y + (rowH - bh) / 2;
