@@ -259,7 +259,8 @@
     root.textContent = "";
     if (cfg.legend) legend(root, cfg.legend);
     var W = Math.max(280, root.clientWidth);
-    var stacked = W < 540;
+    // Names sit centered above each bar at every width, so the chart text matches the rest of the page.
+    var stacked = true;
     function shown(r) { return r.text || cfg.fmt(r.value); }
     var labelW = stacked ? 0 : Math.min(W * 0.42, 14 + Math.max.apply(null, cfg.rows.map(function (r) {
       return Math.max(textWidth(r.label, 12.5), r.sub ? textWidth(r.sub, 12) : 0);
