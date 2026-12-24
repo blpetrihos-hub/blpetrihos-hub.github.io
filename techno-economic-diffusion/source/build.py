@@ -34,7 +34,6 @@ META = dict(
     subtitle="A research guide to how technology spreads through an economy and turns into national power. It explains the ideas of Paul Kennedy and Jeffrey Ding, reads two companion papers through them, and gives you questions, measures and sources for your own work.",
     status="Research guide · T-ED",
     preparedfor="Prepared for the Statecraft Simulations Group, Robert M. Gates Initiative in American Statecraft.<br>Made by Ben Petrihos, Founding Fellow and White Cell Lead.",
-    disclaimer="This is an independent research guide. It has not been reviewed, published or endorsed by the Gates Global Policy Center or William &amp; Mary.",
     description="A research guide to techno economic diffusion (T-ED): the ideas of Paul Kennedy and Jeffrey Ding, evidence from two companion papers on US and Chinese technology policy and on US aid and investment, and a toolkit of research questions, measures and sources.",
     card_alt="Techno Economic Diffusion: a research guide, with an illustration of a technology spreading through an economy.",
     page_url="https://blpetrihos-hub.github.io/techno-economic-diffusion/",

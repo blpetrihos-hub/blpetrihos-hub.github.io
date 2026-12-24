@@ -7,8 +7,6 @@ A research guide to techno economic diffusion (T-ED): how a technology spreads t
 - **The numbers behind every chart:** [data/data.json](data/data.json)
 - **Companion papers:** [Technology Policy as Statecraft](https://blpetrihos-hub.github.io/technology-policy-net-assessment/) and [Aid and Investment as Statecraft](https://blpetrihos-hub.github.io/foreign-assistance-fdi-assessment/)
 
-> This is an independent research guide. It has not been reviewed, published or endorsed by the Gates Global Policy Center or William & Mary.
-
 ## What is in the guide
 
 | Section | What it holds |
