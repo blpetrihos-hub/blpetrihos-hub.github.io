@@ -57,7 +57,7 @@ title = font(SERIF_B, title_size * S)
 while title_size > 36 and title_x + title.getlength("Techno Economic") / S > art_left - gap:
     title_size -= 1
     title = font(SERIF_B, title_size * S)
-d.text((title_x * S, 52 * S), "RESEARCH GUIDE  ·  T-ED", font=font(SANS_B, 18 * S), fill=OCHRE)
+d.text((title_x * S, 52 * S), "RESEARCH GUIDE", font=font(SANS_B, 18 * S), fill=OCHRE)
 d.text((title_x * S, 82 * S), "Techno Economic", font=title, fill=NAVY)
 d.text((title_x * S, 82 * S + title_size * S + 8 * S), "Diffusion", font=title, fill=NAVY)
 d.text((64 * S, 246 * S), "How technology spreads through an economy", font=font(SANS, 23 * S), fill=INK)
