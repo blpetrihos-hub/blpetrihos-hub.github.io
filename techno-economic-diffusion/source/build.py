@@ -11,6 +11,8 @@ serves (the parent of source/). The build:
   is not in content/sources.json or if a listed source is never cited;
 - writes the table under each chart from the same numbers the chart draws;
 - recomputes the figures quoted in the text from the data file and stops if they disagree;
+- writes where each chip measure stands ({{status:...}}), the table of measures and the chain map of
+  the chapter on Congress from the chip_bills block of the data file, so they cannot disagree;
 - stops if a link inside the page points to a place that does not exist.
 """
 import hashlib
@@ -18,6 +20,7 @@ import html
 import json
 import re
 import shutil
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -48,6 +51,8 @@ TIERS = {
     "companion": "Companion paper",
     "data": "Official data and reports",
     "report": "Research report",
+    "law": "Legislation and law",
+    "news": "News and commentary",
 }
 VIA = {
     "tpna": "Cited as reported in <em>Technology Policy as Statecraft</em>; not opened again for this guide.",
@@ -79,6 +84,45 @@ def n0(v):
 
 def pct(part, whole, d=1):
     return f"{part / whole * 100:.{d}f}%"
+
+
+# ---------------------------------------------------------------------------------------------------
+# Chip measures before Congress: dates and the wording of where each measure stands
+# ---------------------------------------------------------------------------------------------------
+CB = D["chip_bills"]
+BILLS = {m["id"]: m for m in CB["measures"]}
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September",
+          "October", "November", "December")
+
+
+def long_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{MONTHS[m - 1]} {d}, {y}"
+
+
+def day(iso):
+    """A date without its year: December 21."""
+    return long_date(iso).rsplit(",", 1)[0]
+
+
+def bill_status(m, short=False):
+    """Where a measure stands, from its steps and outcome in the data file."""
+    n, out = len(m["steps"]), m.get("outcome")
+    if out:
+        kind, when = out["kind"], long_date(out["date"])
+        if kind == "signed":
+            return "Signed into law" if short else f'Signed {when}; Public Law {out["public_law"]}'
+        if kind == "unsigned":
+            return "Law without signature" if short else f'Became law without the President’s signature, {when}; Public Law {out["public_law"]}'
+        if kind == "vetoed":
+            return "Vetoed" if short else f"Vetoed {when}"
+        raise SystemExit(f'unknown outcome for {m["number"]}: {kind}')
+    if n == 4:
+        return "Sent to the President" if short else f'Sent to the President {long_date(m["steps"][3])}; no signature on record as of {long_date(CB["as_of"])}'
+    if n in (2, 3):
+        step = CB["stages"][n - 1]
+        return step if short else f'{step}, {long_date(m["steps"][n - 1])}'
+    return "In committee" if short else f'Introduced {long_date(m["steps"][0])}; referred to the {m["where"]}; no action since'
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -150,7 +194,33 @@ def chart_tables():
     t["aid"] = data_details(
         ["Fiscal year", "Not adjusted for inflation, US$ million", "Adjusted for inflation (2025 dollars), US$ million"],
         [[y, n0(aid[y][0]), n0(aid[y][1])] for y in sorted(aid)], (1, 2))
+    t["chip-stages"] = data_details(
+        ["Measure", "Sponsor", "Introduced", "Furthest step reached", "Where it stands"],
+        [[f'{m["number"]}, {m["name"]}', m["sponsor"], long_date(m["steps"][0]),
+          f'{len(m["steps"])} of {len(CB["stages"])}: {CB["stages"][len(m["steps"]) - 1]}', bill_status(m)]
+         for m in CB["measures"]], ())
+    # The calendar's key is its data: one numbered line for each marker on the strip.
+    ahead = ' class="ahead"'
+    t["chip-calendar"] = '<ol class="viz-notes viz-dates">' + "".join(
+        f'<li{ahead if when > CB["as_of"] else ""}><span><b>{day(when)}.</b> {what}</span></li>'
+        for when, what, _ in CB["calendar"]["events"]) + "</ol>"
     return t
+
+
+def chain_items(column):
+    """The measures that act on one step of the chain, for Figure 9."""
+    items = []
+    for m in CB["measures"]:
+        if m["chain"] != column:
+            continue
+        cls = " ".join(c for c in ("by-congress" if m["group"] == "build" else "",
+                                   "reached" if len(m["steps"]) >= 4 else "") if c)
+        attr = f' class="{cls}"' if cls else ""
+        items.append(f'<li{attr}><b>{m["number"]}</b>'
+                     f'<span>{m["gloss"]}</span><em>{bill_status(m, short=True)}</em></li>')
+    if not items:
+        raise SystemExit(f"no chip measure acts on {column}")
+    return "\n      ".join(items)
 
 
 def tag(kind, text):
@@ -191,8 +261,18 @@ def named_tables():
 
     def m(name, which):
         return f'{name}<span class="sub">{which}</span>'
+    chain_tag = {"invention": inv, "diffusion": dif, None: tag("stay", "Outside the chain")}
+    acts = {"restrict": "Restricts", "build": "Builds", "other": "Taxes and credits"}
+    t["table-bills"] = table(
+        f'Table 3. Chip measures before the {CB["congress"]}th Congress in December 2026, as of {long_date(CB["as_of"])}. '
+        "What each would do is summarized from its text. The last column is this guide’s reading.",
+        ["Measure", "What it would do", "Where it stands", "What it acts on"],
+        [[m(f'{b["number"]}{{{{cite:{b["id"]}}}}}', b["name"]), b["does"], bill_status(b),
+          m(acts[b["group"]], chain_tag[b["chain"]])] for b in CB["measures"]],
+        tid="table-3", label="Table 3. Chip measures before Congress in December 2026.")
+
     t["table-measures"] = table(
-        "Table 3. What to measure, which end of the chain it describes (the label under each measure), and where to start looking.",
+        "Table 4. What to measure, which end of the chain it describes (the label under each measure), and where to start looking.",
         ["Measure", "What it tells you, and what it misses", "Where to start"],
         [
             [m("Share of world research and development spending", inv),
@@ -225,7 +305,7 @@ def named_tables():
             [m("Commitments against the base: defense spending, debt and investment as shares of the economy", com),
              "Kennedy’s test of overstretch. Not in either companion paper.",
              'Not used in the companion papers. Standard public sources are the <a href="https://www.sipri.org/databases/milex">SIPRI Military Expenditure Database</a>, the World Bank’s <a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators</a> and the IMF’s <a href="https://www.imf.org/en/Publications/WEO">World Economic Outlook</a> database'],
-        ], tid="table-3")
+        ], tid="table-4")
     return t
 
 
@@ -249,6 +329,16 @@ def build_body():
             raise SystemExit(f"no table named {key}")
         return nt[key]
     body = re.sub(r"\{\{table:([a-z0-9-]+)\}\}", sub_table, body)
+
+    # The chapter on Congress: the date the bills were read, where each one stands, and the chain map
+    def sub_status(m):
+        if m.group(1) not in BILLS:
+            raise SystemExit(f"no chip measure called {m.group(1)}")
+        return bill_status(BILLS[m.group(1)])
+    body = re.sub(r"\{\{status:([a-z0-9]+)\}\}", sub_status, body)
+    body = re.sub(r"\{\{chain:([a-z]+)\}\}", lambda m: chain_items(m.group(1)), body)
+    body = re.sub(r"\{\{where:([a-z0-9]+)\}\}", lambda m: bill_status(BILLS[m.group(1)], short=True), body)
+    body = body.replace("{{asof}}", long_date(CB["as_of"]))
 
     # Sources, numbered in the order they are first cited
     order = []
@@ -274,6 +364,7 @@ def build_body():
              '<h2 data-id="sources" unnumbered>Sources</h2>',
              '<p>Numbered in the order they are first cited. Each number in the guide leads to the entry below.</p>',
              f'<p>Unless a note says otherwise, the brief, the two companion papers, the books and the journal articles were confirmed with the DOI registry, the publisher or a library record on {CHECKED_ON}. A source marked as cited as reported in a companion paper was checked by that paper, and this guide did not open it again.</p>',
+             f'<p>The bills in {{{{ref:congress}}}} are the exception. Each was read on Congress.gov on {long_date(CB["as_of"])}: the text, and the record of actions for where it stands. The one news report and the one law firm summary are named as such, and the guide uses them only for what the official record does not carry.</p>',
              '<figure class="side-art">',
              '<img src="assets/img/side-sources.jpg" width="720" height="960" alt="Illustration: a closed ledger, a box of blank cards, a pen and a lamp, with a path leading back to a factory, a farm and a clinic." loading="lazy" decoding="async">',
              '<figcaption>Illustration. Each claim leads back to a checked source.</figcaption>',
@@ -507,6 +598,55 @@ def text_checks(body):
         ("education share", "Education and social services took under 2 percent" if pur["Education and Social Services"] / ptot < 0.02 else None),
         ("China finance", f'from {cf["share_to_low_and_lower_middle_income_2000_pct"]} percent in 2000 to {cf["share_to_low_and_lower_middle_income_2023_pct"]} percent in 2023'),
     ]
+    # The chapter on Congress. Its sentences and figure titles are checked against the chip_bills block,
+    # so a bill that moves stops the build until the text has been brought up to date.
+    ms = CB["measures"]
+    s6, h6, cr = CB["s6088"], CB["hr6207"], CB["credit_48d"]
+    s48, h11 = CB["s4810"], CB["hr11466"]
+    reach = {m["id"]: len(m["steps"]) for m in ms}
+    sent = [m for m in ms if reach[m["id"]] >= 4]
+    waiting = [m for m in ms if reach[m["id"]] == 1]
+    build = [m for m in ms if m["group"] == "build"]
+    ahead = [e for e in CB["calendar"]["events"] if e[2] == "deadline"]
+    last_four = [(date.fromisoformat(CB["congress_ends"]) - timedelta(days=k)).isoformat() for k in (3, 2, 1, 0)]
+    sb = BILLS["s6088"]["steps"]
+    hb = BILLS["hr6207"]["steps"]
+    usd = lambda v: f"${v:,}"
+    facts += [
+        ("bills: how many moved", "Two passed both chambers and went to the President. Six stayed in committee."
+            if len(ms) == 8 and len(sent) == 2 and len(waiting) == 6 and not any(m["outcome"] for m in ms) else None),
+        ("bills: Figure 8 title", "Two of eight chip measures reached the President. Six did not leave committee"
+            if len(ms) == 8 and len(sent) == 2 and len(waiting) == 6 else None),
+        ("bills: Figure 9 title", "The two measures that moved restrict. The three that would add plants, skills or investment did not move"
+            if len(sent) == 2 and all(m["group"] == "restrict" for m in sent) and len(build) == 3 and all(reach[m["id"]] == 1 for m in build) else None),
+        ("bills: Figure 10 title", "Four deadlines fall on the last four days of the Congress"
+            if [e[0] for e in ahead] == last_four else None),
+        ("bills: as-of date in the status box", f'Where things stood on {long_date(CB["as_of"])}'),
+        ("S. 6088 in the Senate", f"introduced in the Senate on {day(sb[0])} and passed the same day by unanimous consent" if sb[0] == sb[1] else None),
+        ("S. 6088 in the House", f'passed it the next day, {s6["house_yeas"]} to {s6["house_nays"]}, and it went to the President that day'
+            if sb[2] == sb[3] and date.fromisoformat(sb[2]) - date.fromisoformat(sb[1]) == timedelta(days=1) else None),
+        ("S. 6088 in two days", "from introduction to the President in two days"
+            if (date.fromisoformat(sb[3]) - date.fromisoformat(sb[0])).days + 1 == 2 else None),
+        ("S. 6088 thresholds", f'a total processing performance of {s6["restricted_total_processing_performance"]:,} or more or a total DRAM bandwidth of {s6["restricted_dram_bandwidth_gb_per_second"]:,} gigabytes per second or more'),
+        ("S. 6088 notice", f'At least {s6["notice_to_congress_days"]} days before it approves a license'),
+        ("S. 6088 China share", f'no more than {s6["china_share_of_us_shipments_cap_pct"]} percent of those shipped to customers in the United States'),
+        ("S. 6088 penalty", f'from {usd(s6["civil_penalty_from_usd"])} to {usd(s6["civil_penalty_to_usd"])}, or from {s6["civil_penalty_multiple_from"]} to {s6["civil_penalty_multiple_to"]} the value of the transaction'),
+        ("S. 6088 enforcement", f'for {s6["limitation_years"]} years after a violation. Commerce is to station at least {s6["export_control_officers"]} export control officers at US posts abroad, and is given a target of {s6["license_decision_target_days"]} days'),
+        ("S. 6088 clocks", f'{s6["remote_access_rule_days"]} days for the rule on remote access to chips, {s6["equipment_list_days"]} days for the list of chokepoint equipment, {s6["equipment_rule_days"]} days for the certification on allies, {s6["strategy_days"]} days for a strategy report, and one year for the chip security rule'
+            if s6["chip_security_rule_years"] == 1 else None),
+        ("S. 6088 statement", f'On {day(s6["president_statement"])} he told NBC News'),
+        ("S. 6088 tenth day", f'For S. 6088, presented {day(s6["presented"])}, the tenth day is {long_date(s6["tenth_day"])}'),
+        ("H.R. 6207 tenth day", f'For H.R. 6207, presented {day(h6["presented"])}, it is {day(h6["tenth_day"])}'),
+        ("H.R. 6207 path", f"passed the House by voice vote on {long_date(hb[1])} and the Senate by unanimous consent on {day(hb[2])}, and went to the President on {day(hb[3])}"),
+        ("H.R. 6207 term", f'for {h6["prohibition_years"]} years from the day the agreement is signed'),
+        ("credit rate", f'from {cr["earlier_rate_pct"]} to {cr["rate_pct"]} percent of the investment'),
+        ("credit end", f'construction begins after {long_date(cr["closes_to_construction_beginning_after"])}'),
+        ("credit extension", f'change that one date to {long_date(cr["s5809_would_move_that_to"])}'),
+        ("S. 4810 grants", f'up to ${s48["grant_cap_usd"] // 1000000} million each, for up to five years' if s48["grant_years"] == 5 else None),
+        ("S. 4810 share", f'capped at {s48["federal_share_cap_pct"]} percent'),
+        ("H.R. 11466", f'at {h11["tax_rate_2027_pct"]} percent in 2027, and use the money for a credit of up to ${h11["credit_cap_per_device_usd"]} per device'),
+        ("end of the Congress", f'December 1, 2026 to {long_date(CB["congress_ends"])}'),
+    ]
     bad = [name for name, s in facts if s is None or s not in text]
     if bad:
         for name, s in facts:
@@ -539,6 +679,11 @@ def main():
         refining=D["refining"]["items"],
         investment={k: D["investment"][k] for k in ("total", "regions")},
         aid=D["aid"]["years"],
+        chip_bills=dict(
+            as_of=CB["as_of"], stages=CB["stages"], groups=CB["groups"], calendar=CB["calendar"],
+            measures=[dict({k: m[k] for k in ("number", "name", "short", "sponsor", "steps", "group")},
+                           status=bill_status(m)) for m in CB["measures"]],
+        ),
     )
     page = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
     fill = dict(META, body=body, toc=toc, asset_version=version, source_count=count,
@@ -575,7 +720,7 @@ def main():
         "hero-diffusion.jpg", "emblem-ted.jpg", "favicon-ted.png", "apple-touch-ted.png",
         "side-brief.jpg", "side-use.jpg", "side-chain.jpg", "side-base.jpg",
         "side-skills.jpg", "side-borders.jpg", "side-research.jpg", "side-commitments.jpg", "side-together.jpg",
-        "side-evidence.jpg", "side-terms.jpg", "side-reading.jpg", "side-limits.jpg", "side-sources.jpg",
+        "side-evidence.jpg", "side-congress.jpg", "side-terms.jpg", "side-reading.jpg", "side-limits.jpg", "side-sources.jpg",
     ) if not (img_dst / name).exists()]
     if missing:
         raise SystemExit(f"illustrations missing: {missing}")

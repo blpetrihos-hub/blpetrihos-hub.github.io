@@ -3,6 +3,7 @@
 // Two families: charts read along the x axis (lines), which share a crosshair and one tooltip for
 // every series, and charts read row by row (bars), where each row is its own hover and keyboard
 // target. Figure 2 is an illustration, not data: its curves are computed from the three sliders.
+// The chapter on Congress adds two more: a chart of steps along a fixed path, and a strip of days.
 (function () {
   "use strict";
   var src = document.getElementById("chart-data");
@@ -318,6 +319,159 @@
     hiders.set(root, hideAll);
   }
 
+  // ---- Dates, for the two charts of the chapter on Congress ----
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function dayNumber(iso) { var p = iso.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  function longDate(iso) { var p = iso.split("-"); return MONTHS[+p[1] - 1] + " " + (+p[2]) + ", " + p[0]; }
+  function shortDate(iso) { var p = iso.split("-"); return MONTHS[+p[1] - 1].slice(0, 3) + " " + (+p[2]); }
+  function isoOf(n) { return new Date(n * 86400000).toISOString().slice(0, 10); }
+
+  // ---- A chart of steps: how far along a fixed path each row has come ----
+  // cfg: { stages: [names], rows: [{label, sub, dates: [one per step reached], key, head, note, aria}],
+  //        legend, label }
+  function stageChart(root, cfg) {
+    root.textContent = "";
+    if (cfg.legend) legend(root, cfg.legend);
+    var W = Math.max(280, root.clientWidth);
+    var n = cfg.stages.length;
+    // The step names fit above their columns on a wide chart. On a narrow one the columns are
+    // numbered and the names go in a list under the chart.
+    var named = W >= 560;
+    var pad = named ? Math.ceil(Math.max(textWidth(cfg.stages[0], 11.5, 600), textWidth(cfg.stages[n - 1], 11.5, 600)) / 2) + 6 : 22;
+    var x0 = pad, x1 = W - pad;
+    function X(i) { return x0 + (x1 - x0) * i / (n - 1); }
+    var head = 30, rowH = 82, top = head + 6;
+    var Ht = top + rowH * cfg.rows.length;
+    var svg = S("svg", { viewBox: "0 0 " + W + " " + Ht, role: "group", "aria-label": cfg.label }, root);
+    var i;
+    for (i = 0; i < n; i++) {
+      S("line", { x1: X(i), x2: X(i), y1: head, y2: Ht - 4, "class": "v-grid" }, svg);
+      T(svg, X(i), 14, named ? cfg.stages[i] : String(i + 1), "v-step", "middle");
+    }
+    S("line", { x1: 0, x2: W, y1: head, y2: head, "class": "v-axis" }, svg);
+    var tip = makeTip(root);
+    var rowEls = [];
+    function hideAll() { rowEls.forEach(function (g) { g.classList.remove("on"); }); tip.hide(); }
+
+    cfg.rows.forEach(function (r, ri) {
+      var y = top + rowH * ri;
+      var reached = r.dates.length;
+      var g = S("g", { "class": "v-row", tabindex: 0, role: "img" }, svg);
+      rowEls.push(g);
+      var lab = T(g, W / 2, y + 15, r.label, "v-label v-strong", "middle");
+      T(g, W / 2, y + 31, r.sub, null, "middle");
+      // The name sits on the grid lines. A band in the surface color keeps it readable.
+      var band = Math.max(textWidth(r.label, 12.5, 600), textWidth(r.sub, 12)) + 16;
+      g.insertBefore(S("rect", { x: W / 2 - band / 2, y: y + 2, width: band, height: 34, "class": "v-plate" }), lab);
+      var ty = y + 50;
+      S("line", { x1: X(0), x2: X(n - 1), y1: ty, y2: ty, "class": "v-rail" }, g);
+      if (reached > 1) S("line", { x1: X(0), x2: X(reached - 1), y1: ty, y2: ty, "class": "v-done", stroke: col(r.key) }, g);
+      for (var k = 0; k < n; k++) {
+        if (k < reached) S("circle", { cx: X(k), cy: ty, r: k === reached - 1 ? 7.5 : 5, fill: col(r.key), "class": "v-dot" }, g);
+        else S("circle", { cx: X(k), cy: ty, r: 4.5, "class": "v-open" }, g);
+      }
+      T(g, X(reached - 1), ty + 23, shortDate(r.dates[reached - 1]), "v-when", "middle");
+      S("rect", { "class": "v-hit", x: 0, y: y + 1, width: W, height: rowH - 4, rx: 6 }, g);
+      g.setAttribute("aria-label", r.aria);
+      function show(e) {
+        hideAll(); g.classList.add("on");
+        var rb = root.getBoundingClientRect(), sb = svg.getBoundingClientRect();
+        var px = e && e.clientX !== undefined ? e.clientX - rb.left : (sb.left - rb.left) + X(reached - 1) * (sb.width / W);
+        // The note for a row near the top opens downward, so it does not cover the title of the figure.
+        var below = ri < cfg.rows.length / 2;
+        var py = (sb.top - rb.top) + (below ? ty + 20 : ty - 10) * (sb.height / Ht);
+        tip.show(r.head, r.dates.map(function (d, k) { return { key: r.key, name: cfg.stages[k], value: shortDate(d) + ", " + d.slice(0, 4) }; }), r.note, px, py, below);
+      }
+      g.addEventListener("pointermove", show);
+      g.addEventListener("pointerdown", show);
+      g.addEventListener("focus", function () { show(null); });
+      g.addEventListener("blur", hideAll);
+    });
+    svg.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") hideAll(); });
+    hiders.set(root, hideAll);
+    if (!named) {
+      var ol = H("ol", "viz-steps", root);
+      cfg.stages.forEach(function (name) { H("li", "", ol, name); });
+    }
+  }
+
+  // ---- A strip of days, drawn to scale, with a numbered marker on each date ----
+  // cfg: { start, end, asOf, events: [[date, text, "event" | "deadline"]], label }
+  // The list under the chart carries the same numbers, so the markers need no text of their own.
+  function dateStrip(root, cfg) {
+    root.textContent = "";
+    var ul = H("ul", "viz-legend", root);
+    [["past", "Happened by " + longDate(cfg.asOf)], ["ahead", "Still ahead on that date"]].forEach(function (it) {
+      var li = H("li", "", ul);
+      H("i", "dot " + it[0], li);
+      H("span", "", li, it[1]);
+    });
+    var W = Math.max(280, root.clientWidth);
+    var narrow = W < 520;
+    var R = 9.5, gap = 2 * R + 3, step = 25;
+    var m = { l: 18, r: 18 };
+    var d0 = dayNumber(cfg.start), d1 = dayNumber(cfg.end), now = dayNumber(cfg.asOf);
+    function X(d) { return m.l + (W - m.l - m.r) * (d - d0) / (d1 - d0); }
+    // Dates that fall on neighboring days are set on different levels, above and below the line.
+    var lanes = [-1, 1, -2, 2, -3, 3], last = {};
+    var placed = cfg.events.map(function (ev) {
+      var x = X(dayNumber(ev[0])), lane = lanes[lanes.length - 1];
+      for (var k = 0; k < lanes.length; k++) {
+        if (last[lanes[k]] === undefined || x - last[lanes[k]] >= gap) { lane = lanes[k]; break; }
+      }
+      last[lane] = x;
+      return { x: x, lane: lane, date: ev[0], text: ev[1], ahead: dayNumber(ev[0]) > now };
+    });
+    var up = 0, down = 0;
+    placed.forEach(function (p) { if (p.lane < 0) up = Math.max(up, -p.lane); else down = Math.max(down, p.lane); });
+    var axisY = 24 + up * step + R;
+    var Ht = axisY + down * step + R + 30;
+    var svg = S("svg", { viewBox: "0 0 " + W + " " + Ht, role: "group", "aria-label": cfg.label }, root);
+
+    var nx = (X(now) + X(now + 1)) / 2;
+    S("rect", { x: nx, y: 18, width: W - nx, height: Ht - 18 - 24, "class": "v-ahead" }, svg);
+    S("line", { x1: nx, x2: nx, y1: 18, y2: Ht - 24, "class": "v-mark" }, svg);
+    var nowText = "Read " + shortDate(cfg.asOf);
+    var half = textWidth(nowText, 11.5, 600) / 2;
+    T(svg, Math.max(half + 2, Math.min(nx, W - half - 2)), 12, nowText, "v-mark-label", "middle");
+    S("line", { x1: m.l, x2: W - m.r, y1: axisY, y2: axisY, "class": "v-axis" }, svg);
+    for (var d = d0; d <= d1; d++) {
+      var week = (d - d0) % 7 === 0, end = d === d1;
+      S("line", { x1: X(d), x2: X(d), y1: axisY - (week || end ? 4 : 2), y2: axisY + (week || end ? 4 : 2), "class": "v-axis" }, svg);
+      // The last weekly label would run into the closing date, which matters more.
+      if (end || (week && (d1 - d) * (W - m.l - m.r) / (d1 - d0) > (narrow ? 64 : 46))) {
+        var first = d === d0;
+        T(svg, first ? 2 : end ? W - 2 : X(d), Ht - 6, shortDate(isoOf(d)), null, first ? "start" : end ? "end" : "middle");
+      }
+    }
+
+    var tip = makeTip(root);
+    var els = [];
+    function hideAll() { els.forEach(function (g) { g.classList.remove("on"); }); tip.hide(); }
+    placed.forEach(function (p, k) {
+      var cy = axisY + p.lane * step;
+      var g = S("g", { "class": "v-date " + (p.ahead ? "ahead" : "past"), tabindex: 0, role: "img" }, svg);
+      els.push(g);
+      S("line", { x1: p.x, x2: p.x, y1: axisY, y2: cy + (p.lane < 0 ? R : -R) }, g);
+      S("circle", { cx: p.x, cy: axisY, r: 2.5, "class": "v-pin" }, g);
+      S("circle", { cx: p.x, cy: cy, r: R, "class": "v-disc" }, g);
+      T(g, p.x, cy + 4, String(k + 1), null, "middle");
+      S("circle", { cx: p.x, cy: cy, r: R + 3, "class": "v-hit" }, g);
+      g.setAttribute("aria-label", (k + 1) + ". " + longDate(p.date) + ": " + p.text + (p.ahead ? " (still ahead on " + longDate(cfg.asOf) + ")" : ""));
+      function show() {
+        hideAll(); g.classList.add("on");
+        var rb = root.getBoundingClientRect(), sb = svg.getBoundingClientRect(), sc = sb.width / W;
+        tip.show(longDate(p.date), [], p.text, (sb.left - rb.left) + p.x * sc, (sb.top - rb.top) + (cy - R) * sc, false);
+      }
+      g.addEventListener("pointermove", show);
+      g.addEventListener("pointerdown", show);
+      g.addEventListener("focus", show);
+      g.addEventListener("blur", hideAll);
+      g.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") hideAll(); });
+    });
+    hiders.set(root, hideAll);
+  }
+
   // ---- Figure 2: two logistic adoption curves set by the sliders ----
   var YEARS = 60;
   var LN81 = Math.log(81); // a logistic curve takes ln(81)/k years to go from 10% to 90%
@@ -377,6 +531,7 @@
   // ---- The charts ----
   var AID_YEARS = Object.keys(D.aid).sort();
   var FUND_KEYS = { "National Science Foundation: workforce and education": "s2" };
+  var GROUP_KEYS = { restrict: "s1", build: "s2", other: "s0" };
 
   var charts = {
     "model": drawModel,
@@ -431,6 +586,29 @@
         series: [{ name: "Aid committed", key: "s1", values: AID_YEARS.map(function (y) { return D.aid[y][1] / 1000; }) }],
         fmt: bn,
         notes: [{ i: 1949 - 1946 }, { i: 1997 - 1946, below: true }, { i: 2023 - 1946 }, { i: 2025 - 1946, below: true }]
+      });
+    },
+    "chip-stages": function (el) {
+      var B = D.chip_bills, n = B.stages.length;
+      stageChart(el, {
+        label: "Chart of how far each of " + B.measures.length + " chip measures had moved through Congress by " + longDate(B.as_of) + ", in " + n + " steps from introduced to became law.",
+        stages: B.stages,
+        legend: Object.keys(GROUP_KEYS).map(function (g) { return { name: B.groups[g], key: GROUP_KEYS[g] }; }),
+        rows: B.measures.map(function (m) {
+          var reached = m.steps.length;
+          return {
+            label: m.number, sub: m.short, dates: m.steps, key: GROUP_KEYS[m.group],
+            head: m.number + ": " + m.name, note: m.sponsor + ". " + m.status + ".",
+            aria: m.number + ", " + m.name + ": step " + reached + " of " + n + ", " + B.stages[reached - 1] + ". " + m.status + ". " + m.sponsor + "."
+          };
+        })
+      });
+    },
+    "chip-calendar": function (el) {
+      var B = D.chip_bills;
+      dateStrip(el, {
+        label: "Calendar strip from " + longDate(B.calendar.start) + " to " + longDate(B.calendar.end) + " with " + B.calendar.events.length + " numbered dates. The list below gives each one.",
+        start: B.calendar.start, end: B.calendar.end, asOf: B.as_of, events: B.calendar.events
       });
     }
   };

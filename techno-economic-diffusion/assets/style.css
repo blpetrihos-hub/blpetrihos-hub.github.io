@@ -1131,3 +1131,70 @@ section.footnotes .section-lead-copy > h2 {
   .card-what, .card-use { font-size: 8.8pt; }
   dl.glossary dd { font-size: 9.6pt; }
 }
+
+/* ------------------------------------------------------------------------------------------------
+   The chapter on Congress: a chart of steps (Figure 8), the chain map (Figure 9) and a strip of
+   days (Figure 10).
+   ------------------------------------------------------------------------------------------------ */
+.viz text.v-step { fill: var(--v-ink); font-size: 11.5px; font-weight: 600; }
+.viz text.v-when { fill: var(--v-ink); font-size: 11.5px; font-weight: 600; paint-order: stroke; stroke: var(--v-surface); stroke-width: 3.5px; stroke-linejoin: round; }
+.viz .v-plate { fill: var(--v-surface); }
+.viz .v-rail { stroke: var(--v-axis); stroke-width: 2; }
+.viz .v-done { stroke-width: 4; stroke-linecap: round; }
+.viz .v-open { fill: var(--v-surface); stroke: var(--v-axis); stroke-width: 1.5; }
+.viz .v-row.on .v-dot, .viz .v-row.on .v-done { filter: brightness(1.12); }
+/* On a phone the steps are numbered on the chart and named here. */
+.viz-steps { list-style: none; counter-reset: vs; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 14px; padding: 0; margin: 10px 0 0; font-size: 0.78rem; line-height: 1.4; color: var(--v-ink2); }
+.viz-steps li { counter-increment: vs; margin: 0; }
+.viz-steps li::before { content: counter(vs) " "; font-weight: 700; color: var(--v-ink); }
+
+.viz .v-ahead { fill: var(--accent); opacity: 0.08; }
+.viz .v-date { cursor: default; }
+.viz .v-date line { stroke: var(--v-ink2); stroke-width: 1; }
+.viz .v-date .v-pin { fill: var(--v-ink2); }
+.viz .v-date .v-disc { stroke-width: 1.5; }
+.viz .v-date text { font-size: 11px; font-weight: 700; }
+.viz .v-date.past .v-disc { fill: var(--v-ink); stroke: var(--v-ink); }
+.viz .v-date.past text { fill: var(--v-surface); }
+.viz .v-date.ahead .v-disc { fill: var(--v-surface); stroke: var(--accent); stroke-width: 2; }
+.viz .v-date.ahead text { fill: var(--v-ink); }
+.viz .v-date.on .v-disc { stroke-width: 3; }
+.viz .v-date:focus-visible { outline: none; }
+.viz .v-date:focus-visible .v-hit { stroke: var(--link); stroke-width: 2; }
+.viz-legend i.dot { width: 12px; height: 12px; border-radius: 50%; }
+.viz-legend i.dot.past { background: var(--v-ink); }
+.viz-legend i.dot.ahead { background: var(--v-surface); border: 2px solid var(--accent); }
+/* The list under the strip reads down the first column and then down the second, in date order. */
+.viz-notes.viz-dates { grid-auto-flow: column; grid-template-rows: repeat(7, auto); }
+/* Each number rides on the first line of its entry, so a long entry that wraps stays centered with it. */
+.viz-notes.viz-dates li { display: block; }
+.viz-dates li::before { display: inline-grid; vertical-align: -3px; margin: 0 7px 0 0; background: var(--text); border-color: var(--text); color: var(--surface); }
+.viz-dates li.ahead::before { background: none; border: 2px solid var(--accent); color: var(--text); }
+@media (max-width: 760px) {
+  .viz-notes.viz-dates { grid-auto-flow: row; grid-template-rows: none; }
+}
+
+/* The chain map places bills on the chain. They are not steps, so no arrows run between them. */
+.chainmap .flow-steps li { margin-top: 10px; }
+.chainmap .flow-steps li:first-child { margin-top: 14px; }
+.chainmap .flow-steps li::before, .chainmap .flow-steps li::after { content: none; }
+.chainmap .flow-steps em { display: block; width: fit-content; margin: 6px auto 0; padding: 2px 9px; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); }
+.chainmap .flow-steps li.reached { border-color: var(--navy); border-left-color: var(--navy); background: var(--box); }
+.chainmap .flow-steps li.reached em { background: var(--navy); border-color: var(--navy); color: var(--surface); }
+.chainmap .flow-steps li.none { border: 1px dashed var(--muted); background: none; }
+.chainmap .flow-key i.r { width: 20px; height: 10px; border-radius: 999px; }
+/* On a narrow figure the measure left off the chain goes after the chain, not inside it. */
+@media (max-width: 760px) {
+  .chainmap .flow-cols { grid-template-areas: "inv" "dif" "pow" "late"; }
+}
+@container (max-width: 679px) {
+  .chainmap .flow-cols { grid-template-areas: "inv" "dif" "pow" "late"; }
+}
+@container (max-width: 460px) {
+  .chainmap .flow-cards.three { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .viz-notes.viz-dates { grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chainmap .flow-steps li { margin-top: 8px; }
+  .chainmap .flow-steps li.reached em { color: #fff; }
+}

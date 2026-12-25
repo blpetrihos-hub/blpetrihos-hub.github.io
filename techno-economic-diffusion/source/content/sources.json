@@ -177,5 +177,75 @@
     "tier": "book",
     "url": "https://doi.org/10.1515/9781400835102",
     "text": "Michael C. Horowitz, <em>The Diffusion of Military Power: Causes and Consequences for International Politics</em> (Princeton: Princeton University Press, 2010). Described here from the publisher’s description."
+  },
+  "s6088": {
+    "tier": "law",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088",
+    "text": "S. 6088, Export Controls Modernization Act of 2026, 119th Congress. The enrolled text and the record of actions on Congress.gov."
+  },
+  "hr6207": {
+    "tier": "law",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/6207",
+    "text": "H.R. 6207, Chip Equipment Quality, Usefulness, and Integrity Protection Act of 2026 (Chip EQUIP Act), 119th Congress. The enrolled text and the record of actions on Congress.gov."
+  },
+  "s5809": {
+    "tier": "law",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5809",
+    "text": "S. 5809, A bill to amend the Internal Revenue Code of 1986 to extend the advanced manufacturing investment credit, 119th Congress. The text as introduced and the record of actions on Congress.gov."
+  },
+  "s4810": {
+    "tier": "law",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4810",
+    "text": "S. 4810, CHIPS Training in America Act of 2026, 119th Congress. The text as introduced and the record of actions on Congress.gov."
+  },
+  "s5835": {
+    "tier": "law",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5835",
+    "text": "S. 5835, Securing Semiconductor Supply Chains Act of 2025, 119th Congress. The text as introduced and the record of actions on Congress.gov."
+  },
+  "s5933": {
+    "tier": "law",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5933",
+    "text": "S. 5933, Coordinating Responses for Overcoming Semiconductor Security Threats through Agreements, Liaison, and Knowledge-sharing (CROSSTALK) Act, 119th Congress. The text as introduced and the record of actions on Congress.gov."
+  },
+  "s5950": {
+    "tier": "law",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5950",
+    "text": "S. 5950, No AI Chips to China Act of 2026, 119th Congress. The record of actions on Congress.gov. The text was read in the copy released by the sponsor’s office."
+  },
+  "hr11466": {
+    "tier": "law",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/11466",
+    "text": "H.R. 11466, Everyday Electronics Affordability Act of 2026, 119th Congress. The text as introduced and the record of actions on Congress.gov."
+  },
+  "usc-48d": {
+    "tier": "law",
+    "url": "https://www.law.cornell.edu/uscode/text/26/48D",
+    "text": "26 U.S.C. § 48D, Advanced manufacturing investment credit, added by Public Law 117-167 (2022) and amended by Public Law 119-21 (2025). Read in the edition of the Legal Information Institute, Cornell Law School."
+  },
+  "constitution": {
+    "tier": "law",
+    "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+    "text": "Constitution of the United States, Article I, section 7, in the transcription of the National Archives."
+  },
+  "amendment-20": {
+    "tier": "law",
+    "url": "https://www.archives.gov/founding-docs/amendments-11-27",
+    "text": "Constitution of the United States, Twentieth Amendment, section 1, in the transcription of the National Archives."
+  },
+  "crs-process": {
+    "tier": "data",
+    "url": "https://www.congress.gov/crs-product/R48533",
+    "text": "Christopher R. Jester, <em>Federal Legislative History: A Research Guide for Congressional Staff</em>, Congressional Research Service, R48533, May 9, 2025."
+  },
+  "nbc-sign": {
+    "tier": "news",
+    "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
+    "text": "Peter Nicholas, Steve Kopack and Kyla Guilfoil, “Trump will sign sweeping export controls bill despite reservations,” NBC News, December 24, 2026."
+  },
+  "covington": {
+    "tier": "news",
+    "url": "https://www.insideglobaltech.com/2026/12/23/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress/",
+    "text": "Matthew Shapanka and Holly Fechner, “Congress Passes Tighter Chip Export Controls in Final Hours of 119th Congress,” <em>Inside Global Tech</em>, Covington &amp; Burling, December 23, 2026. A law firm’s summary. Used here for the names of the earlier bills the Act combined and for their path through the defense bill."
   }
 }

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "note": "Numbers behind the figures and text of the Techno Economic Diffusion research guide. All are copied from the two companion papers, which name the official source of each.",
+  "note": "Numbers behind the figures and text of the Techno Economic Diffusion research guide. All but one block are copied from the two companion papers, which name the official source of each. The chip_bills block was read for this guide on Congress.gov and carries its own date.",
   "companion_papers": {
    "TPNA": {
     "title": "Technology Policy as Statecraft",
@@ -596,5 +596,286 @@
   "invested_abroad_2025_bn": 389.6,
   "source": "Bureau of Economic Analysis, Direct Investment by Country and Industry, 2025; World Bank, World Development Indicators",
   "via": "FA, Figures 3, 6 and 9 and data file"
+ },
+ "chip_bills": {
+  "as_of": "2026-12-25",
+  "congress": 119,
+  "congress_ends": "2027-01-03",
+  "stages": [
+   "Introduced",
+   "Passed one chamber",
+   "Passed both chambers",
+   "Sent to the President",
+   "Became law"
+  ],
+  "groups": {
+   "restrict": "Restricts what rivals can buy, or what may be bought from them",
+   "build": "Builds plants, skills or investment at home",
+   "other": "Neither"
+  },
+  "measures": [
+   {
+    "id": "s6088",
+    "number": "S. 6088",
+    "name": "Export Controls Modernization Act of 2026",
+    "sponsor": "Sen. Tom Cotton (R-AR)",
+    "steps": [
+     "2026-12-20",
+     "2026-12-20",
+     "2026-12-21",
+     "2026-12-21"
+    ],
+    "where": null,
+    "group": "restrict",
+    "chain": "invention",
+    "outcome": null,
+    "does": "Requires a license to export advanced AI chips to buyers tied to countries of concern and orders the most capable ones refused; presses allies to match US controls on chipmaking equipment; requires checks that exported chips have not been diverted; raises penalties.",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088",
+    "short": "Export controls package",
+    "gloss": "Licenses and refusals for advanced AI chips, and allied controls on chipmaking equipment"
+   },
+   {
+    "id": "hr6207",
+    "number": "H.R. 6207",
+    "name": "Chip EQUIP Act",
+    "sponsor": "Rep. Zoe Lofgren (D-CA)",
+    "steps": [
+     "2025-11-20",
+     "2026-12-14",
+     "2026-12-16",
+     "2026-12-22"
+    ],
+    "where": null,
+    "group": "restrict",
+    "chain": "diffusion",
+    "outcome": null,
+    "does": "Bars projects funded under the CHIPS Act from buying finished chipmaking equipment made by foreign entities of concern, for 10 years from each funding agreement, with waivers.",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/6207",
+    "short": "Chip EQUIP Act",
+    "gloss": "No equipment from foreign entities of concern in plants funded under the CHIPS Act"
+   },
+   {
+    "id": "s5933",
+    "number": "S. 5933",
+    "name": "CROSSTALK Act",
+    "sponsor": "Sen. Pete Ricketts (R-NE), with Sen. Coons",
+    "steps": [
+     "2026-12-11"
+    ],
+    "where": "Senate Foreign Relations Committee",
+    "group": "restrict",
+    "chain": "invention",
+    "outcome": null,
+    "does": "Directs the State Department to seek agreements with partner countries, and to train them, to stop advanced chips being diverted.",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5933",
+    "short": "CROSSTALK Act",
+    "gloss": "Agreements with partner countries to stop chip diversion"
+   },
+   {
+    "id": "s5950",
+    "number": "S. 5950",
+    "name": "No AI Chips to China Act of 2026",
+    "sponsor": "Sen. Josh Hawley (R-MO)",
+    "steps": [
+     "2026-12-14"
+    ],
+    "where": "Senate Banking, Housing, and Urban Affairs Committee",
+    "group": "restrict",
+    "chain": "invention",
+    "outcome": null,
+    "does": "Prohibits exporting AI technology, chips included, to China, and bars US persons from AI research there or with Chinese entities of concern.",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5950",
+    "short": "No AI Chips to China Act",
+    "gloss": "A ban on exporting AI technology, chips included, to China"
+   },
+   {
+    "id": "s5809",
+    "number": "S. 5809",
+    "name": "A bill to extend the advanced manufacturing investment credit",
+    "sponsor": "Sen. John Cornyn (R-TX), with Sen. Kelly",
+    "steps": [
+     "2026-11-19"
+    ],
+    "where": "Senate Finance Committee",
+    "group": "build",
+    "chain": "diffusion",
+    "outcome": null,
+    "does": "Moves the end of the 35 percent tax credit for building chip plants from December 31, 2026 to December 31, 2031.",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5809",
+    "short": "Plant tax credit extension",
+    "gloss": "Five more years of the tax credit for building chip plants"
+   },
+   {
+    "id": "s4810",
+    "number": "S. 4810",
+    "name": "CHIPS Training in America Act of 2026",
+    "sponsor": "Sen. Mark Kelly (D-AZ), with Sen. Budd",
+    "steps": [
+     "2026-06-17"
+    ],
+    "where": "Senate Commerce, Science, and Transportation Committee",
+    "group": "build",
+    "chain": "diffusion",
+    "outcome": null,
+    "does": "Sets up grants of up to $7 million each, matched at least one for one, for chip workforce programs at two-year colleges and vocational schools, paid from the CHIPS Act’s existing workforce fund; requires a five-year national strategy for the chip workforce.",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4810",
+    "short": "CHIPS Training in America Act",
+    "gloss": "Training grants and a national strategy for the chip workforce"
+   },
+   {
+    "id": "s5835",
+    "number": "S. 5835",
+    "name": "Securing Semiconductor Supply Chains Act of 2025",
+    "sponsor": "Sen. Gary Peters (D-MI), with Sen. Blackburn",
+    "steps": [
+     "2026-12-01"
+    ],
+    "where": "Senate Commerce, Science, and Transportation Committee",
+    "group": "build",
+    "chain": "diffusion",
+    "outcome": null,
+    "does": "Directs the Commerce Department’s SelectUSA program to work with state agencies on drawing foreign investment into US chip manufacturing. Authorizes no new money.",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5835",
+    "short": "Securing Semiconductor Supply Chains Act",
+    "gloss": "Drawing foreign investment into US chip manufacturing"
+   },
+   {
+    "id": "hr11466",
+    "number": "H.R. 11466",
+    "name": "Everyday Electronics Affordability Act of 2026",
+    "sponsor": "Rep. George Whitesides (D-CA)",
+    "steps": [
+     "2026-12-15"
+    ],
+    "where": "House Ways and Means Committee",
+    "group": "other",
+    "chain": null,
+    "outcome": null,
+    "does": "Taxes sales of certain AI chips, at 8 percent in 2027, to pay for a credit of up to $200 on consumer devices when memory prices run above a benchmark.",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/11466",
+    "short": "Everyday Electronics Affordability Act",
+    "gloss": "A tax on AI chips to pay for a credit on consumer devices"
+   }
+  ],
+  "s6088": {
+   "house_yeas": 331,
+   "house_nays": 0,
+   "house_roll_call": 382,
+   "covered_total_processing_performance": 4800,
+   "restricted_total_processing_performance": 21000,
+   "restricted_dram_bandwidth_gb_per_second": 6500,
+   "notice_to_congress_days": 15,
+   "china_share_of_us_shipments_cap_pct": 50,
+   "remote_access_rule_days": 60,
+   "equipment_list_days": 90,
+   "equipment_rule_days": 150,
+   "strategy_days": 180,
+   "chip_security_rule_years": 1,
+   "civil_penalty_from_usd": 300000,
+   "civil_penalty_to_usd": 1200000,
+   "civil_penalty_multiple_from": "twice",
+   "civil_penalty_multiple_to": "four times",
+   "limitation_years": 10,
+   "license_decision_target_days": 90,
+   "export_control_officers": 30,
+   "presented": "2026-12-21",
+   "tenth_day": "2027-01-01",
+   "president_statement": "2026-12-24"
+  },
+  "hr6207": {
+   "prohibition_years": 10,
+   "presented": "2026-12-22",
+   "tenth_day": "2027-01-02"
+  },
+  "credit_48d": {
+   "rate_pct": 35,
+   "earlier_rate_pct": 25,
+   "rate_applies_to_property_placed_in_service_after": "2025-12-31",
+   "closes_to_construction_beginning_after": "2026-12-31",
+   "s5809_would_move_that_to": "2031-12-31"
+  },
+  "s4810": {
+   "grant_cap_usd": 7000000,
+   "grant_years": 5,
+   "federal_share_cap_pct": 50,
+   "strategy_years": 5
+  },
+  "hr11466": {
+   "tax_rate_2027_pct": 8,
+   "credit_cap_per_device_usd": 200
+  },
+  "calendar": {
+   "start": "2026-12-01",
+   "end": "2027-01-03",
+   "events": [
+    [
+     "2026-12-01",
+     "S. 5835 is introduced",
+     "event"
+    ],
+    [
+     "2026-12-11",
+     "S. 5933 is introduced",
+     "event"
+    ],
+    [
+     "2026-12-14",
+     "S. 5950 is introduced, and the House passes H.R. 6207",
+     "event"
+    ],
+    [
+     "2026-12-15",
+     "H.R. 11466 is introduced",
+     "event"
+    ],
+    [
+     "2026-12-16",
+     "The Senate passes H.R. 6207",
+     "event"
+    ],
+    [
+     "2026-12-20",
+     "S. 6088 is introduced and passes the Senate",
+     "event"
+    ],
+    [
+     "2026-12-21",
+     "The House passes S. 6088, 331 to 0, and it goes to the President",
+     "event"
+    ],
+    [
+     "2026-12-22",
+     "H.R. 6207 goes to the President",
+     "event"
+    ],
+    [
+     "2026-12-24",
+     "The President says he will sign S. 6088",
+     "event"
+    ],
+    [
+     "2026-12-31",
+     "Last day to start building a plant that qualifies for the tax credit",
+     "deadline"
+    ],
+    [
+     "2027-01-01",
+     "Tenth day for the President to act on S. 6088",
+     "deadline"
+    ],
+    [
+     "2027-01-02",
+     "Tenth day for the President to act on H.R. 6207",
+     "deadline"
+    ],
+    [
+     "2027-01-03",
+     "The 119th Congress ends at noon, and bills not enacted expire",
+     "deadline"
+    ]
+   ]
+  },
+  "source": "Congress.gov: the record and text of each bill; 26 U.S.C. 48D; NBC News, December 24, 2026",
+  "read_on": "2026-12-25"
  }
 }
