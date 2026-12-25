@@ -663,6 +663,18 @@ figure.flow { container-type: inline-size; }
 .defbox-label { font-family: var(--sans); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 0.45em; }
 .defbox.plain .defbox-label { color: var(--navy); }
 
+/* A file to download, with a line on what is in it */
+.getfile { display: flex; align-items: center; gap: 14px 20px; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); padding: 14px 18px; margin: 1.4rem 0 1.6rem; }
+.getfile .btn { flex: none; white-space: nowrap; }
+.getfile p { flex: 1 1 17rem; margin: 0; font-family: var(--sans); font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+.getfile strong { color: var(--text); font-weight: 650; }
+@media (max-width: 640px) {
+  .getfile { padding: 14px 14px; }
+  .getfile .btn { flex: 1 1 100%; justify-content: center; }
+  .getfile p { text-align: center; }
+}
+@media print { .getfile .btn { display: none; } }
+
 /* The adoption illustration (Figure 2). The controls stack on a phone and sit
    in a row once the figure itself is wide enough to hold three short sliders. */
 figure.model { container-type: inline-size; }
@@ -947,7 +959,7 @@ section.footnotes .section-lead-copy > h2 {
   .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; }
 }
 .hero-actions .btn { white-space: nowrap; }
-/* On a tablet the five actions sit in two columns, so a long label does not wrap inside its button. */
+/* On a tablet the six actions sit in two columns, so a long label does not wrap inside its button. */
 @media (min-width: 641px) and (max-width: 819px) {
   .hero-actions {
     display: grid;
@@ -955,18 +967,15 @@ section.footnotes .section-lead-copy > h2 {
     gap: 10px;
   }
   .hero-actions .btn { justify-content: center; }
-  .hero-actions .btn:nth-child(5) { grid-column: 1 / -1; width: min(100%, 18rem); justify-self: center; }
 }
-/* Five actions wrap as three and two, so the last button is not left alone. */
-@media (min-width: 820px) and (max-width: 979px) {
+/* Up to the wide layout the six actions sit as three and three. */
+@media (min-width: 820px) and (max-width: 1279px) {
   .hero-actions {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
-  .hero-actions .btn { justify-content: center; grid-column: span 2; }
-  .hero-actions .btn:nth-child(4) { grid-column: 2 / span 2; }
-  .hero-actions .btn:nth-child(5) { grid-column: 4 / span 2; }
+  .hero-actions .btn { justify-content: center; }
 }
 @media (max-width: 1439px) {
   /* A fixed button covers the corner of a chart or a break card once the page
