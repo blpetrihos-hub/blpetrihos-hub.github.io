@@ -3,8 +3,10 @@
     python data/make_data.py     # writes data/data.json and checks that the numbers add up
     python build.py              # writes the site into the folder above this one
 
-The built site is index.html, assets/, data/ and the PDF of the brief, in the folder GitHub Pages
-serves (the parent of source/). The build:
+    python report.py             # only when the bills or the report's text change: prints the PDF report
+
+The built site is index.html, assets/, data/, the PDF of the brief and the PDF report on chip policy
+in Congress, in the folder GitHub Pages serves (the parent of source/). The build:
 
 - numbers the sections and fills in every cross-reference ({{ref:...}}) from those numbers;
 - numbers the sources in the order they are first cited, and stops if the text cites a source that
@@ -13,6 +15,7 @@ serves (the parent of source/). The build:
 - recomputes the figures quoted in the text from the data file and stops if they disagree;
 - writes where each chip measure stands ({{status:...}}), the table of measures and the chain map of
   the chapter on Congress from the chip_bills block of the data file, so they cannot disagree;
+- copies in the PDF report, and stops if it is older than the data or the text it is made from;
 - stops if a link inside the page points to a place that does not exist.
 """
 import hashlib
@@ -28,6 +31,7 @@ SITE = ROOT.parent
 D = json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))
 SOURCES = json.loads((ROOT / "content" / "sources.json").read_text(encoding="utf-8"))
 PDF = "Techno_Economic_Diffusion_Brief.pdf"
+REPORT_PDF = "Chip_Policy_in_Congress_December_2026.pdf"      # written by report.py
 CHECKED_ON = "December 23, 2026"
 
 META = dict(
@@ -41,6 +45,7 @@ META = dict(
     card_alt="Techno Economic Diffusion: a research guide, with an illustration of a technology spreading through an economy.",
     page_url="https://blpetrihos-hub.github.io/techno-economic-diffusion/",
     pdf_file=PDF,
+    report_file=REPORT_PDF,
     repo_url="https://github.com/blpetrihos-hub/blpetrihos-hub.github.io/tree/main/techno-economic-diffusion",
 )
 
@@ -339,6 +344,9 @@ def build_body():
     body = re.sub(r"\{\{chain:([a-z]+)\}\}", lambda m: chain_items(m.group(1)), body)
     body = re.sub(r"\{\{where:([a-z0-9]+)\}\}", lambda m: bill_status(BILLS[m.group(1)], short=True), body)
     body = body.replace("{{asof}}", long_date(CB["as_of"]))
+    if "{{report" in body:
+        made = check_report()[1]
+        body = body.replace("{{report}}", REPORT_PDF).replace("{{report_pages}}", str(made["pages"]))
 
     # Sources, numbered in the order they are first cited
     order = []
@@ -559,6 +567,61 @@ def build_body():
 # ---------------------------------------------------------------------------------------------------
 # Numbers quoted in the text, recomputed from the data. The build stops if the text and data disagree.
 # ---------------------------------------------------------------------------------------------------
+def bill_facts():
+    """Sentences and figure titles of the chapter on Congress, written out from the chip_bills block.
+
+    A bill that moves changes these, which stops the build until the text has been brought up to
+    date. The PDF report shares most of the sentences, and report.py checks it against the same list.
+    """
+    usd = lambda v: f"${v:,}"
+    ms = CB["measures"]
+    s6, h6, cr = CB["s6088"], CB["hr6207"], CB["credit_48d"]
+    s48, h11 = CB["s4810"], CB["hr11466"]
+    reach = {m["id"]: len(m["steps"]) for m in ms}
+    sent = [m for m in ms if reach[m["id"]] >= 4]
+    waiting = [m for m in ms if reach[m["id"]] == 1]
+    build = [m for m in ms if m["group"] == "build"]
+    ahead = [e for e in CB["calendar"]["events"] if e[2] == "deadline"]
+    last_four = [(date.fromisoformat(CB["congress_ends"]) - timedelta(days=k)).isoformat() for k in (3, 2, 1, 0)]
+    sb = BILLS["s6088"]["steps"]
+    hb = BILLS["hr6207"]["steps"]
+    return [
+        ("bills: how many moved", "Two passed both chambers and went to the President. Six stayed in committee."
+            if len(ms) == 8 and len(sent) == 2 and len(waiting) == 6 and not any(m["outcome"] for m in ms) else None),
+        ("bills: Figure 8 title", "Two of eight chip measures reached the President. Six did not leave committee"
+            if len(ms) == 8 and len(sent) == 2 and len(waiting) == 6 else None),
+        ("bills: Figure 9 title", "The two measures that moved restrict. The three that would add plants, skills or investment did not move"
+            if len(sent) == 2 and all(m["group"] == "restrict" for m in sent) and len(build) == 3 and all(reach[m["id"]] == 1 for m in build) else None),
+        ("bills: Figure 10 title", "Four deadlines fall on the last four days of the Congress"
+            if [e[0] for e in ahead] == last_four else None),
+        ("bills: as-of date in the status box", f'Where things stood on {long_date(CB["as_of"])}'),
+        ("S. 6088 in the Senate", f"introduced in the Senate on {day(sb[0])} and passed the same day by unanimous consent" if sb[0] == sb[1] else None),
+        ("S. 6088 in the House", f'passed it the next day, {s6["house_yeas"]} to {s6["house_nays"]}, and it went to the President that day'
+            if sb[2] == sb[3] and date.fromisoformat(sb[2]) - date.fromisoformat(sb[1]) == timedelta(days=1) else None),
+        ("S. 6088 in two days", "from introduction to the President in two days"
+            if (date.fromisoformat(sb[3]) - date.fromisoformat(sb[0])).days + 1 == 2 else None),
+        ("S. 6088 thresholds", f'a total processing performance of {s6["restricted_total_processing_performance"]:,} or more or a total DRAM bandwidth of {s6["restricted_dram_bandwidth_gb_per_second"]:,} gigabytes per second or more'),
+        ("S. 6088 notice", f'At least {s6["notice_to_congress_days"]} days before it approves a license'),
+        ("S. 6088 China share", f'no more than {s6["china_share_of_us_shipments_cap_pct"]} percent of those shipped to customers in the United States'),
+        ("S. 6088 penalty", f'from {usd(s6["civil_penalty_from_usd"])} to {usd(s6["civil_penalty_to_usd"])}, or from {s6["civil_penalty_multiple_from"]} to {s6["civil_penalty_multiple_to"]} the value of the transaction'),
+        ("S. 6088 enforcement", f'for {s6["limitation_years"]} years after a violation. Commerce is to station at least {s6["export_control_officers"]} export control officers at US posts abroad, and is given a target of {s6["license_decision_target_days"]} days'),
+        ("S. 6088 clocks", f'{s6["remote_access_rule_days"]} days for the rule on remote access to chips, {s6["equipment_list_days"]} days for the list of chokepoint equipment, {s6["equipment_rule_days"]} days for the certification on allies, {s6["strategy_days"]} days for a strategy report, and one year for the chip security rule'
+            if s6["chip_security_rule_years"] == 1 else None),
+        ("S. 6088 statement", f'On {day(s6["president_statement"])} he told NBC News'),
+        ("S. 6088 tenth day", f'For S. 6088, presented {day(s6["presented"])}, the tenth day is {long_date(s6["tenth_day"])}'),
+        ("H.R. 6207 tenth day", f'For H.R. 6207, presented {day(h6["presented"])}, it is {day(h6["tenth_day"])}'),
+        ("H.R. 6207 path", f"passed the House by voice vote on {long_date(hb[1])} and the Senate by unanimous consent on {day(hb[2])}, and went to the President on {day(hb[3])}"),
+        ("H.R. 6207 term", f'for {h6["prohibition_years"]} years from the day the agreement is signed'),
+        ("credit rate", f'from {cr["earlier_rate_pct"]} to {cr["rate_pct"]} percent of the investment'),
+        ("credit end", f'construction begins after {long_date(cr["closes_to_construction_beginning_after"])}'),
+        ("credit extension", f'change that one date to {long_date(cr["s5809_would_move_that_to"])}'),
+        ("S. 4810 grants", f'up to ${s48["grant_cap_usd"] // 1000000} million each, for up to five years' if s48["grant_years"] == 5 else None),
+        ("S. 4810 share", f'capped at {s48["federal_share_cap_pct"]} percent'),
+        ("H.R. 11466", f'at {h11["tax_rate_2027_pct"]} percent in 2027, and use the money for a credit of up to ${h11["credit_cap_per_device_usd"]} per device'),
+        ("end of the Congress", f'December 1, 2026 to {long_date(CB["congress_ends"])}'),
+    ]
+
+
 def text_checks(body):
     text = html.unescape(re.sub(r"<[^>]+>", " ", body))
     text = re.sub(r"\s+", " ", text)
@@ -598,55 +661,7 @@ def text_checks(body):
         ("education share", "Education and social services took under 2 percent" if pur["Education and Social Services"] / ptot < 0.02 else None),
         ("China finance", f'from {cf["share_to_low_and_lower_middle_income_2000_pct"]} percent in 2000 to {cf["share_to_low_and_lower_middle_income_2023_pct"]} percent in 2023'),
     ]
-    # The chapter on Congress. Its sentences and figure titles are checked against the chip_bills block,
-    # so a bill that moves stops the build until the text has been brought up to date.
-    ms = CB["measures"]
-    s6, h6, cr = CB["s6088"], CB["hr6207"], CB["credit_48d"]
-    s48, h11 = CB["s4810"], CB["hr11466"]
-    reach = {m["id"]: len(m["steps"]) for m in ms}
-    sent = [m for m in ms if reach[m["id"]] >= 4]
-    waiting = [m for m in ms if reach[m["id"]] == 1]
-    build = [m for m in ms if m["group"] == "build"]
-    ahead = [e for e in CB["calendar"]["events"] if e[2] == "deadline"]
-    last_four = [(date.fromisoformat(CB["congress_ends"]) - timedelta(days=k)).isoformat() for k in (3, 2, 1, 0)]
-    sb = BILLS["s6088"]["steps"]
-    hb = BILLS["hr6207"]["steps"]
-    usd = lambda v: f"${v:,}"
-    facts += [
-        ("bills: how many moved", "Two passed both chambers and went to the President. Six stayed in committee."
-            if len(ms) == 8 and len(sent) == 2 and len(waiting) == 6 and not any(m["outcome"] for m in ms) else None),
-        ("bills: Figure 8 title", "Two of eight chip measures reached the President. Six did not leave committee"
-            if len(ms) == 8 and len(sent) == 2 and len(waiting) == 6 else None),
-        ("bills: Figure 9 title", "The two measures that moved restrict. The three that would add plants, skills or investment did not move"
-            if len(sent) == 2 and all(m["group"] == "restrict" for m in sent) and len(build) == 3 and all(reach[m["id"]] == 1 for m in build) else None),
-        ("bills: Figure 10 title", "Four deadlines fall on the last four days of the Congress"
-            if [e[0] for e in ahead] == last_four else None),
-        ("bills: as-of date in the status box", f'Where things stood on {long_date(CB["as_of"])}'),
-        ("S. 6088 in the Senate", f"introduced in the Senate on {day(sb[0])} and passed the same day by unanimous consent" if sb[0] == sb[1] else None),
-        ("S. 6088 in the House", f'passed it the next day, {s6["house_yeas"]} to {s6["house_nays"]}, and it went to the President that day'
-            if sb[2] == sb[3] and date.fromisoformat(sb[2]) - date.fromisoformat(sb[1]) == timedelta(days=1) else None),
-        ("S. 6088 in two days", "from introduction to the President in two days"
-            if (date.fromisoformat(sb[3]) - date.fromisoformat(sb[0])).days + 1 == 2 else None),
-        ("S. 6088 thresholds", f'a total processing performance of {s6["restricted_total_processing_performance"]:,} or more or a total DRAM bandwidth of {s6["restricted_dram_bandwidth_gb_per_second"]:,} gigabytes per second or more'),
-        ("S. 6088 notice", f'At least {s6["notice_to_congress_days"]} days before it approves a license'),
-        ("S. 6088 China share", f'no more than {s6["china_share_of_us_shipments_cap_pct"]} percent of those shipped to customers in the United States'),
-        ("S. 6088 penalty", f'from {usd(s6["civil_penalty_from_usd"])} to {usd(s6["civil_penalty_to_usd"])}, or from {s6["civil_penalty_multiple_from"]} to {s6["civil_penalty_multiple_to"]} the value of the transaction'),
-        ("S. 6088 enforcement", f'for {s6["limitation_years"]} years after a violation. Commerce is to station at least {s6["export_control_officers"]} export control officers at US posts abroad, and is given a target of {s6["license_decision_target_days"]} days'),
-        ("S. 6088 clocks", f'{s6["remote_access_rule_days"]} days for the rule on remote access to chips, {s6["equipment_list_days"]} days for the list of chokepoint equipment, {s6["equipment_rule_days"]} days for the certification on allies, {s6["strategy_days"]} days for a strategy report, and one year for the chip security rule'
-            if s6["chip_security_rule_years"] == 1 else None),
-        ("S. 6088 statement", f'On {day(s6["president_statement"])} he told NBC News'),
-        ("S. 6088 tenth day", f'For S. 6088, presented {day(s6["presented"])}, the tenth day is {long_date(s6["tenth_day"])}'),
-        ("H.R. 6207 tenth day", f'For H.R. 6207, presented {day(h6["presented"])}, it is {day(h6["tenth_day"])}'),
-        ("H.R. 6207 path", f"passed the House by voice vote on {long_date(hb[1])} and the Senate by unanimous consent on {day(hb[2])}, and went to the President on {day(hb[3])}"),
-        ("H.R. 6207 term", f'for {h6["prohibition_years"]} years from the day the agreement is signed'),
-        ("credit rate", f'from {cr["earlier_rate_pct"]} to {cr["rate_pct"]} percent of the investment'),
-        ("credit end", f'construction begins after {long_date(cr["closes_to_construction_beginning_after"])}'),
-        ("credit extension", f'change that one date to {long_date(cr["s5809_would_move_that_to"])}'),
-        ("S. 4810 grants", f'up to ${s48["grant_cap_usd"] // 1000000} million each, for up to five years' if s48["grant_years"] == 5 else None),
-        ("S. 4810 share", f'capped at {s48["federal_share_cap_pct"]} percent'),
-        ("H.R. 11466", f'at {h11["tax_rate_2027_pct"]} percent in 2027, and use the money for a credit of up to ${h11["credit_cap_per_device_usd"]} per device'),
-        ("end of the Congress", f'December 1, 2026 to {long_date(CB["congress_ends"])}'),
-    ]
+    facts += bill_facts()
     bad = [name for name, s in facts if s is None or s not in text]
     if bad:
         for name, s in facts:
@@ -654,6 +669,29 @@ def text_checks(body):
                 print("  text does not say:", name, "->", s)
         raise SystemExit(f"{len(bad)} figure(s) in the text do not match the data")
     return len(facts)
+
+
+def report_fingerprint(cites):
+    """A hash of everything the PDF report is made from: the chip_bills block, the report's words,
+    layout and script, its illustration and the sources it cites."""
+    h = hashlib.sha256()
+    h.update(json.dumps(CB, ensure_ascii=False, sort_keys=True).encode())
+    for path in ("content/report.html", "site/report.css", "report.py", "site/img/side-congress.jpg"):
+        h.update((ROOT / path).read_bytes())
+    h.update(json.dumps([SOURCES.get(k) for k in cites], ensure_ascii=False, sort_keys=True).encode())
+    return h.hexdigest()[:16]
+
+
+def check_report():
+    """The PDF report is printed by report.py, not by this build. Stop if it is missing or out of date."""
+    pdf, stamp = ROOT / "content" / REPORT_PDF, ROOT / "content" / "report.json"
+    again = "run: python report.py"
+    if not pdf.exists() or not stamp.exists():
+        raise SystemExit(f"the report is missing: content/{REPORT_PDF}; {again}")
+    made = json.loads(stamp.read_text(encoding="utf-8"))
+    if made.get("fingerprint") != report_fingerprint(made.get("cites", [])):
+        raise SystemExit(f"content/{REPORT_PDF} is older than the data or the text it is made from; {again}")
+    return pdf, made
 
 
 def reading_time(body):
@@ -685,9 +723,10 @@ def main():
                            status=bill_status(m)) for m in CB["measures"]],
         ),
     )
+    report, report_made = check_report()
     page = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
     fill = dict(META, body=body, toc=toc, asset_version=version, source_count=count,
-                reading_time=reading_time(body), figure_count=nfigs, table_count=ntabs,
+                reading_time=reading_time(body), figure_count=nfigs, table_count=ntabs, report_pages=report_made["pages"],
                 chart_data=json.dumps(chart_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     for k, v in fill.items():
         page = page.replace("$" + k + "$", str(v))
@@ -707,6 +746,7 @@ def main():
     (SITE / "assets" / "charts.js").write_text(js_charts, encoding="utf-8")
     shutil.copy(ROOT / "data" / "data.json", SITE / "data" / "data.json")
     shutil.copy(pdf, SITE / PDF)
+    shutil.copy(report, SITE / REPORT_PDF)
     card = ROOT / "site" / "card.png"
     if card.exists():
         shutil.copy(card, SITE / "assets" / "card.png")
