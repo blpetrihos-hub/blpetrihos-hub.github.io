@@ -10,8 +10,10 @@ is filled in from the chip_bills block of the data file: where each measure stan
 tables and the three figures. The script stops if a sentence no longer matches the data.
 
 The page is laid out as HTML and printed to PDF by Chrome or Chromium, which has to be installed.
-Set the CHROME environment variable if it is not on the path. With PyMuPDF installed the script also
-writes the document's title and author into the PDF; without it the PDF is the same, less those.
+Set the CHROME environment variable if it is not on the path. With PyMuPDF installed the script prints
+twice: the first pass tells it which page each section starts on, and the second puts those page
+numbers in the contents on the first page. It also writes the document's title, author and bookmarks.
+Without PyMuPDF the PDF is the same, less the page numbers in the contents and those details.
 """
 import html
 import json
@@ -140,12 +142,12 @@ def fig_chain():
 <p class="fig-sub">The eight measures placed on the chain from invention to power, by the step each acts on, with where each stood on {long_date(CB["as_of"])}</p>
 <ul class="legend"><li><i class="restrict"></i>Restricts</li><li><i class="build"></i>Builds</li><li><i class="pill"></i>Sent to the President</li></ul>
 <div class="chain">
-<div class="chain-col inv"><header><span class="step-n">Step 1</span><h4>Invention</h4><p class="step-what">Who may buy or use the most advanced chips.</p></header><ul>{chain_items("invention")}</ul></div>
-<div class="chain-col dif"><header><span class="step-n">Step 2</span><h4>Diffusion</h4><p class="step-what">Plants, trained people and investment at home.</p></header><ul>{chain_items("diffusion")}</ul></div>
-<div class="chain-col pow"><header><span class="step-n">Step 3</span><h4>Power</h4><p class="step-what">Decades. The result of the first two steps.</p></header><ul><li class="none"><b>No measure acts here</b><span>Power arrives late, from the first two steps. A bill can reach it only through them.</span></li></ul></div>
+<div class="chain-col inv"><header><span class="step-n">Step 1</span><p class="step-name">Invention</p><p class="step-what">Who may buy or use the most advanced chips.</p></header><ul>{chain_items("invention")}</ul></div>
+<div class="chain-col dif"><header><span class="step-n">Step 2</span><p class="step-name">Diffusion</p><p class="step-what">Plants, trained people and investment at home.</p></header><ul>{chain_items("diffusion")}</ul></div>
+<div class="chain-col pow"><header><span class="step-n">Step 3</span><p class="step-name">Power</p><p class="step-what">Decades. The result of the first two steps.</p></header><ul><li class="none"><b>No measure acts here</b><span>Power arrives late, from the first two steps. A bill can reach it only through them.</span></li></ul></div>
 <div class="chain-off"><p class="kicker">Left off the chain</p><p><b>{off["number"]}</b> taxes sales of AI chips to pay for a credit on consumer devices. It acts on prices. {where("hr11466")}.</p></div>
 </div>
-<div class="chain-band"><h4>Weak points in the chain that the month touched</h4><ul>
+<div class="chain-band"><p class="band-title">Weak points in the chain that the month touched</p><ul>
 <li><b>Skills shortfall</b>One measure of the eight, S. 4810, is about training. {where("s4810")}.</li>
 <li><b>Stop-start policy</b>The plant tax credit closes to new construction after {long_date(CB["credit_48d"]["closes_to_construction_beginning_after"])}. S. 5809 would extend it. {where("s5809")}.</li>
 <li><b>Diffusion deficit</b>All eight act on who makes, buys or pays for chips. None is about other industries putting them to use.</li>
@@ -241,13 +243,13 @@ def tables():
     for b in CB["measures"]:
         cls, label = CHAIN[b["chain"]]
         rows.append([
-            f'{b["number"]}{{{{cite:{b["id"]}}}}}<span class="sub">{b["name"]}</span><span class="sub">{b["sponsor"]}</span>',
+            f'<a href="{esc(source(b["id"])["url"])}">{b["number"]}</a>{{{{cite:{b["id"]}}}}}<span class="sub">{b["name"]}</span><span class="sub">{b["sponsor"]}</span>',
             b["does"], table_status(b),
             f'<i class="key {b["group"]}"></i>{GROUPS[b["group"]]}<br><span class="tag {cls}">{label}</span>',
         ])
     t["bills"] = table(
         1, f'Chip measures before the {CB["congress"]}th Congress in December 2026, as of {long_date(CB["as_of"])}. '
-           "What each would do is summarized from its text. The last column is this report’s reading.",
+           "What each would do is summarized from its text. The last column is this report’s reading. Each bill number opens its page on Congress.gov.",
         ["Measure", "What it would do", "Where it stands", "What it acts on"], rows, (22, 43, 21, 14), keep=False)
 
     t["parts"] = table(
@@ -312,7 +314,7 @@ def tables():
              f"Noon, {long_date(ends)}"],
             ["Members of the next Congress", "Which of the six measures to introduce again.", f"After {long_date(ends)}"],
             ["The Commerce Department, if S. 6088 becomes law", "Which chipmaking equipment to list as a key chokepoint, and which licenses "
-             "to approve for covered chips below the line for refusal.", f'{s6["equipment_list_days"]} days after enactment for the list; each application for a license'],
+             "to approve for covered chips below the line for refusal.", f'The list: {s6["equipment_list_days"]} days after enactment. Licenses: case by case'],
             ["Allied supplier countries, if S. 6088 becomes law", "Whether to match US controls on that equipment.",
              f'Before the certification, {s6["equipment_rule_days"]} days after enactment'],
         ], (27, 45, 28))
@@ -322,7 +324,18 @@ def tables():
 # ---------------------------------------------------------------------------------------------------
 # The page
 # ---------------------------------------------------------------------------------------------------
-def assemble():
+def contents(heads, pages):
+    """The list of sections on the first page. The page numbers come from a first printing."""
+    items = []
+    for sid, n, text in heads:
+        if sid == "brief":
+            continue
+        pg = f'<span class="pg">{pages[sid]}</span>' if pages else ""
+        items.append(f'<li><a href="#{sid}"><span class="n">{n or ""}</span><span class="t">{text}</span><i></i>{pg}</a></li>')
+    return f'<nav class="contents" aria-label="Contents"><p class="contents-label">Contents</p><ol>{"".join(items)}</ol></nav>'
+
+
+def assemble(pages=None):
     body = (ROOT / "content" / "report.html").read_text(encoding="utf-8")
     t = tables()
     figs = {"stages": fig_stages, "chain": fig_chain, "calendar": fig_calendar}
@@ -368,7 +381,7 @@ def assemble():
     body = body.replace("{{sources}}", "\n".join(notes))
 
     # Section numbers and cross-references
-    sec, where = 0, {}
+    sec, where, heads = 0, {}, []
 
     def heading(m):
         nonlocal sec
@@ -377,10 +390,12 @@ def assemble():
             raise SystemExit(f"two headings share the id {sid}")
         if unnumbered:
             where[sid] = f"“{text}”"
+            heads.append((sid, None, text))
             return f'<h2 id="{sid}">{text}</h2>'
         sec += 1
         where[sid] = f"section {sec}"
-        return f'<h2 id="{sid}"><span class="n">{sec}</span>{text}</h2>'
+        heads.append((sid, sec, text))
+        return f'<h2 id="{sid}"><span class="n">{sec}</span> {text}</h2>'
     body = re.sub(r'<h2 data-id="([a-z-]+)"( unnumbered)?>(.*?)</h2>', heading, body)
 
     def ref(m):
@@ -389,6 +404,7 @@ def assemble():
         label = where[m.group(2)]
         return label[0].upper() + label[1:] if m.group(1) == "Ref" else label
     body = re.sub(r"\{\{(ref|Ref):([a-z-]+)\}\}", ref, body)
+    body = body.replace("{{contents}}", contents(heads, pages))
 
     left = re.findall(r"\{\{[^}]+\}\}", body)
     if left:
@@ -399,7 +415,7 @@ def assemble():
     ):
         if ids != [str(i) for i in range(1, len(ids) + 1)] or caps != ids:
             raise SystemExit(f"{kind} numbers out of order: ids {ids}, captions {caps}")
-    return body, order
+    return body, order, heads
 
 
 def checks(body):
@@ -458,11 +474,27 @@ PAGE_CSS = """
 """
 
 
+def typeset(text):
+    """Keep a bill number, a date, a vote or a number and its unit on one line. Tags are left alone."""
+    months = "|".join(build.MONTHS) + "|" + "|".join(sorted({m[:3] for m in build.MONTHS}))
+    nb = "\u00a0"
+
+    def fix(t):
+        t = re.sub(r"\b(S\.|H\.R\.) (?=\d)", rf"\1{nb}", t)
+        t = re.sub(rf"\b({months}) (?=\d{{1,2}}\b)", rf"\1{nb}", t)
+        t = re.sub(r"(\d) (percent|million|billion|days|years|gigabytes|pages)\b", rf"\1{nb}\2", t)
+        t = re.sub(r"\b(Table|Figure|[Ss]ection|Step|Group) (?=[\dD])", rf"\1{nb}", t)
+        t = re.sub(r"(\d{3}) to (?=\d\b)", rf"\1{nb}to{nb}", t)            # a vote, as in 331 to 0
+        return t
+    parts = re.split(r"(<[^>]+>)", text)
+    return "".join(part if i % 2 else fix(part) for i, part in enumerate(parts))
+
+
 def page(body):
     css = (ROOT / "site" / "report.css").read_text(encoding="utf-8")
     css += PAGE_CSS.format(title=TITLE, as_of=long_date(CB["as_of"]))
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{TITLE}</title>\n'
-            f'<meta name="author" content="Ben Petrihos">\n<style>\n{css}</style>\n</head>\n<body>\n{body}\n</body>\n</html>\n')
+            f'<meta name="author" content="Ben Petrihos">\n<style>\n{css}</style>\n</head>\n<body>\n{typeset(body)}\n</body>\n</html>\n')
 
 
 def chrome():
@@ -474,7 +506,18 @@ def chrome():
     raise SystemExit("Chrome or Chromium is needed to print the report to PDF. Install one, or set CHROME to its path.")
 
 
-def render(page_html, pdf):
+def headings(body):
+    """Every section and subsection heading in order: its level, its id and its title in plain words."""
+    found = []
+    for level, attrs, inner in re.findall(r"<h([23])([^>]*)>(.*?)</h\1>", body, flags=re.S):
+        sid = re.search(r'id="([a-z-]+)"', attrs)
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", inner))).strip()
+        found.append((int(level), sid.group(1) if sid else None, title))
+    return found
+
+
+def render(page_html, pdf, heads):
+    """Print the page to PDF. Returns the number of pages and, with PyMuPDF, the page each section starts on."""
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "report.html"
         src.write_text(page_html, encoding="utf-8")
@@ -494,7 +537,7 @@ def render(page_html, pdf):
             job.wait(timeout=20)
         if not out.exists() or out.stat().st_size < 10000:
             raise SystemExit("Chrome did not write the PDF")
-        pages = None
+        pages, starts = None, None
         try:
             import pymupdf
         except ImportError:
@@ -502,6 +545,15 @@ def render(page_html, pdf):
         else:
             doc = pymupdf.open(out)
             pages = doc.page_count
+            # Chrome makes a bookmark of every heading. Give each its plain title: the printed heading
+            # may be set in capitals, wrap over two lines or carry its number with no space after it.
+            marks = doc.get_toc()
+            if [m[0] for m in marks] == [1] + [level for level, _, _ in heads]:
+                starts = {sid: m[2] for (level, sid, _), m in zip(heads, marks[1:]) if level == 2}
+                marks[0][1] = TITLE
+                for (_, _, title), m in zip(heads, marks[1:]):
+                    m[1] = title
+                doc.set_toc(marks)
             doc.set_metadata(dict(
                 title=f"{TITLE}: Eight Measures on Semiconductor Chips before the {CB['congress']}th Congress",
                 author="Ben Petrihos", subject=f"Information as of {long_date(CB['as_of'])}. Prepared for the Statecraft Simulations Group.",
@@ -511,11 +563,11 @@ def render(page_html, pdf):
             doc.close()
         if pages is None:
             pages = len(re.findall(rb"/Type\s*/Page\b", pdf.read_bytes()))
-        return pages
+        return pages, starts
 
 
 def main():
-    body, order = assemble()
+    body, order, heads = assemble()
     checked = checks(body)
     pdf = ROOT / "content" / build.REPORT_PDF
     if "--html" in sys.argv:                          # the page as Chrome prints it, to open in a browser
@@ -523,7 +575,12 @@ def main():
         preview.write_text(page(body), encoding="utf-8")
         print(f"wrote {preview.name}")
         return
-    pages = render(page(body), pdf)
+    pages, starts = render(page(body), pdf, headings(body))
+    if starts:                                        # print again, with the page numbers in the contents
+        body = assemble(starts)[0]
+        pages, again = render(page(body), pdf, headings(body))
+        if again != starts:
+            raise SystemExit("the sections moved between the two printings; the contents would give the wrong pages")
     stamp = dict(pdf=build.REPORT_PDF, as_of=CB["as_of"], pages=pages, cites=order)
     stamp["fingerprint"] = build.report_fingerprint(order)
     (ROOT / "content" / "report.json").write_text(json.dumps(stamp, indent=1) + "\n", encoding="utf-8")

@@ -57,13 +57,13 @@ The illustrations and the title emblem were made for this guide. They are illust
 
 ## The report on chip policy
 
-`Chip_Policy_in_Congress_December_2026.pdf` is section 7 as a paper of its own, for printing or handing out. It covers the same eight measures and goes further into the one law Congress passed: the five parts of S. 6088 that bear on chips, the deadlines the Act sets, and the choices a simulation can build on. It has three figures, four tables and its own numbered sources. The guide offers it beside the brief at the top of the page and again in section 7.
+`Chip_Policy_in_Congress_December_2026.pdf` is section 7 as a paper of its own, for printing or handing out. It covers the same eight measures and goes further into the one law Congress passed: the five parts of S. 6088 that bear on chips, the deadlines the Act sets, and the choices a simulation can build on. It has a contents list, three figures, four tables and its own numbered sources, and each bill number in its first table opens that bill's page on Congress.gov. The guide offers it beside the brief at the top of the page and again in section 7.
 
 The report is written from the same `chip_bills` block as section 7, so the two cannot disagree on a date or a status. `report.py` checks twenty-nine of the report's sentences against that block before it prints, and `build.py` stops if the PDF is older than the data, the words or the layout it is made from.
 
 ## Building it
 
-Python 3.10 or later. The website itself needs nothing else. The share picture needs Pillow. Printing the report needs Chrome or Chromium, and PyMuPDF if the PDF is to carry its title and author.
+Python 3.10 or later. The website itself needs nothing else. The share picture needs Pillow. Printing the report needs Chrome or Chromium. With PyMuPDF installed as well, the report's contents list carries page numbers and the PDF carries its title, author and bookmarks.
 
 ```
 cd source
