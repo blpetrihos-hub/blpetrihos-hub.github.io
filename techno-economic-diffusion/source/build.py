@@ -3,10 +3,10 @@
     python data/make_data.py     # writes data/data.json and checks that the numbers add up
     python build.py              # writes the site into the folder above this one
 
-    python report.py             # only when the bills or the report's text change: prints the PDF report
+    python chip_brief.py         # only when the bills or the brief's text change: prints the chip policy brief
 
-The built site is index.html, assets/, data/, the PDF of the brief and the PDF report on chip policy
-in Congress, in the folder GitHub Pages serves (the parent of source/). The build:
+The built site is index.html, assets/, data/, the PDF of the brief and the PDF of the chip policy
+brief, in the folder GitHub Pages serves (the parent of source/). The build:
 
 - numbers the sections and fills in every cross-reference ({{ref:...}}) from those numbers;
 - numbers the sources in the order they are first cited, and stops if the text cites a source that
@@ -15,7 +15,7 @@ in Congress, in the folder GitHub Pages serves (the parent of source/). The buil
 - recomputes the figures quoted in the text from the data file and stops if they disagree;
 - writes where each chip measure stands ({{status:...}}), the table of measures and the chain map of
   the chapter on Congress from the chip_bills block of the data file, so they cannot disagree;
-- copies in the PDF report, and stops if it is older than the data or the text it is made from;
+- copies in the chip policy brief, and stops if it is older than the data or the text it is made from;
 - stops if a link inside the page points to a place that does not exist.
 """
 import hashlib
@@ -31,7 +31,7 @@ SITE = ROOT.parent
 D = json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))
 SOURCES = json.loads((ROOT / "content" / "sources.json").read_text(encoding="utf-8"))
 PDF = "Techno_Economic_Diffusion_Brief.pdf"
-REPORT_PDF = "Chip_Policy_in_Congress_December_2026.pdf"      # written by report.py
+CHIP_BRIEF_PDF = "Chip_Policy_in_Congress_December_2026.pdf"  # written by chip_brief.py
 CHECKED_ON = "December 23, 2026"
 
 META = dict(
@@ -45,7 +45,7 @@ META = dict(
     card_alt="Techno Economic Diffusion: a research guide, with an illustration of a technology spreading through an economy.",
     page_url="https://blpetrihos-hub.github.io/techno-economic-diffusion/",
     pdf_file=PDF,
-    report_file=REPORT_PDF,
+    chip_brief_file=CHIP_BRIEF_PDF,
     repo_url="https://github.com/blpetrihos-hub/blpetrihos-hub.github.io/tree/main/techno-economic-diffusion",
 )
 
@@ -344,9 +344,9 @@ def build_body():
     body = re.sub(r"\{\{chain:([a-z]+)\}\}", lambda m: chain_items(m.group(1)), body)
     body = re.sub(r"\{\{where:([a-z0-9]+)\}\}", lambda m: bill_status(BILLS[m.group(1)], short=True), body)
     body = body.replace("{{asof}}", long_date(CB["as_of"]))
-    if "{{report" in body:
-        made = check_report()[1]
-        body = body.replace("{{report}}", REPORT_PDF).replace("{{report_pages}}", str(made["pages"]))
+    if "{{chipbrief" in body:
+        made = check_chip_brief()[1]
+        body = body.replace("{{chipbrief}}", CHIP_BRIEF_PDF).replace("{{chipbrief_pages}}", str(made["pages"]))
 
     # Sources, numbered in the order they are first cited
     order = []
@@ -571,7 +571,7 @@ def bill_facts():
     """Sentences and figure titles of the chapter on Congress, written out from the chip_bills block.
 
     A bill that moves changes these, which stops the build until the text has been brought up to
-    date. The PDF report shares most of the sentences, and report.py checks it against the same list.
+    date. The chip policy brief shares some of the sentences, and chip_brief.py checks it against them.
     """
     usd = lambda v: f"${v:,}"
     ms = CB["measures"]
@@ -671,26 +671,26 @@ def text_checks(body):
     return len(facts)
 
 
-def report_fingerprint(cites):
-    """A hash of everything the PDF report is made from: the chip_bills block, the report's words,
+def chip_brief_fingerprint(cites):
+    """A hash of everything the chip policy brief is made from: the chip_bills block, the brief's words,
     layout and script, its illustration and the sources it cites."""
     h = hashlib.sha256()
     h.update(json.dumps(CB, ensure_ascii=False, sort_keys=True).encode())
-    for path in ("content/report.html", "site/report.css", "report.py", "site/img/side-congress.jpg"):
+    for path in ("content/chip_brief.html", "site/chip_brief.css", "chip_brief.py", "site/img/side-congress.jpg"):
         h.update((ROOT / path).read_bytes())
     h.update(json.dumps([SOURCES.get(k) for k in cites], ensure_ascii=False, sort_keys=True).encode())
     return h.hexdigest()[:16]
 
 
-def check_report():
-    """The PDF report is printed by report.py, not by this build. Stop if it is missing or out of date."""
-    pdf, stamp = ROOT / "content" / REPORT_PDF, ROOT / "content" / "report.json"
-    again = "run: python report.py"
+def check_chip_brief():
+    """The chip policy brief is printed by chip_brief.py, not by this build. Stop if it is missing or out of date."""
+    pdf, stamp = ROOT / "content" / CHIP_BRIEF_PDF, ROOT / "content" / "chip_brief.json"
+    again = "run: python chip_brief.py"
     if not pdf.exists() or not stamp.exists():
-        raise SystemExit(f"the report is missing: content/{REPORT_PDF}; {again}")
+        raise SystemExit(f"the chip policy brief is missing: content/{CHIP_BRIEF_PDF}; {again}")
     made = json.loads(stamp.read_text(encoding="utf-8"))
-    if made.get("fingerprint") != report_fingerprint(made.get("cites", [])):
-        raise SystemExit(f"content/{REPORT_PDF} is older than the data or the text it is made from; {again}")
+    if made.get("fingerprint") != chip_brief_fingerprint(made.get("cites", [])):
+        raise SystemExit(f"content/{CHIP_BRIEF_PDF} is older than the data or the text it is made from; {again}")
     return pdf, made
 
 
@@ -723,10 +723,10 @@ def main():
                            status=bill_status(m)) for m in CB["measures"]],
         ),
     )
-    report, report_made = check_report()
+    chip_brief, chip_brief_made = check_chip_brief()
     page = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
     fill = dict(META, body=body, toc=toc, asset_version=version, source_count=count,
-                reading_time=reading_time(body), figure_count=nfigs, table_count=ntabs, report_pages=report_made["pages"],
+                reading_time=reading_time(body), figure_count=nfigs, table_count=ntabs, chip_brief_pages=chip_brief_made["pages"],
                 chart_data=json.dumps(chart_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     for k, v in fill.items():
         page = page.replace("$" + k + "$", str(v))
@@ -746,7 +746,7 @@ def main():
     (SITE / "assets" / "charts.js").write_text(js_charts, encoding="utf-8")
     shutil.copy(ROOT / "data" / "data.json", SITE / "data" / "data.json")
     shutil.copy(pdf, SITE / PDF)
-    shutil.copy(report, SITE / REPORT_PDF)
+    shutil.copy(chip_brief, SITE / CHIP_BRIEF_PDF)
     card = ROOT / "site" / "card.png"
     if card.exists():
         shutil.copy(card, SITE / "assets" / "card.png")
